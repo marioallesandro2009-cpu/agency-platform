@@ -305,6 +305,11 @@ textarea.field-input {
     font-weight: 600;
     transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
 }
+/* .btn-space comes after Tailwind's utilities, so its display would beat `hidden`.
+   Without this the consultation wizard showed "Kirim" on every step, and clicks there did nothing. */
+.btn-space.hidden {
+    display: none;
+}
 .btn-space:active {
     transform: scale(0.98);
 }
