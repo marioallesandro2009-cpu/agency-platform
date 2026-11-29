@@ -13,7 +13,7 @@
     ];
 @endphp
 
-<script type="application/ld+json" nonce="{{ app('csp-nonce') }}">{!! json_encode($breadcrumbJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json" nonce="{{ app('csp-nonce') }}">{!! \App\Support\BrandEntity::json($breadcrumbJsonLd) !!}</script>
 
 @php
     // dark = on the old charcoal page header; space = HUD-style mono trail on the dark space theme.

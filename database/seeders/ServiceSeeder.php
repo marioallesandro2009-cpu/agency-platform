@@ -158,7 +158,7 @@ class ServiceSeeder extends Seeder
                 "cta_url" => "/konsultasi",
                 "is_featured" => true,
                 "order" => 3,
-                "is_published" => true,
+                "is_published" => false, // e-commerce stays hidden
             ],
             [
                 "name" => "Custom Web Development",

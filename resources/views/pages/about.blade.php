@@ -34,9 +34,10 @@
 <x-layouts.public
     theme="space"
     seo-title="Tentang Kami"
-    :seo-description="($about['description'] ?? null) ?: 'Kenali lebih dekat tim dan visi misi kami dalam membangun website untuk bisnis Anda.'"
+    :seo-description="($settings['general']['website_name'] ?? '') . ', studio website dan software custom untuk perusahaan' . (($settings['contact']['address'] ?? null) ? ' di ' . $settings['contact']['address'] : '') . '. Kenali cara kerja, misi, dan teknologi kami.'"
 >
     <x-public.space-page-header
+        :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Tentang Kami']]"
         :eyebrow="($about['subtitle'] ?? null) ?: 'Siapa Kami'"
         code="ABT"
         :title="($about['title'] ?? null) ?: 'Tentang Kami'"
@@ -56,6 +57,24 @@
                         <span class="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent"></span>
                     </p>
                     <p class="text-lg md:text-xl leading-relaxed text-white/75 [text-wrap:pretty] first-line:text-white">{{ $about['description'] }}</p>
+
+                    {{-- Company facts: each row only appears once its setting is filled in the admin. --}}
+                    @php($facts = array_filter([
+                        'Nama' => $settings['general']['website_name'] ?? null,
+                        'Berbasis di' => $settings['contact']['address'] ?? null,
+                        'Pendiri' => $settings['general']['founder_name'] ?? null,
+                        'Badan usaha' => $settings['general']['legal_name'] ?? null,
+                    ]))
+                    @if ($facts)
+                        <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 border-t border-white/10 pt-6">
+                            @foreach ($facts as $label => $value)
+                                <div>
+                                    <dt class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 mb-1">{{ $label }}</dt>
+                                    <dd class="text-white/85">{{ $value }}</dd>
+                                </div>
+                            @endforeach
+                        </dl>
+                    @endif
                 </div>
                 <div data-reveal="right" data-reveal-delay="100" class="lg:col-span-6 order-1 lg:order-2">
                     <div class="hud-frame relative p-2">

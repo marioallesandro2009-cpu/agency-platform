@@ -47,6 +47,23 @@
             </ul>
         </div>
         <div>
+            <h4 class="mb-4 {{ $space ? 'font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400' : 'text-gray-400 font-semibold text-xs uppercase tracking-widest' }}">Halaman</h4>
+            <ul class="space-y-2.5 text-sm">
+                @foreach ([
+                    '/jasa-website' => 'Jasa Pembuatan Website',
+                    '/harga' => 'Harga Paket Website',
+                    '/portfolio' => 'Portofolio Proyek',
+                    '/blog' => 'Blog Website & Software',
+                    '/tentang-kami' => 'Tentang ' . ($settings['general']['website_name'] ?? 'Kami'),
+                    '/faq' => 'Pertanyaan Umum (FAQ)',
+                    '/konsultasi' => 'Konsultasi Gratis',
+                    '/kontak' => 'Hubungi Kami',
+                ] as $href => $label)
+                    <li><a href="{{ $href }}" class="hover:text-white transition-colors">{{ $label }}</a></li>
+                @endforeach
+            </ul>
+        </div>
+        <div>
             <h4 class="mb-4 {{ $space ? 'font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400' : 'text-gray-400 font-semibold text-xs uppercase tracking-widest' }}">Kontak</h4>
             <ul class="space-y-2.5 text-sm">
                 @if ($settings['contact']['address'] ?? null)
@@ -59,24 +76,21 @@
                     <li>{{ $settings['contact']['email'] }}</li>
                 @endif
             </ul>
-        </div>
-        <div>
-            <h4 class="mb-4 {{ $space ? 'font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400' : 'text-gray-400 font-semibold text-xs uppercase tracking-widest' }}">Ikuti Kami</h4>
-            <div class="flex gap-4 text-sm">
-                @if ($settings['social']['instagram'] ?? null)
-                    <a href="{{ $settings['social']['instagram'] }}" target="_blank" rel="noopener" class="hover:text-white transition-colors">Instagram</a>
-                @endif
-                @if ($settings['social']['facebook'] ?? null)
-                    <a href="{{ $settings['social']['facebook'] }}" target="_blank" rel="noopener" class="hover:text-white transition-colors">Facebook</a>
-                @endif
-                @if ($space && ($settings['social']['linkedin'] ?? null))
-                    <a href="{{ $settings['social']['linkedin'] }}" target="_blank" rel="noopener" class="hover:text-white transition-colors">LinkedIn</a>
-                @endif
-            </div>
+            @php($socialLinks = \App\Support\BrandEntity::socialLinks($settings['social'] ?? []))
+            @if ($socialLinks)
+                <h4 class="mt-8 mb-4 {{ $space ? 'font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400' : 'text-gray-400 font-semibold text-xs uppercase tracking-widest' }}">Ikuti Kami</h4>
+                <div class="flex flex-wrap gap-4 text-sm">
+                    @foreach ($socialLinks as $label => $url)
+                        <a href="{{ $url }}" target="_blank" rel="noopener me" class="hover:text-white transition-colors">{{ $label }}</a>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </div>
     <div class="border-t border-white/10 py-5 text-center space-y-1 {{ $space ? 'font-mono uppercase tracking-[0.15em] text-[10px]' : 'text-xs' }}">
         <p>&copy; {{ date('Y') }} {{ $settings['general']['website_name'] ?? '' }}. All rights reserved.</p>
-        <p class="{{ $space ? 'text-white/30' : 'text-gray-500' }}">{{ $settings['general']['footer_disclaimer'] ?? '' }}</p>
+        @if ($settings['general']['footer_disclaimer'] ?? null)
+            <p class="{{ $space ? 'text-white/30' : 'text-gray-500' }}">{{ $settings['general']['footer_disclaimer'] }}</p>
+        @endif
     </div>
 </footer>

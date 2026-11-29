@@ -1,7 +1,7 @@
 @php
     $siteName = $settings['general']['website_name'] ?? 'Website';
     $fullTitle = $seoTitle ? "{$seoTitle} | {$siteName}" : $siteName;
-    $metaDescription = $seoDescription ?: ($settings['general']['description'] ?? '');
+    $metaDescription = \App\Support\BrandEntity::metaDescription($seoDescription ?: ($settings['general']['description'] ?? ''), $siteName);
     $canonicalUrl = url()->current();
 
     $ogImage = $seoImage ?: ($settings['general']['og_image'] ?? null);
@@ -9,38 +9,19 @@
         $ogImage = url($ogImage);
     }
 
-    $organizationJsonLd = [
-        '@context' => 'https://schema.org',
-        '@type' => 'Organization',
-        'name' => $settings['general']['website_name'] ?? null,
-        'description' => $settings['general']['description'] ?? null,
-        'url' => url('/'),
-        'logo' => $settings['general']['logo'] ?? null,
-        'email' => $settings['contact']['email'] ?? null,
-        'telephone' => $settings['contact']['phone'] ?? null,
-        'address' => ($settings['contact']['address'] ?? null)
-            ? ['@type' => 'PostalAddress', 'addressLocality' => $settings['contact']['address']]
-            : null,
-        'sameAs' => array_values(array_filter($settings['social'] ?? [])) ?: null,
-    ];
-    $organizationJsonLd = array_filter($organizationJsonLd, fn ($v) => $v !== null);
-    if (isset($organizationJsonLd['logo']) && !preg_match('/^https?:\/\//', $organizationJsonLd['logo'])) {
-        $organizationJsonLd['logo'] = url($organizationJsonLd['logo']);
-    }
-
-    // Site name shown by search engines next to results; only needed on the homepage.
-    $websiteJsonLd = request()->is('/') ? [
-        '@context' => 'https://schema.org',
-        '@type' => 'WebSite',
-        'name' => $siteName,
-        'url' => url('/'),
-        'inLanguage' => 'id-ID',
-    ] : null;
+    $organizationJsonLd = \App\Support\BrandEntity::organization($settings);
+    $websiteJsonLd = \App\Support\BrandEntity::website($settings);
+    $siteVerification = $settings['integrations']['google_site_verification'] ?? null;
 @endphp
 
 <title>{{ $fullTitle }}</title>
 <meta name="description" content="{{ $metaDescription }}">
 <link rel="canonical" href="{{ $canonicalUrl }}">
+
+<meta name="application-name" content="{{ $siteName }}">
+@if ($siteVerification)
+    <meta name="google-site-verification" content="{{ $siteVerification }}">
+@endif
 
 <meta property="og:site_name" content="{{ $siteName }}">
 <meta property="og:title" content="{{ $fullTitle }}">
@@ -58,12 +39,9 @@
     <meta name="twitter:image" content="{{ $ogImage }}">
 @endif
 
-<script type="application/ld+json" nonce="{{ app('csp-nonce') }}">{!! json_encode($organizationJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
-
-@if ($websiteJsonLd)
-    <script type="application/ld+json" nonce="{{ app('csp-nonce') }}">{!! json_encode($websiteJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
-@endif
+<script type="application/ld+json" nonce="{{ app('csp-nonce') }}">{!! \App\Support\BrandEntity::json($organizationJsonLd) !!}</script>
+<script type="application/ld+json" nonce="{{ app('csp-nonce') }}">{!! \App\Support\BrandEntity::json($websiteJsonLd) !!}</script>
 
 @foreach ($seoJsonLd as $block)
-    <script type="application/ld+json" nonce="{{ app('csp-nonce') }}">{!! json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json" nonce="{{ app('csp-nonce') }}">{!! \App\Support\BrandEntity::json($block) !!}</script>
 @endforeach

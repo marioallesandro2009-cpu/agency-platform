@@ -135,7 +135,7 @@ class PageSectionSeeder extends Seeder
                 "title" => "Tentang Kami",
                 "subtitle" => "Siapa Kami",
                 "content" => [
-                    "description" => "Exodine Web adalah studio pengembangan website dan software custom untuk perusahaan di Indonesia. Kami membantu tim merapikan pekerjaan yang masih bergantung pada spreadsheet, chat, dan proses manual, mulai dari website perusahaan sampai sistem operasional yang mengikuti alur kerja Anda.",
+                    "description" => "ExodineWeb adalah studio pengembangan website dan software custom untuk perusahaan di Indonesia, berbasis di Jakarta. Kami membantu tim merapikan pekerjaan yang masih bergantung pada spreadsheet, chat, dan proses manual, mulai dari website perusahaan sampai sistem operasional yang mengikuti alur kerja Anda.",
                     "mission" => "Membangun website dan software yang mudah dipakai, tepat sasaran, dan bisa dikembangkan bertahap sesuai kebutuhan tiap perusahaan.",
                     "mission_icon" => "target",
                     "vision" => "Menjadi mitra teknologi terpercaya bagi perusahaan di Indonesia yang ingin bekerja lebih rapi dan terukur.",

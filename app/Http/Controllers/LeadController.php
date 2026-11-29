@@ -44,6 +44,7 @@ class LeadController extends Controller
             "context" => "konsultasi",
             "title" => "Konsultasi Gratis",
             "subtitle" => "Ceritakan kebutuhan website atau software Anda, tim kami akan segera menghubungi lewat WhatsApp.",
+            "metaDescription" => "Konsultasi gratis dengan " . Setting::get("website_name") . ": ceritakan kebutuhan website atau software Anda, kami hubungi lewat WhatsApp.",
             "serviceInterested" => $serviceInterested,
             "selectedPackage" => $selectedPackage,
         ]);
@@ -55,6 +56,7 @@ class LeadController extends Controller
             "context" => "kontak",
             "title" => "Hubungi Kami",
             "subtitle" => "Ada pertanyaan? Kirim pesan dan kami akan segera membalas lewat WhatsApp.",
+            "metaDescription" => "Hubungi " . Setting::get("website_name") . " untuk pertanyaan seputar website dan software custom. Kirim pesan, kami balas lewat WhatsApp.",
             "serviceInterested" => null,
             "selectedPackage" => null,
         ]);

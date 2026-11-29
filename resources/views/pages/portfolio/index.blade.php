@@ -16,9 +16,10 @@
 <x-layouts.public
     theme="space"
     seo-title="Portfolio"
-    seo-description="Website dan software custom yang sudah kami bangun untuk perusahaan, bisa dilihat langsung."
+    :seo-description="'Portofolio ' . ($settings['general']['website_name'] ?? '') . ': website dan software custom yang sudah kami bangun untuk perusahaan, bisa dilihat langsung.'"
 >
     <x-public.space-page-header
+        :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Portofolio']]"
         eyebrow="Portfolio"
         code="WRK"
         title="Hasil Karya Kami"

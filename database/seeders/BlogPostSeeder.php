@@ -22,7 +22,7 @@ class BlogPostSeeder extends Seeder
                 "slug" => "biaya-membuat-website-bisnis-kecil",
                 "blog_category_id" => optional($umkmCategory)->id,
                 "excerpt" => "Panduan memahami komponen biaya pembuatan website agar bisnis Anda bisa merencanakan anggaran dengan tepat.",
-                "content" => "<p>Banyak pemilik bisnis kecil bertanya-tanya berapa sebenarnya biaya yang wajar untuk membuat website. Jawabannya bervariasi tergantung kompleksitas, jumlah halaman, dan fitur yang dibutuhkan.</p><h2>Faktor yang Mempengaruhi Biaya</h2><p>Beberapa faktor utama meliputi jumlah halaman, kebutuhan fitur seperti sistem pemesanan atau katalog produk, serta tingkat kustomisasi desain.</p><h2>Kisaran Harga Umum</h2><p>Untuk landing page sederhana, biaya biasanya lebih terjangkau dibanding website dengan sistem CMS penuh atau toko online.</p>",
+                "content" => "<p>Banyak pemilik bisnis kecil bertanya-tanya berapa sebenarnya biaya yang wajar untuk membuat website. Jawabannya bervariasi tergantung kompleksitas, jumlah halaman, dan fitur yang dibutuhkan.</p><h2>Faktor yang Mempengaruhi Biaya</h2><p>Beberapa faktor utama meliputi jumlah halaman, kebutuhan fitur seperti sistem pemesanan atau katalog produk, serta tingkat kustomisasi desain.</p><h2>Kisaran Harga Umum</h2><p>Untuk landing page sederhana, biaya biasanya lebih terjangkau dibanding website dengan sistem CMS penuh.</p>",
                 "featured_image" => "/storage/media/070fa5e7-54ab-43a6-bb5f-14e8ed3c4247.jpg", // Pexels, free-commercial-use, photo by alesiakozik (https://www.pexels.com/photo/6771426/)
                 "featured_image_alt" => "Kalkulator dan laptop untuk menghitung anggaran biaya pembuatan website",
                 "status" => "published",
@@ -37,7 +37,7 @@ class BlogPostSeeder extends Seeder
                 "excerpt" => "Website bukan lagi pilihan, tapi kebutuhan dasar bagi UMKM yang ingin bertahan dan berkembang.",
                 "content" => "<p>Di era digital, kehadiran online menjadi faktor penentu kepercayaan pelanggan terhadap sebuah bisnis, termasuk UMKM.</p><h2>1. Kredibilitas Lebih Tinggi</h2><p>Website memberikan kesan profesional yang sulit didapat hanya dari media sosial.</p><h2>2. Kendali Penuh atas Konten</h2><p>Berbeda dengan platform pihak ketiga, website sepenuhnya milik Anda.</p>",
                 "featured_image" => "/storage/media/017a41e7-1f70-4b39-b518-cb95583ca1fe.jpg", // Pexels, free-commercial-use, photo by rdne (https://www.pexels.com/photo/7309930/)
-                "featured_image_alt" => "Pemilik UMKM sedang mengelola toko online dari laptop",
+                "featured_image_alt" => "Pemilik usaha sedang meninjau website bisnisnya di laptop",
                 "status" => "published",
                 "published_at" => now()->subDays(5),
                 "focus_keyword" => "website untuk UMKM",

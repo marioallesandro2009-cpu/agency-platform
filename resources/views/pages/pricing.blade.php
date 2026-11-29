@@ -38,9 +38,10 @@
 <x-layouts.public
     theme="space"
     seo-title="Harga Paket Website"
-    seo-description="Daftar harga paket pembuatan website untuk landing page, company profile, dan sistem informasi."
+    :seo-description="'Daftar harga paket pembuatan website dari ' . ($settings['general']['website_name'] ?? '') . ': landing page, company profile, dan sistem informasi.'"
 >
     <x-public.space-page-header
+        :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Harga Paket']]"
         eyebrow="Harga"
         code="$$"
         :title="'Harga Paket Jasa Pembuatan Website ' . $websiteName"

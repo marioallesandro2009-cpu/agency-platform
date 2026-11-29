@@ -14,6 +14,15 @@ const activeTab = ref("general");
 const imageKeys = ["logo", "logo_dark", "og_image"];
 const placeholders = {
     ga_measurement_id: "G-XXXXXXXXXX",
+    google_site_verification: "Token atau tag meta dari Search Console",
+    founder_name: "Kosongkan bila belum ingin ditampilkan",
+    legal_name: "mis. nama PT/CV resmi",
+    instagram: "https://instagram.com/...",
+    tiktok: "https://tiktok.com/@...",
+    linkedin: "https://linkedin.com/company/...",
+    github: "https://github.com/...",
+    facebook: "https://facebook.com/...",
+    youtube: "https://youtube.com/@...",
 };
 
 const labels = {
@@ -34,6 +43,10 @@ const labels = {
     facebook: "Facebook",
     linkedin: "LinkedIn",
     youtube: "YouTube",
+    github: "GitHub",
+    founder_name: "Nama Pendiri",
+    legal_name: "Nama Badan Usaha",
+    google_site_verification: "Token Verifikasi Google Search Console",
     primary_color: "Warna Utama",
     secondary_color: "Warna Sekunder",
     ga_measurement_id: "Google Analytics Measurement ID",

@@ -24,11 +24,11 @@ class SettingController extends Controller
      * this generic string-values endpoint can't express.
      */
     private const EDITABLE_KEYS = [
-        "general" => ["website_name", "tagline", "description", "logo", "logo_dark", "og_image", "footer_disclaimer"],
+        "general" => ["website_name", "tagline", "description", "logo", "logo_dark", "og_image", "footer_disclaimer", "founder_name", "legal_name"],
         "contact" => ["whatsapp_number", "email", "phone", "address", "maps_url"],
-        "social" => ["instagram", "tiktok", "facebook", "linkedin", "youtube"],
+        "social" => ["instagram", "tiktok", "facebook", "linkedin", "youtube", "github"],
         "branding" => ["primary_color", "secondary_color"],
-        "integrations" => ["ga_measurement_id"],
+        "integrations" => ["ga_measurement_id", "google_site_verification"],
         "notifications" => ["admin_notification_email"],
     ];
 
@@ -53,7 +53,14 @@ class SettingController extends Controller
                 continue;
             }
 
-            Setting::set($key, is_string($value) ? trim($value) : $value, $data["group"]);
+            $value = is_string($value) ? trim($value) : $value;
+
+            // Search Console shows a whole <meta> tag; keep only the token if that is what got pasted.
+            if ($key === "google_site_verification" && is_string($value) && preg_match('/content=["\']([^"\']+)["\']/', $value, $match)) {
+                $value = $match[1];
+            }
+
+            Setting::set($key, $value, $data["group"]);
         }
 
         return back()->with("success", "Pengaturan berhasil disimpan.");

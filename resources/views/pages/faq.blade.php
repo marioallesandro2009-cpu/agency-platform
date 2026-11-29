@@ -14,10 +14,11 @@
 <x-layouts.public
     theme="space"
     seo-title="FAQ"
-    seo-description="Pertanyaan yang sering diajukan seputar jasa pembuatan website kami."
+    :seo-description="'Jawaban ' . ($settings['general']['website_name'] ?? '') . ' atas pertanyaan yang sering diajukan seputar jasa pembuatan website dan software custom.'"
     :seo-json-ld="[$faqJsonLd]"
 >
     <x-public.space-page-header
+        :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'FAQ']]"
         eyebrow="FAQ"
         code="???"
         title="Pertanyaan yang Sering Diajukan"

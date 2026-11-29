@@ -14,8 +14,8 @@
     $contact = $settings['contact'] ?? [];
 @endphp
 
-<x-layouts.public theme="space" :seo-title="$title" :seo-description="$subtitle">
-    <x-public.space-page-header eyebrow="Konsultasi" code="CTA" :title="$title" :subtitle="$subtitle" />
+<x-layouts.public theme="space" :seo-title="$title" :seo-description="$metaDescription">
+    <x-public.space-page-header :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => $title]]" eyebrow="Konsultasi" code="CTA" :title="$title" :subtitle="$subtitle" />
 
     <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-16 md:py-24">
         {{-- Thank-you state, revealed by blade-app.js after a successful submit --}}

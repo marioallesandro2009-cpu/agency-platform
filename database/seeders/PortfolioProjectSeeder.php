@@ -67,7 +67,7 @@ class PortfolioProjectSeeder extends Seeder
                 "gallery" => [],
                 "live_url" => null,
                 "is_featured" => true,
-                "is_published" => true,
+                "is_published" => false, // e-commerce stays hidden
                 "order" => 3,
             ],
             [

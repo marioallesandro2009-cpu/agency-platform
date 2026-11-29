@@ -1,6 +1,12 @@
 @php
     $seoTitle = $activeCategory ? 'Kategori: ' . $activeCategory->name : 'Blog & Artikel';
-    $seoDescription = $activeCategory ? "Kumpulan artikel seputar {$activeCategory->name}." : 'Artikel dan insight seputar pembuatan website, software custom, dan strategi digital perusahaan.';
+    $brand = $settings['general']['website_name'] ?? '';
+    $seoDescription = $activeCategory
+        ? trim("Artikel {$activeCategory->name} dari {$brand}. " . $activeCategory->description)
+        : "Blog {$brand}: artikel seputar pembuatan website, software custom, dan strategi digital perusahaan.";
+    $crumbs = $activeCategory
+        ? [['label' => 'Home', 'href' => '/'], ['label' => 'Blog', 'href' => '/blog'], ['label' => $activeCategory->name]]
+        : [['label' => 'Home', 'href' => '/'], ['label' => 'Blog']];
     $pageTitle = $activeCategory ? 'Kategori: ' . $activeCategory->name : 'Artikel & Insight';
 
     $formatDate = fn ($date) => $date ? \Carbon\Carbon::parse($date)->locale('id')->translatedFormat('d F Y') : '';
@@ -12,6 +18,7 @@
 
 <x-layouts.public theme="space" :accent="$activeCategory?->slug === 'custom-software' ? 'blue' : null" :seo-title="$seoTitle" :seo-description="$seoDescription">
     <x-public.space-page-header
+        :breadcrumb-items="$crumbs"
         eyebrow="Blog"
         code="LOG"
         :title="$pageTitle"

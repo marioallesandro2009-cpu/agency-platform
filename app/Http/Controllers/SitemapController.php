@@ -53,7 +53,8 @@ class SitemapController extends Controller
             $urls[] = ["loc" => route($serviceRoutes[$service->slug]), "lastmod" => $service->updated_at, "priority" => "0.8"];
         }
 
-        foreach (BlogCategory::all() as $category) {
+        // A category without a published article is an empty page: leave it out.
+        foreach (BlogCategory::whereIn("id", BlogPost::published()->pluck("blog_category_id"))->get() as $category) {
             $urls[] = ["loc" => route("blog.category", $category), "lastmod" => null, "priority" => "0.5"];
         }
 

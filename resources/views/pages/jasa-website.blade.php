@@ -9,13 +9,14 @@
 <x-layouts.public
     theme="space"
     seo-title="Jasa Website"
-    seo-description="Kami membangun website yang cepat, modern, dan sesuai kebutuhan bisnis Anda — dari UMKM hingga sistem custom."
+    :seo-description="'Jasa pembuatan website ' . ($settings['general']['website_name'] ?? '') . ' untuk perusahaan, dari company profile sampai sistem yang mengikuti alur kerja Anda.'"
 >
     <x-public.space-page-header
+        :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Jasa Website']]"
         eyebrow="Jasa Website"
         code="SVC"
         title="Jasa Website Profesional"
-        subtitle="Kami membangun website yang cepat, modern, dan sesuai kebutuhan bisnis Anda — dari UMKM hingga sistem custom."
+        subtitle="Kami membangun website yang cepat, modern, dan sesuai kebutuhan bisnis Anda — dari website perusahaan hingga sistem custom."
     >
         <div class="flex flex-wrap gap-3">
             <a href="/konsultasi" class="btn-space btn-space--lg btn-space--pill">Konsultasi Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>

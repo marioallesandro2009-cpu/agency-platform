@@ -152,7 +152,7 @@ class PricingPackageSeeder extends Seeder
                         "cta_text" => "Pesan Website",
                         "cta_url" => "/konsultasi",
                         "order" => $order++,
-                        "is_published" => true,
+                        "is_published" => $categoryValue !== "ecommerce", // e-commerce stays hidden
                     ]
                 );
             }

@@ -13,10 +13,9 @@
         '@type' => 'Service',
         'name' => $service->name,
         'description' => $service->seo_description ?: $service->short_description,
-        'provider' => [
-            '@type' => 'Organization',
-            'name' => $settings['general']['website_name'] ?? null,
-        ],
+        'url' => url()->current(),
+        'areaServed' => 'ID',
+        'provider' => \App\Support\BrandEntity::reference($settings),
     ];
 
     $breadcrumbItems = [

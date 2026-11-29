@@ -13,13 +13,15 @@ class SettingSeeder extends Seeder
         $settings = [
             // General
             ["key" => "website_name", "value" => "ExodineWeb", "group" => "general"],
-            ["key" => "tagline", "value" => "Jasa Website Profesional untuk Bisnis & UMKM", "group" => "general"],
+            ["key" => "tagline", "value" => "Jasa Website & Software Custom untuk Perusahaan", "group" => "general"],
             ["key" => "description", "value" => "Kami membantu bisnis Anda hadir online dengan website profesional, cepat, dan SEO-friendly.", "group" => "general"],
             ["key" => "logo", "value" => null, "group" => "general"],
             ["key" => "logo_dark", "value" => null, "group" => "general"],
             ["key" => "favicon", "value" => null, "group" => "general"],
             ["key" => "og_image", "value" => null, "group" => "general"],
-            ["key" => "footer_disclaimer", "value" => "Beberapa elemen visual terinspirasi dari sumber ilustrasi umum di internet.", "group" => "general"],
+            ["key" => "footer_disclaimer", "value" => null, "group" => "general"],
+            ["key" => "founder_name", "value" => null, "group" => "general"],
+            ["key" => "legal_name", "value" => null, "group" => "general"],
 
             // Contact
             ["key" => "whatsapp_number", "value" => "6281234567890", "group" => "contact"],
@@ -34,6 +36,7 @@ class SettingSeeder extends Seeder
             ["key" => "facebook", "value" => null, "group" => "social"],
             ["key" => "linkedin", "value" => null, "group" => "social"],
             ["key" => "youtube", "value" => null, "group" => "social"],
+            ["key" => "github", "value" => null, "group" => "social"],
 
             // Branding
             ["key" => "primary_color", "value" => "#4d7c0f", "group" => "branding"],
@@ -41,6 +44,7 @@ class SettingSeeder extends Seeder
 
             // Integrations
             ["key" => "ga_measurement_id", "value" => null, "group" => "integrations"],
+            ["key" => "google_site_verification", "value" => null, "group" => "integrations"],
 
             // Notifications (private — never shared to public pages, see
             // HandleInertiaRequests::PUBLIC_SETTING_GROUPS)

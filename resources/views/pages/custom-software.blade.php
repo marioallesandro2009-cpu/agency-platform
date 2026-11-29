@@ -71,11 +71,7 @@
         'description' => $service->seo_description ?: $service->short_description,
         'url' => url('/jasa-software-custom'),
         'areaServed' => 'ID',
-        'provider' => [
-            '@type' => 'Organization',
-            'name' => $settings['general']['website_name'] ?? null,
-            'url' => url('/'),
-        ],
+        'provider' => \App\Support\BrandEntity::reference($settings),
     ];
 
     $faqJsonLd = [
