@@ -1,6 +1,6 @@
 <figure data-shot>
     @include('partials.public.mockups.screens.training')
-    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Layar belajar: isi modul di tengah, asisten di samping dengan sumber jawabannya.</figcaption>
+    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Ruang belajar: pemutar modul, daftar isi kelas, dan asisten.</figcaption>
 </figure>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">

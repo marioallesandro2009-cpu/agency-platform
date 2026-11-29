@@ -1,6 +1,6 @@
 <figure data-shot>
     @include('partials.public.mockups.screens.content')
-    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Meja penyuntingan: draf dari AI diperiksa orang, dengan catatan pada klaim yang belum terbukti.</figcaption>
+    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Papan konten: dari ide, disusun AI, diperiksa, sampai terjadwal.</figcaption>
 </figure>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">

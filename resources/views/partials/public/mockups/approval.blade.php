@@ -1,6 +1,6 @@
 <figure data-shot>
     @include('partials.public.mockups.screens.approval')
-    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Meja penyetuju: daftar tunggu, isi pengajuan, lampiran, dan alurnya.</figcaption>
+    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Meja persetujuan: satu keputusan di depan, antrean di samping, dan perjalanannya.</figcaption>
 </figure>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">

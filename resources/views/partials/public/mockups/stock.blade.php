@@ -1,6 +1,6 @@
 <figure data-shot>
     @include('partials.public.mockups.screens.stock')
-    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Daftar stok dengan batas minimum, kedaluwarsa, dan denah rak.</figcaption>
+    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Denah gudang: isi rak, barang yang perlu tindakan, dan pergerakan terakhir.</figcaption>
 </figure>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">

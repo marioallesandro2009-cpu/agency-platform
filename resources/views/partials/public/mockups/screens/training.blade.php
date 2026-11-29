@@ -1,43 +1,36 @@
 <div class="stage stage--training{{ ($thumb ?? false) ? ' stage--thumb' : '' }}">
     <div class="ui" aria-hidden="true">
-        <div class="win">
-            <div class="win__bar"><span class="win__dot"></span><span class="win__dot"></span><span class="win__dot"></span><span class="win__url">belajar.perusahaan-anda.co.id</span></div>
-            <div class="win__body">
-                <div class="side">
-                    <div class="side__brand"><span class="logo">B</span> Ruang Belajar</div>
-                    <p class="side__label">SOP Gudang</p>
-                    <ul class="nav">
-                        <li><svg><use href="#i-check"/></svg> Terima barang</li>
-                        <li><svg><use href="#i-check"/></svg> Susun di rak</li>
-                        <li class="on"><svg><use href="#i-book"/></svg> Barang rusak</li>
-                        <li><svg><use href="#i-book"/></svg> Muat kendaraan</li>
-                        <li><svg><use href="#i-doc"/></svg> Kuis akhir</li>
-                    </ul>
-                    <p class="side__label">Kemajuan Anda</p>
-                    <div style="padding:0 .55em"><div class="bar"><i style="width:48%"></i></div><p class="muted" style="margin-top:.4em">2 dari 5 bagian</p></div>
-                </div>
-                <div class="main">
-                    <div class="head"><div><small>Modul 3 &middot; sekitar 6 menit baca</small><h4>Menangani barang rusak</h4></div><span class="btn btn--solid">Tandai selesai</span></div>
-                        <div class="kpis">
-                            <div class="kpi"><span class="kpi__ico"><svg><use href="#i-book"/></svg></span><div><b class="num">5</b><small>bagian di modul</small></div></div>
-                            <div class="kpi"><span class="kpi__ico"><svg><use href="#i-users"/></svg></span><div><b class="num">4</b><small>peserta</small></div></div>
-                            <div class="kpi kpi--warn"><span class="kpi__ico"><svg><use href="#i-check"/></svg></span><div><b class="num">2</b><small>perlu mengulang</small></div></div>
-                        </div>
-                    <div class="pad stack" style="max-width:44em">
-                        <p>Barang rusak <span class="mark">tidak boleh dikembalikan ke rak jual</span>. Petugas yang menemukannya melakukan tiga hal ini pada hari yang sama.</p>
-                        <div class="card row"><span class="logo">1</span><div><b>Foto dan catat</b><p class="muted">Kode barang, jumlah, dan penyebab yang terlihat.</p></div></div>
-                        <div class="card row"><span class="logo">2</span><div><b>Pindahkan ke area karantina</b><p class="muted">Rak berlabel merah di dekat pintu bongkar.</p></div></div>
-                        <div class="card row"><span class="logo">3</span><div><b>Laporkan ke kepala gudang</b><p class="muted">Lewat formulir, bukan pesan pribadi.</p></div></div>
-                        <p class="muted">Berikutnya: kapan barang boleh diperbaiki dan kapan harus dimusnahkan.</p>
+        <div class="win lms">
+            <div class="lms-nav"><b class="lms-logo"><i>B</i> Ruang Belajar</b><span class="on">Kelas saya</span><span class="wide-only">Pustaka</span><span class="wide-only">Nilai</span><span class="lms-xp"><svg><use href="#i-check"/></svg> 2 dari 5 selesai</span><span class="ava">AS</span></div>
+            <div class="lms-body">
+                <div class="lms-main">
+                    <div class="lms-stage">
+                        <span class="lms-chip">Modul 3 · SOP Gudang</span>
+                        <h4>Menangani barang rusak</h4>
+                        <div class="lms-play"></div>
+                        <div class="lms-bar"><i></i></div>
+                        <small>02.14 / 06.00</small>
+                    </div>
+                    <div class="lms-steps">
+                        <div><b>1</b><p>Foto dan catat</p></div>
+                        <div><b>2</b><p>Pindahkan ke karantina</p></div>
+                        <div><b>3</b><p>Lapor kepala gudang</p></div>
+                    </div>
+                    <div class="lms-ask">
+                        <span class="lms-bot">?</span>
+                        <div><b>Tanya asisten</b><p>"Kardus penyok tapi isinya utuh, bagaimana?" Pisahkan dulu, lalu minta pemeriksaan.</p><span class="chip chip--ok"><svg><use href="#i-doc"/></svg> SOP Gudang 4.2</span></div>
                     </div>
                 </div>
-                <div class="panel stack">
-                    <div class="row row--between"><b>Tanya asisten</b><span class="chip">dari materi</span></div>
-                    <div class="card" style="background:var(--accent-soft);border:0">Kalau kardusnya penyok tapi isinya utuh, bagaimana?</div>
-                    <p>Pisahkan dulu dan minta pemeriksaan. Bila isinya utuh, kepala gudang yang memutuskan boleh dijual atau dikemas ulang.</p>
-                    <p class="chip chip--ok"><svg><use href="#i-doc"/></svg> SOP Gudang, bagian 4.2</p>
-                    <p class="muted" style="font-size:.88em">Tidak ada di materi? Pertanyaan diteruskan ke pengajar.</p>
-                    <div class="field muted">Tulis pertanyaan…</div>
+                <div class="lms-side side">
+                    <div class="lms-ring"><div><strong>48%</strong><small>kelas</small></div></div>
+                    <b>Isi kelas</b>
+                    <ol>
+                        <li class="done"><i><svg><use href="#i-check"/></svg></i><div>Terima barang<small>8 menit</small></div></li>
+                        <li class="done"><i><svg><use href="#i-check"/></svg></i><div>Susun di rak<small>5 menit</small></div></li>
+                        <li class="now"><i>3</i><div>Barang rusak<small>sedang diputar</small></div></li>
+                        <li><i>4</i><div>Muat kendaraan<small>7 menit</small></div></li>
+                        <li><i>5</i><div>Kuis akhir<small>5 soal</small></div></li>
+                    </ol>
                 </div>
             </div>
         </div>

@@ -1,6 +1,6 @@
 <figure data-shot>
     @include('partials.public.mockups.screens.chat')
-    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Kotak masuk staf: percakapan, serah terima dari chatbot, dan catatan permintaannya.</figcaption>
+    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Kotak masuk: daftar pesan, percakapan, dan catatan pelanggan.</figcaption>
 </figure>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">

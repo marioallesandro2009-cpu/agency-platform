@@ -1,6 +1,6 @@
 <figure data-shot>
     @include('partials.public.mockups.screens.orders')
-    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Piutang menurut umur, dengan jejak satu pesanan sampai menunggu pembayaran.</figcaption>
+    <figcaption class="shot__caption">Ilustrasi &middot; data contoh. Meja penagihan: alur pesanan, daftar tagihan, dan lembar invoice.</figcaption>
 </figure>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
