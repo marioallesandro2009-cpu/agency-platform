@@ -29,7 +29,7 @@ class RealPortfolioTest extends TestCase
         $jbm = PortfolioProject::where("slug", "jaya-berkat-melimpah")->first();
 
         $this->assertSame("https://ekasacoldchain.com", $ekasa->live_url);
-        $this->assertSame("https://jbmelimpah.com", $jbm->live_url);
+        $this->assertSame("https://jayaberkatmelimpah.com", $jbm->live_url);
         $this->assertSame("client", $ekasa->project_type);
         $this->assertSame("client", $jbm->project_type);
         $this->assertTrue($ekasa->is_published && $jbm->is_published);
@@ -78,7 +78,7 @@ class RealPortfolioTest extends TestCase
 
         $response->assertSeeInOrder(["PT Ekasa Cold Chain", "PT Jaya Berkat Melimpah", "Demo Konsep"])
             ->assertSee('href="https://ekasacoldchain.com"', false)
-            ->assertSee('href="https://jbmelimpah.com"', false);
+            ->assertSee('href="https://jayaberkatmelimpah.com"', false);
         $this->assertSame(1, substr_count($html, "Contoh Kapabilitas"), "Only the demo project carries the label.");
 
         foreach (["ekasa-cold-chain", "jaya-berkat-melimpah"] as $slug) {
