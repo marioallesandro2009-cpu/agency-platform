@@ -39,6 +39,17 @@ class LeadEmailTest extends TestCase
         Mail::assertNothingQueued();
     }
 
+    public function test_reply_goes_to_the_prospect_when_an_email_was_given(): void
+    {
+        Mail::fake();
+
+        $this->post("/leads", $this->payload + ["email" => "calon@example.test"]);
+        $this->post("/leads", $this->payload);
+
+        Mail::assertSent(NewLeadNotification::class, fn ($mail) => $mail->hasReplyTo("calon@example.test"));
+        Mail::assertSent(NewLeadNotification::class, fn ($mail) => $mail->envelope()->replyTo === []);
+    }
+
     public function test_a_mail_failure_does_not_break_the_form(): void
     {
         Log::spy();

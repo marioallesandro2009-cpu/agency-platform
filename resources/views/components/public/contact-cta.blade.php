@@ -33,7 +33,7 @@
                         <span class="text-brand-400 text-xl leading-none shrink-0 mt-0.5" aria-hidden="true">&#10022;</span>
                         <div>
                             <p class="font-semibold text-white mb-1">Terima kasih!</p>
-                            <p class="text-sm text-white/60">Tim kami akan menghubungi Anda dalam 1x24 jam via WhatsApp.</p>
+                            <p class="text-sm text-white/60">Kami akan menghubungi Anda dalam 1x24 jam via WhatsApp.</p>
                         </div>
                     </div>
 

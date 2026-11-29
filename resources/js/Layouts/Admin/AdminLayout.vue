@@ -25,6 +25,7 @@ const menu = [
     // are kept together at the end, in their previous relative order.
     { label: "Homepage Sections", route: "admin.page-sections.index", icon: "sections" }, // Home
     { label: "Layanan", route: "admin.services.index", icon: "services" }, // Jasa & Layanan
+    { label: "Contoh Sistem", route: "admin.software-examples.index", icon: "services" },
     { label: "Pricing", route: "admin.pricing.index", icon: "pricing" }, // Harga
     { label: "Maintenance", route: "admin.maintenance-plans.index", icon: "maintenance" },
     { label: "Portfolio", route: "admin.portfolio.index", icon: "portfolio" },

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\Service;
+use App\Models\SoftwareExample;
 use Illuminate\Support\Facades\Response;
 
 class SitemapController extends Controller
@@ -51,6 +52,14 @@ class SitemapController extends Controller
                 continue;
             }
             $urls[] = ["loc" => route($serviceRoutes[$service->slug]), "lastmod" => $service->updated_at, "priority" => "0.8"];
+        }
+
+        if (SoftwareExample::pageIsLive()) {
+            $urls[] = ["loc" => route("software-examples"), "lastmod" => SoftwareExample::page()->updated_at, "priority" => "0.7"];
+
+            foreach (SoftwareExample::published()->ordered()->get() as $example) {
+                $urls[] = ["loc" => route("software-examples.show", $example), "lastmod" => $example->updated_at, "priority" => "0.7"];
+            }
         }
 
         // A category without a published article is an empty page: leave it out.

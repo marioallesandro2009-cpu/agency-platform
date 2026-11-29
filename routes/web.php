@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\MascotAssetController;
 use App\Http\Controllers\Admin\PortfolioController as AdminPortfolioController;
 use App\Http\Controllers\Admin\PricingController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SoftwareExampleController as AdminSoftwareExampleController;
 use App\Http\Controllers\Admin\TechStackController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\GeneralServiceController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\FaqController as PublicFaqController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SoftwareExampleController;
 use App\Http\Controllers\ImageController;
 use Illuminate\Support\Facades\Route;
 
@@ -47,6 +49,8 @@ Route::middleware("track.visit")->group(function () {
     Route::get("/jasa-toko-online", [ServiceController::class, "show"])->name("service.toko-online")->defaults("service", "jasa-toko-online");
     Route::get("/jasa-web-development", [ServiceController::class, "show"])->name("service.web-development")->defaults("service", "jasa-web-development");
     Route::get("/jasa-software-custom", [ServiceController::class, "show"])->name("service.custom-software")->defaults("service", "jasa-software-custom");
+    Route::get("/contoh-sistem", [SoftwareExampleController::class, "index"])->name("software-examples");
+    Route::get("/contoh-sistem/{softwareExample}", [SoftwareExampleController::class, "show"])->name("software-examples.show");
     Route::get("/tentang-kami", [AboutController::class, "index"])->name("about");
     Route::get("/faq", [PublicFaqController::class, "index"])->name("faq");
     Route::get("/blog", [App\Http\Controllers\BlogController::class, "index"])->name("blog.index");
@@ -78,6 +82,15 @@ Route::middleware(["auth", "admin"])->prefix("admin")->name("admin.")->group(fun
 
     Route::get("/about", [AdminAboutController::class, "edit"])->name("about.edit");
     Route::put("/about", [AdminAboutController::class, "update"])->name("about.update");
+
+    Route::get("/software-examples", [AdminSoftwareExampleController::class, "index"])->name("software-examples.index");
+    Route::post("/software-examples", [AdminSoftwareExampleController::class, "store"])->name("software-examples.store");
+    Route::put("/software-examples/page", [AdminSoftwareExampleController::class, "updatePage"])->name("software-examples.page.update");
+    Route::patch("/software-examples/page/toggle-publish", [AdminSoftwareExampleController::class, "togglePage"])->name("software-examples.page.toggle-publish");
+    Route::post("/software-examples/reorder", [AdminSoftwareExampleController::class, "reorder"])->name("software-examples.reorder");
+    Route::put("/software-examples/{softwareExample:id}", [AdminSoftwareExampleController::class, "update"])->name("software-examples.update");
+    Route::delete("/software-examples/{softwareExample:id}", [AdminSoftwareExampleController::class, "destroy"])->name("software-examples.destroy");
+    Route::patch("/software-examples/{softwareExample:id}/toggle-publish", [AdminSoftwareExampleController::class, "togglePublish"])->name("software-examples.toggle-publish");
 
     Route::get("/page-sections", [App\Http\Controllers\Admin\PageSectionController::class, "index"])->name("page-sections.index");
     Route::patch("/page-sections/{pageSection}/toggle", [App\Http\Controllers\Admin\PageSectionController::class, "toggle"])->name("page-sections.toggle");

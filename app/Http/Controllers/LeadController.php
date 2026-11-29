@@ -43,7 +43,7 @@ class LeadController extends Controller
         return view("pages.lead-form", [
             "context" => "konsultasi",
             "title" => "Konsultasi Gratis",
-            "subtitle" => "Ceritakan kebutuhan website atau software Anda, tim kami akan segera menghubungi lewat WhatsApp.",
+            "subtitle" => "Ceritakan kebutuhan website atau software Anda, kami akan segera menghubungi lewat WhatsApp.",
             "metaDescription" => "Konsultasi gratis dengan " . Setting::get("website_name") . ": ceritakan kebutuhan website atau software Anda, kami hubungi lewat WhatsApp.",
             "serviceInterested" => $serviceInterested,
             "selectedPackage" => $selectedPackage,
@@ -108,7 +108,7 @@ class LeadController extends Controller
         // Lead-based business model: the team reaches out, the visitor isn't
         // auto-redirected into a WhatsApp chat. See project decision — this
         // replaced the previous Inertia::location() WA handoff.
-        $message = "Terima kasih! Tim kami akan menghubungi Anda dalam 1x24 jam via WhatsApp.";
+        $message = "Terima kasih! Kami akan menghubungi Anda dalam 1x24 jam via WhatsApp.";
 
         // The Blade forms submit via fetch (blade-app.js): answer with JSON
         // instead of redirecting into a full page render nobody displays.

@@ -9,7 +9,7 @@ export default defineConfig({
     },
     plugins: [
         laravel({
-            input: ['resources/js/app.js', 'resources/js/blade-app.js'],
+            input: ['resources/js/app.js', 'resources/js/blade-app.js', 'resources/css/concept-ui.css'],
             refresh: true,
         }),
         vue({

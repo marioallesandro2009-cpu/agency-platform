@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BlogPost;
 use App\Models\PortfolioProject;
 use App\Models\Service;
+use App\Models\SoftwareExample;
 
 class ServiceController extends Controller
 {
@@ -25,7 +26,16 @@ class ServiceController extends Controller
         // shares the generic detail template.
         $view = $service->slug === "jasa-software-custom" ? "pages.custom-software" : "pages.service-detail";
 
+        // Published concept pages for everyone; staff also see them while in draft.
+        $conceptsLive = $view === "pages.custom-software" && SoftwareExample::pageIsLive();
+        $showConcepts = $conceptsLive
+            || ($view === "pages.custom-software" && SoftwareExampleController::isStaff(request()));
+
         return view($view, [
+            "concepts" => $showConcepts
+                ? SoftwareExample::published()->ordered()->get(["id", "title", "slug", "category", "card_summary"])
+                : collect(),
+            "conceptsAreDraft" => $showConcepts && ! $conceptsLive,
             "service" => $service,
             "otherServices" => Service::published()
                 ->where("id", "!=", $service->id)

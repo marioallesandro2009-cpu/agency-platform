@@ -24,7 +24,7 @@
             <div class="relative w-16 h-16 rounded-full border border-brand-400 text-brand-400 text-2xl flex items-center justify-center mx-auto mb-6 shadow-[0_0_40px_-6px_rgb(var(--lime-400)/0.6)]" aria-hidden="true">&#10022;</div>
             <p class="relative font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400 mb-3">Transmisi diterima</p>
             <h2 class="relative font-display font-semibold text-3xl text-white tracking-tight mb-3">Terima Kasih!</h2>
-            <p data-lead-success-message class="relative text-white/60 max-w-sm mx-auto">Tim kami akan menghubungi Anda dalam 1x24 jam via WhatsApp.</p>
+            <p data-lead-success-message class="relative text-white/60 max-w-sm mx-auto">Kami akan menghubungi Anda dalam 1x24 jam via WhatsApp.</p>
         </div>
 
         <div data-lead-body class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">

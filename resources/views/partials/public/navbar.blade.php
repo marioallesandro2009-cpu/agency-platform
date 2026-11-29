@@ -74,6 +74,9 @@
                                 {{ $service['name'] }}
                             </a>
                         @endforeach
+                        @if ($showConceptPages ?? false)
+                            <a href="/contoh-sistem" class="block px-4 py-2.5 text-sm {{ $space ? 'text-white/70 hover:bg-white/5 hover:text-brand-300' : 'text-gray-700 hover:bg-gray-50 hover:text-brand-600' }}">Contoh Sistem</a>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -142,6 +145,9 @@
             @foreach ($dropdownServices as $service)
                 <a href="/{{ $service['slug'] }}" class="block text-sm py-1 {{ $space ? 'text-white/60' : 'text-gray-600' }}">{{ $service['name'] }}</a>
             @endforeach
+            @if ($showConceptPages ?? false)
+                <a href="/contoh-sistem" class="block text-sm py-1 {{ $space ? 'text-white/60' : 'text-gray-600' }}">Contoh Sistem</a>
+            @endif
         </div>
 
         @foreach ($menuItems as $item)

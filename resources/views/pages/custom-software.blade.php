@@ -1,4 +1,11 @@
 @php
+    // Headings are numbered in order, with or without the concept section.
+    $sections = array_merge(['solusi'], $concepts->isNotEmpty() ? ['contoh'] : [], ['diagnosis', 'harga', 'perbandingan', 'proses', 'faq', 'panduan']);
+    $no = [];
+    foreach ($sections as $position => $section) {
+        $no[$section] = str_pad($position + 1, 2, '0', STR_PAD_LEFT);
+    }
+    $no += ['contoh' => null];
     $breadcrumbItems = [
         ['label' => 'Home', 'href' => '/'],
         ['label' => 'Jasa & Layanan', 'href' => '/jasa-website'],
@@ -18,13 +25,6 @@
     ];
 
     $divisions = ['Operasional', 'IT', 'Keuangan', 'Audit', 'SDM', 'Sales', 'Gudang', 'Manajemen'];
-
-    $findings = [
-        ['title' => 'Masalah yang baru diketahui setelah terlambat', 'text' => 'Selisih data, tagihan terlewat, atau kontrak yang habis baru disadari setelah kerugian terjadi, karena tidak ada yang memantau secara terus-menerus.', 'ask' => 'Berapa lama sebelum tim Anda tahu ada yang tidak beres?'],
-        ['title' => 'Jam kerja yang habis untuk pekerjaan berulang', 'text' => 'Staf yang digaji untuk berpikir dan melayani pelanggan justru memindahkan data dan mengerjakan hal yang sama setiap hari.', 'ask' => 'Pekerjaan apa yang seharusnya sudah berjalan otomatis?'],
-        ['title' => 'Aplikasi yang memaksa bisnis Anda berubah', 'text' => 'Aplikasi siap pakai dibuat untuk rata-rata perusahaan. Saat proses Anda berbeda, tim terpaksa memakai cara memutar di luar sistem.', 'ask' => 'Berapa banyak proses yang masih dikerjakan di luar aplikasi?'],
-        ['title' => 'Proses yang bergantung pada satu orang', 'text' => 'Saat karyawan kunci cuti atau keluar, pengetahuannya ikut pergi dan pekerjaan penting ikut berhenti.', 'ask' => 'Apa yang terhenti jika orang itu resign bulan depan?'],
-    ];
 
     $checks = [
         'Gangguan, kesalahan, atau kecurangan baru diketahui setelah ada kerugian',
@@ -138,9 +138,9 @@
         </div>
     </section>
 
-    {{-- 01: what can be built, broad on purpose so it doesn't read as reporting only --}}
+    {{-- what can be built, broad on purpose so it doesn't read as reporting only --}}
     <section id="solusi" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
-        <x-public.corp-heading index="01" label="Solusi" title="Bukan Hanya Laporan. Ini yang Bisa Dibangun untuk Perusahaan Anda" />
+        <x-public.corp-heading :index="$no['solusi']" label="Solusi" title="Bukan Hanya Laporan. Ini yang Bisa Dibangun untuk Perusahaan Anda" />
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             @foreach ($solutions as $group)
                 <article data-reveal class="flex flex-col rounded-sm border border-white/10 bg-space-deep overflow-hidden">
@@ -162,20 +162,24 @@
         <p data-reveal class="mt-6 text-white/65 max-w-3xl">Kebutuhan Anda tidak ada di daftar? Justru di situlah software custom berguna. Kelayakannya kami periksa bersama sebelum Anda memutuskan. Lihat juga <a href="/blog/contoh-software-custom-perusahaan" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">contoh software custom</a> dan <a href="/blog/pembuatan-aplikasi-perusahaan" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">cara memilih platform aplikasi</a>.</p>
     </section>
 
-    {{-- 02: findings, written like an audit --}}
-    <section class="max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
-        <x-public.corp-heading index="02" label="Temuan" title="Empat Risiko Jika Perusahaan Bertahan dengan Cara Lama" />
-        <ol class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            @foreach ($findings as $i => $finding)
-                <li data-reveal class="flex flex-col rounded-sm border border-white/10 border-t-2 border-t-brand-400 bg-space-deep p-5 md:p-6">
-                    <span class="font-mono text-sm text-brand-300 mb-3">Temuan {{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                    <h3 class="font-display font-bold text-xl leading-snug text-white mb-2">{{ $finding['title'] }}</h3>
-                    <p class="text-white/65 leading-relaxed mb-4">{{ $finding['text'] }}</p>
-                    <p class="mt-auto rounded-sm bg-brand-400/15 px-4 py-3 text-white font-semibold leading-snug">{{ $finding['ask'] }}</p>
-                </li>
-            @endforeach
-        </ol>
-    </section>
+    @if ($concepts->isNotEmpty())
+        <section id="contoh-sistem" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 pb-12 md:pb-16">
+            <x-public.corp-heading :index="$no['contoh']" label="Contoh Sistem" title="Contoh Konsep yang Dapat Kami Bangun" />
+            @if ($conceptsAreDraft)
+                <p class="mb-5 text-sm font-semibold text-brand-300" role="status">Draf: bagian ini hanya terlihat oleh admin.</p>
+            @endif
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                @foreach ($concepts as $concept)
+                    <a href="{{ route('software-examples.show', $concept) }}" class="block rounded-sm border border-white/15 bg-space-deep p-5 hover:border-brand-400">
+                        <span class="block font-mono text-[11px] uppercase tracking-[0.1em] text-brand-300 mb-2">{{ $concept->category }}</span>
+                        <span class="block font-display font-bold text-lg leading-snug text-white mb-2">{{ $concept->title }}</span>
+                        <span class="block text-sm text-white/65 leading-relaxed">{{ $concept->card_summary }}</span>
+                    </a>
+                @endforeach
+            </div>
+            <p class="mt-4 text-sm text-white/55">Contoh konsep, bukan proyek klien.</p>
+        </section>
+    @endif
 
     {{-- Before/after: what the same report looks like today and with a system --}}
     <section class="border-y border-white/10 bg-space-deep/60 py-12 md:py-16">
@@ -239,10 +243,10 @@
         </div>
     </section>
 
-    {{-- 03: self-diagnosis; the verdict can honestly say "not yet" --}}
+    {{-- self-diagnosis; the verdict can honestly say "not yet" --}}
     <section id="diagnosis" class="force-dark corp-band scroll-mt-20 py-12 md:py-16 text-white">
         <div class="max-w-[1320px] mx-auto px-4 md:px-8">
-            <x-public.corp-heading index="03" label="Diagnosis" title="Apakah Perusahaan Anda Sudah Membutuhkannya?" />
+            <x-public.corp-heading :index="$no['diagnosis']" label="Diagnosis" title="Apakah Perusahaan Anda Sudah Membutuhkannya?" />
             <div data-need-check class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
                 <fieldset class="lg:col-span-7">
                     <legend class="text-white/80 mb-5">Centang yang terjadi di perusahaan Anda saat ini.</legend>
@@ -279,52 +283,15 @@
         </div>
     </section>
 
-    {{-- 04: cost of waiting, driven only by the visitor's own numbers --}}
-    <section id="hitung-biaya" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
-        <x-public.corp-heading index="04" label="Biaya Menunda" title="Setiap Bulan Menunda Ada Harganya. Berapa Harga Anda?" />
-        <div data-roi-calc data-reveal class="grid grid-cols-1 lg:grid-cols-12 border border-white/15 rounded-sm">
-            <div class="lg:col-span-5 p-6 md:p-8 space-y-5 lg:border-r border-white/15">
-                <label class="block">
-                    <span class="block text-sm font-semibold text-white/80 mb-2">Jumlah staf terlibat</span>
-                    <input data-roi-staff type="number" min="1" max="10000" value="5" inputmode="numeric" class="field-input !pl-4 !rounded-sm w-full font-mono">
-                </label>
-                <label class="block">
-                    <span class="block text-sm font-semibold text-white/80 mb-2">Jam kerja manual per hari, per orang</span>
-                    <input data-roi-hours type="number" min="0" max="24" step="0.5" value="2" inputmode="decimal" class="field-input !pl-4 !rounded-sm w-full font-mono">
-                </label>
-                <label class="block">
-                    <span class="block text-sm font-semibold text-white/80 mb-2">Biaya per jam (Rp)</span>
-                    <input data-roi-rate type="number" min="0" step="5000" value="50000" inputmode="numeric" class="field-input !pl-4 !rounded-sm w-full font-mono">
-                </label>
-            </div>
-            <div class="lg:col-span-7 p-6 md:p-8 flex flex-col border-t lg:border-t-0 border-white/15" aria-live="polite">
-                <p class="text-sm font-semibold text-white/70 mb-2">Biaya setiap bulan menunda</p>
-                <p data-roi-monthly class="font-mono font-medium text-3xl sm:text-4xl xl:text-5xl tracking-tight text-brand-300 [overflow-wrap:anywhere] mb-6">Rp11.000.000</p>
-                <dl class="border-t border-white/15 mb-6">
-                    <div class="flex items-baseline justify-between gap-4 py-3 border-b border-white/10">
-                        <dt class="text-white/70">Per tahun</dt>
-                        <dd data-roi-yearly class="font-mono text-white text-right [overflow-wrap:anywhere]">Rp132.000.000</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-3 border-b border-white/10">
-                        <dt class="text-white/70">Jam kerja per bulan (22 hari)</dt>
-                        <dd data-roi-monthly-hours class="font-mono text-white">220</dd>
-                    </div>
-                </dl>
-                <p class="text-sm text-white/55 leading-relaxed mb-6">Ini biaya proses saat ini, bukan janji penghematan. Tidak semua jam bisa diotomasi; berapa yang realistis kita hitung bersama.</p>
-                <div class="mt-auto"><a href="{{ $consultUrl }}" class="btn-space btn-space--pill">Hitung Bersama Kami <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a></div>
-            </div>
-        </div>
-    </section>
-
-    {{-- 05: pricing is handled in conversation, so this block only routes to contact --}}
+    {{-- pricing is handled in conversation, so this block only routes to contact --}}
     <section id="harga" class="force-dark corp-band relative overflow-hidden scroll-mt-20 text-white">
         <img src="/images/software/server-rack.webp" alt="" aria-hidden="true" width="1280" height="852" loading="lazy" class="absolute inset-y-0 right-0 w-full lg:w-1/2 h-full object-cover opacity-40">
         <div class="absolute inset-0 bg-gradient-to-r from-[#0b2a6f] from-50% to-[#0b2a6f]/40" aria-hidden="true"></div>
         <div class="relative max-w-[1320px] mx-auto px-4 md:px-8 py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             <div class="lg:col-span-7">
-                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/70 mb-4">05 &nbsp; Harga</p>
+                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/70 mb-4">{{ $no['harga'] }} &nbsp; Harga</p>
                 <h2 class="font-display font-bold text-2xl md:text-4xl leading-[1.12] text-white mb-4 [text-wrap:balance]">Harga Disesuaikan dengan Kebutuhan Perusahaan Anda</h2>
-                <p class="text-white/80 md:text-lg leading-relaxed max-w-2xl">Hubungi kami dan ceritakan kebutuhannya. Tim kami akan menyiapkan estimasi yang sesuai untuk perusahaan Anda.</p>
+                <p class="text-white/80 md:text-lg leading-relaxed max-w-2xl">Hubungi kami dan ceritakan kebutuhannya. Kami akan menyiapkan estimasi yang sesuai untuk perusahaan Anda.</p>
             </div>
             <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
                 <a href="/kontak" class="btn-space btn-space--lg btn-space--pill">Hubungi Kami <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
@@ -335,9 +302,9 @@
         </div>
     </section>
 
-    {{-- 06: honest comparison --}}
+    {{-- honest comparison --}}
     <section class="max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
-        <x-public.corp-heading index="06" label="Perbandingan" title="Tiga Pilihan, dan Kapan Masing-Masing Tepat" />
+        <x-public.corp-heading :index="$no['perbandingan']" label="Perbandingan" title="Tiga Pilihan, dan Kapan Masing-Masing Tepat" />
         <div data-reveal class="overflow-x-auto" tabindex="0" role="region" aria-label="Tabel perbandingan pilihan software">
             <table class="w-full min-w-[720px] text-left border-collapse">
                 <thead>
@@ -366,10 +333,10 @@
         <p data-reveal class="mt-7 text-white/65 max-w-3xl">Kalau aplikasi yang sudah ada ternyata cukup untuk kebutuhan Anda, kami akan menyampaikannya saat diskusi awal.</p>
     </section>
 
-    {{-- 07: process, each step with its deliverable --}}
+    {{-- process, each step with its deliverable --}}
     <section class="border-y border-white/10 bg-space-deep/60 py-12 md:py-16">
         <div class="max-w-[1320px] mx-auto px-4 md:px-8">
-            <x-public.corp-heading index="07" label="Cara Kerja" title="Setiap Tahap Punya Hasil yang Bisa Anda Periksa" />
+            <x-public.corp-heading :index="$no['proses']" label="Cara Kerja" title="Setiap Tahap Punya Hasil yang Bisa Anda Periksa" />
             <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-px bg-white/15 border border-white/15">
                 @foreach ($process as $i => $step)
                     <li data-reveal class="bg-space-void p-5 flex flex-col min-h-[12rem]">
@@ -386,7 +353,7 @@
         <section class="max-w-[1320px] mx-auto px-4 md:px-8 pb-12 md:pb-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16">
                 <div class="lg:col-span-4">
-                    <x-public.corp-heading index="08" label="FAQ" title="Pertanyaan Umum" class="!mb-0" />
+                    <x-public.corp-heading :index="$no['faq']" label="FAQ" title="Pertanyaan Umum" class="!mb-0" />
                 </div>
                 <div class="lg:col-span-8 border-t border-white/15">
                     @foreach ($service->faqs as $faq)
@@ -405,7 +372,7 @@
 
     @if ($relatedPosts->isNotEmpty())
         <section class="max-w-[1320px] mx-auto px-4 md:px-8 pb-12 md:pb-16">
-            <x-public.corp-heading index="09" label="Panduan" title="Bahan untuk Rapat Internal Anda" />
+            <x-public.corp-heading :index="$no['panduan']" label="Panduan" title="Bahan untuk Rapat Internal Anda" />
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 @foreach ($relatedPosts as $post)
                     <a href="/blog/{{ $post->slug }}" data-reveal class="group block">

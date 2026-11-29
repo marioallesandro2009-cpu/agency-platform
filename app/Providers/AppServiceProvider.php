@@ -8,6 +8,7 @@ use App\Models\MascotAsset;
 use App\Models\NavItem;
 use App\Models\Service;
 use App\Models\Setting;
+use App\Models\SoftwareExample;
 use App\Support\IndexNow;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Facades\View;
@@ -78,6 +79,8 @@ class AppServiceProvider extends ServiceProvider
                         'settings' => collect($publicGroups)
                             ->mapWithKeys(fn (string $group) => [$group => $settingsGrouped[$group] ?? []])
                             ->toArray(),
+                        // Menu and footer links appear only once the concept pages are published.
+                        'showConceptPages' => SoftwareExample::pageIsLive(),
                         'navServices' => Service::published()->ordered()->get(['id', 'name', 'slug']),
                         'navMenu' => NavItem::visible()->ordered()->get(['id', 'label', 'url']),
                         'mascots' => MascotAsset::where('is_active', true)->get()->keyBy('placement_key')

@@ -59,7 +59,7 @@
                 <div class="hidden lg:block relative overflow-hidden rounded-2xl border border-brand-400/30 bg-space-deep p-6">
                     <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
                     <p class="relative font-display font-semibold text-lg text-white mb-2">Masih ada pertanyaan?</p>
-                    <p class="relative text-sm text-white/55 mb-5">Tim kami siap membantu kebutuhan spesifik Anda.</p>
+                    <p class="relative text-sm text-white/55 mb-5">Kami siap membantu kebutuhan spesifik Anda.</p>
                     <a href="/konsultasi" class="relative btn-space btn-space--pill">Konsultasi Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
@@ -105,7 +105,7 @@
         <div data-reveal class="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-space-deep px-6 py-12 text-center">
             <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
             <h2 class="relative font-display font-semibold text-2xl text-white tracking-tight mb-3">Masih ada pertanyaan?</h2>
-            <p class="relative text-white/55 mb-8">Tim kami siap membantu menjawab kebutuhan spesifik Anda.</p>
+            <p class="relative text-white/55 mb-8">Kami siap membantu menjawab kebutuhan spesifik Anda.</p>
             <a href="/konsultasi" class="relative btn-space btn-space--lg btn-space--pill">Konsultasi Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>

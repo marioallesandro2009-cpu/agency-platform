@@ -248,7 +248,7 @@
                         <h2 data-reveal data-reveal-delay="80" class="font-display font-semibold text-3xl md:text-5xl leading-[1.05] tracking-tight text-white mb-5 [text-wrap:balance]">
                             Siap Membangun {{ $service->name }} Anda?
                         </h2>
-                        <p data-reveal data-reveal-delay="120" class="text-white/60">Ceritakan kebutuhan Anda, tim kami akan bantu wujudkan dalam waktu singkat.</p>
+                        <p data-reveal data-reveal-delay="120" class="text-white/60">Ceritakan kebutuhan Anda, kami akan bantu wujudkan dalam waktu singkat.</p>
                     </div>
 
                     <div class="lg:col-span-7">
@@ -256,7 +256,7 @@
                             <span class="text-brand-400 text-xl leading-none shrink-0 mt-0.5" aria-hidden="true">&#10022;</span>
                             <div>
                                 <p class="font-semibold text-white mb-1">Terima kasih!</p>
-                                <p class="text-sm text-gray-300">Tim kami akan menghubungi Anda dalam 1x24 jam via WhatsApp.</p>
+                                <p class="text-sm text-gray-300">Kami akan menghubungi Anda dalam 1x24 jam via WhatsApp.</p>
                             </div>
                         </div>
 

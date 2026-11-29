@@ -261,7 +261,7 @@
         <x-public.contact-cta
             form-id="about-cta-form"
             title="Siap Bekerja Sama dengan Kami?"
-            description="Ceritakan kebutuhan website Anda, tim kami akan bantu wujudkan dalam waktu singkat."
+            description="Ceritakan kebutuhan website Anda, kami akan bantu wujudkan dalam waktu singkat."
         />
     </div>
 </x-layouts.public>

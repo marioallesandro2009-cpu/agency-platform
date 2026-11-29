@@ -261,7 +261,7 @@ function toggleFaq(index) {
         <ContactCtaForm
             eyebrow="Mulai Sekarang"
             :title="'Siap Membangun ' + service.name + ' Anda?'"
-            :description="'Ceritakan kebutuhan Anda, tim kami akan bantu wujudkan dalam waktu singkat.'"
+            :description="'Ceritakan kebutuhan Anda, kami akan bantu wujudkan dalam waktu singkat.'"
         />
     </PublicLayout>
 </template>

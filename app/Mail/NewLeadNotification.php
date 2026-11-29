@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use App\Models\Lead;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -22,6 +23,8 @@ class NewLeadNotification extends Mailable
     {
         return new Envelope(
             subject: "Lead Baru: {$this->lead->name}",
+            // "Reply" in the inbox goes to the prospect, not back to the website.
+            replyTo: $this->lead->email ? [new Address($this->lead->email, $this->lead->name)] : [],
         );
     }
 
