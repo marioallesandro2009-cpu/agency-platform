@@ -79,6 +79,17 @@ Tanpa OPcache, PHP membaca ulang ratusan file setiap ada pengunjung. Di server p
 
 ## 6b. Update rutin setelah deploy pertama
 
+**Backup database dulu** kalau deploy memuat migrasi (`git diff --name-only HEAD origin/main -- database/migrations`). Simpan di `~/backups` (di luar folder publik), lalu pastikan berkasnya utuh sebelum lanjut:
+
+```bash
+mkdir -p ~/backups && chmod 700 ~/backups
+F=~/backups/predeploy-$(date +%Y%m%d-%H%M).sql.gz
+mysqldump --single-transaction --no-tablespaces -u USER_DB -p NAMA_DB | gzip > "$F" && chmod 600 "$F"
+gzip -t "$F" && zcat "$F" | tail -1   # harus berbunyi "Dump completed"
+```
+
+USER_DB dan NAMA_DB ada di `.env` server; password diketik saat diminta, jangan ditaruh di baris perintah. Kalau backup gagal, jangan jalankan migrasi.
+
 Jalankan dari folder project di server:
 
 ```bash
@@ -106,6 +117,10 @@ Email "Lead Baru" dikirim langsung saat form dikirim, tanpa antrean, jadi tidak 
    ```
    Perintah ini mencetak mailer yang dipakai dan mengirim email uji. Cek kotak masuk dan folder spam. Kalau hasilnya "hanya ditulis ke log", `MAIL_MAILER` masih `log`.
 5. Kirim satu lead uji lewat `/konsultasi`, lalu pastikan email "Lead Baru" tiba dan lead muncul di admin Leads.
+
+Status produksi per 29 November 2026: `MAIL_MAILER=smtp` (mail.exodineweb.com, port 465), `QUEUE_CONNECTION=sync`, penerima `contact@exodineweb.com`, dan forwarder cPanel meneruskan `contact@` ke Gmail pemilik. Email uji sampai ke kotak masuk.
+
+Kalau email lead tidak datang, periksa berurutan: menu Leads di admin (lead tetap tersimpan), `grep "Notifikasi lead gagal" storage/logs/laravel.log`, `php artisan mail:test`, lalu cPanel, Forwarders. Tidak perlu cron atau `queue:work`; jangan menambahkan `ShouldQueue` ke `NewLeadNotification` tanpa memasang pekerja antrean.
 
 ## 6d. Checklist berkala di cPanel dan layanan luar
 
