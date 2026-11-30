@@ -11,7 +11,7 @@
 ])
 
 <div {{ $attributes->class(['mb-12 md:mb-16', 'text-center max-w-3xl mx-auto' => $center]) }}>
-    <div data-reveal class="flex items-center gap-4 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-white/45 mb-6 {{ $center ? 'justify-center' : '' }}">
+    <div data-reveal class="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-white/70 mb-6 {{ $center ? 'justify-center' : '' }}">
         @if ($index !== null && $index !== false)
             <span class="text-brand-400">[ {{ str_pad($index, 2, '0', STR_PAD_LEFT) }} ]</span>
         @endif

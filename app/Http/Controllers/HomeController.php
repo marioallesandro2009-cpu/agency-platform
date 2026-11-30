@@ -8,6 +8,7 @@ use App\Models\PageSection;
 use App\Models\PortfolioProject;
 use App\Models\PricingPackage;
 use App\Models\Service;
+use App\Models\SoftwareExample;
 use App\Models\Testimonial;
 
 class HomeController extends Controller
@@ -79,6 +80,10 @@ class HomeController extends Controller
 
         return view("pages.home", [
             "sections" => $visibleTypes,
+            // Shown only once the concept pages are published.
+            "concepts" => SoftwareExample::pageIsLive()
+                ? SoftwareExample::published()->ordered()->limit(3)->get()
+                : collect(),
             "hero" => $hero,
             "about" => $about,
             "servicesSection" => $this->sectionMeta($servicesSection),

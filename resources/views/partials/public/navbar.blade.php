@@ -107,7 +107,7 @@
                             target="_blank" rel="noopener"
                             class="btn-space btn-space--glass"
                         >
-                            Konsultasi Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span>
+                            Chat WhatsApp <span class="btn-space__arrow" aria-hidden="true">&rarr;</span>
                         </a>
                     @else
                         <a
@@ -115,7 +115,7 @@
                             target="_blank" rel="noopener"
                             class="inline-flex items-center justify-center gap-1.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-6 py-3 text-sm font-semibold uppercase tracking-wide rounded-md hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0 bg-brand-600 text-white hover:bg-brand-700"
                         >
-                            Konsultasi Gratis
+                            Chat WhatsApp
                         </a>
                     @endif
                 </div>

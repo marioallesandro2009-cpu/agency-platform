@@ -371,6 +371,12 @@ textarea.field-input {
         background: linear-gradient(0deg, rgb(var(--space-void)) 15%, rgb(var(--space-void) / 0.55) 55%, rgb(var(--space-void) / 0.2) 100%);
     }
 }
+/* Phones: the planet is background, not the first thing to read past. */
+@media (max-width: 767px) {
+    .space-hero .planet-bg {
+        filter: brightness(0.45);
+    }
+}
 .space-hero__title-glow {
     color: #fff;
     filter: drop-shadow(0 0 30px rgb(163 230 53 / 0.22));

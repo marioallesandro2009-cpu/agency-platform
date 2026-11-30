@@ -57,24 +57,12 @@
 
         {{-- Hero: full-screen dot-matrix planet --}}
         @if ($type === 'hero' && $hero)
-            <section class="space-hero force-dark relative min-h-[100svh] flex flex-col overflow-hidden bg-space-void text-white">
+            <section class="space-hero force-dark relative min-h-[88svh] md:min-h-[100svh] flex flex-col overflow-hidden bg-space-void text-white">
                 <div class="planet-bg z-0" data-planet aria-hidden="true"></div>
                 <div class="space-hero__scrim absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
 
-                {{-- HUD: object label beside the planet --}}
-                <div class="hidden md:block absolute z-[2] top-[15%] right-[5%] font-mono text-[10px] uppercase tracking-[0.22em] text-white/50" aria-hidden="true">
-                    <p class="text-brand-400 mb-1">[ exo ] &mdash; 01</p>
-                    <p class="text-white/80">Planet {{ $settings['general']['website_name'] ?? '' }}</p>
-                    <p>Orbit stabil &middot; 24/7 online</p>
-                </div>
-
-                <div class="relative z-10 flex-1 flex items-end max-w-[1440px] w-full mx-auto px-4 md:px-8 pt-32 pb-28 md:pb-32">
+                <div class="relative z-10 flex-1 flex items-end max-w-[1440px] w-full mx-auto px-4 md:px-8 pt-24 md:pt-32 pb-24 md:pb-32">
                     <div class="max-w-4xl">
-                        <p data-reveal-load class="flex items-center gap-3 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-white/55 mb-6">
-                            <span class="text-brand-400">[ 00 ]</span>
-                            <span class="h-px w-10 bg-white/25"></span>
-                            {{ $hero['eyebrow'] ?? '' }}
-                        </p>
                         {{-- Words rise in on load (pure CSS, data-split="load"); the final
                              word is the serif-italic accent. --}}
                         @php
@@ -83,6 +71,9 @@
                             $w = 0;
                         @endphp
                         <h1 data-split="load" class="font-display uppercase leading-[0.98] tracking-tight mb-7 [text-wrap:balance]">
+                            @if (!empty($hero['eyebrow']))
+                                <span class="block font-mono font-normal text-xs md:text-sm tracking-[0.18em] leading-relaxed text-brand-300 mb-5">{{ $hero['eyebrow'] }}</span>
+                            @endif
                             <span class="sr-only">{{ $hero['title'] ?? '' }}</span>
                             <span aria-hidden="true">
                                 @if ($leadWords)
@@ -95,7 +86,7 @@
                                 </span>
                             </span>
                         </h1>
-                        <p data-reveal-load style="--d: 160ms" class="text-base md:text-lg text-white/60 leading-relaxed max-w-xl mb-10">
+                        <p data-reveal-load style="--d: 160ms" class="text-base md:text-lg text-white/70 leading-relaxed max-w-xl mb-10">
                             {{ $hero['subtitle'] ?? '' }}
                         </p>
                         <div data-reveal-load style="--d: 240ms" class="flex flex-col sm:flex-row sm:flex-wrap items-start gap-3">
@@ -111,19 +102,18 @@
 
                 {{-- HUD bottom bar --}}
                 <div class="absolute z-10 inset-x-0 bottom-0 border-t border-white/10" aria-hidden="true">
-                    <div class="max-w-[1440px] mx-auto px-4 md:px-8 h-14 flex items-center justify-between gap-6 font-mono text-[10px] uppercase tracking-[0.22em] text-white/40">
+                    <div class="max-w-[1440px] mx-auto px-4 md:px-8 h-14 flex items-center justify-between gap-6 font-mono text-xs uppercase tracking-[0.22em] text-white/70">
                         <span class="flex items-center gap-3">
                             <span class="scroll-cue relative block w-px h-6 bg-white/15 overflow-hidden"><span class="absolute inset-x-0 top-0 h-2 bg-brand-400"></span></span>
                             Scroll untuk menjelajah
                         </span>
-                        <span class="hidden md:inline">06&deg;12&prime; S &mdash; 106&deg;49&prime; E</span>
-                        <span class="hidden sm:flex items-center gap-2 tabular-nums">
-                            <span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse motion-reduce:animate-none"></span>
-                            <span data-hud-clock>--:--:-- WIB</span>
-                        </span>
                     </div>
                 </div>
             </section>
+        @endif
+
+        @if ($loop->first)
+            @include('partials.public.home-offer')
         @endif
 
         {{-- About --}}
@@ -132,7 +122,7 @@
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 lg:items-center gap-8 lg:gap-0">
                         <div data-reveal="right" class="lg:col-start-6 lg:col-span-7 lg:row-start-1 relative z-10 rounded-2xl border border-white/10 bg-space-deep/70 p-8 md:p-12 mx-4 lg:mx-0 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
-                            <div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.25em] text-white/45 mb-6">
+                            <div class="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-white/70 mb-6">
                                 <span class="text-brand-400">[ {{ str_pad($sectionNumber('about'), 2, '0', STR_PAD_LEFT) }} ]</span>
                                 <span>Tentang kami</span>
                                 <span class="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent"></span>
@@ -140,14 +130,14 @@
                             <h2 class="font-display font-semibold text-3xl md:text-5xl tracking-tight text-white mb-6 leading-[1.05] text-left [text-wrap:balance]">
                                 {{ $about['title'] ?? '' }}
                             </h2>
-                            <p class="text-white/60 text-left leading-relaxed mb-8">{{ $about['description'] ?? '' }}</p>
+                            <p class="text-white/70 text-left leading-relaxed mb-8">{{ $about['description'] ?? '' }}</p>
                             @if (!empty($about['button_text']))
                                 <a href="{{ $about['button_url'] ?: '/tentang-kami' }}" class="btn-space btn-space--lg btn-space--pill">
                                     {{ $about['button_text'] }} <span class="btn-space__arrow" aria-hidden="true">&rarr;</span>
                                 </a>
                             @endif
                             @if (!empty($about['extra_note']))
-                                <p class="font-mono text-xs text-white/40 mt-5">{{ $about['extra_note'] }}</p>
+                                <p class="font-mono text-xs text-white/70 mt-5">{{ $about['extra_note'] }}</p>
                             @endif
 
                             @if ($mascots['kenalan_dekat_kami']['image_path'] ?? null)
@@ -185,11 +175,11 @@
                                     <div class="flex items-start justify-between gap-4 mb-6">
                                         <span class="font-display font-extrabold text-6xl md:text-7xl leading-none tabular-nums text-transparent [-webkit-text-stroke:1px_rgb(var(--ink)/0.22)] transition-all duration-500 group-hover:[-webkit-text-stroke:1px_rgb(var(--lime-400)/0.8)]" aria-hidden="true">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                         @if ($service->badge_label)
-                                            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-300 border border-brand-400/30 bg-brand-400/10 px-2.5 py-1 rounded-full">{{ $service->badge_label }}</p>
+                                            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-300 border border-brand-400/30 bg-brand-400/10 px-2.5 py-1 rounded-full">{{ $service->badge_label }}</p>
                                         @endif
                                     </div>
                                     <h3 class="font-display font-semibold text-2xl md:text-3xl text-white tracking-tight mb-4">{{ $service->name }}</h3>
-                                    <p class="text-white/55 leading-relaxed mb-5 max-w-md">{{ $service->short_description }}</p>
+                                    <p class="text-white/70 leading-relaxed mb-5 max-w-md">{{ $service->short_description }}</p>
                                     <ul class="text-sm text-white/70 space-y-2 mb-7">
                                         @foreach (collect($service->features ?? [])->take(3) as $feature)
                                             <li class="flex items-start gap-3">
@@ -234,7 +224,7 @@
                                 @endif
                                 <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, transparent 45%, rgb(var(--space-void)) 100%);"></div>
                                 @if ($project->project_type === 'personal')
-                                    <span class="absolute left-5 top-5 font-mono text-[10px] uppercase tracking-[0.18em] text-white border border-white/20 bg-black/40 px-3 py-1 rounded-full">Contoh Kapabilitas</span>
+                                    <span class="absolute left-5 top-5 font-mono text-xs uppercase tracking-[0.18em] text-white border border-white/20 bg-black/40 px-3 py-1 rounded-full">Contoh Kapabilitas</span>
                                 @endif
                                 <div class="gallery-panel__label absolute left-5 bottom-5 flex items-center gap-3 text-white">
                                     <span class="h-8 w-px flex-shrink-0 bg-brand-400"></span>
@@ -288,7 +278,7 @@
                                     </span>
                                 @endforeach
                                 <span class="radar__core"></span>
-                                <span class="absolute left-1/2 -bottom-8 -translate-x-1/2 font-mono text-[9px] uppercase tracking-[0.3em] text-white/55 whitespace-nowrap">Scan &middot; {{ str_pad($whyCount, 2, '0', STR_PAD_LEFT) }} sinyal</span>
+                                <span class="absolute left-1/2 -bottom-8 -translate-x-1/2 font-mono text-[9px] uppercase tracking-[0.3em] text-white/70 whitespace-nowrap">Scan &middot; {{ str_pad($whyCount, 2, '0', STR_PAD_LEFT) }} sinyal</span>
                             </div>
                         </div>
                     </div>
@@ -302,12 +292,12 @@
                                 tabindex="0"
                                 class="radar-row group relative flex gap-6 md:gap-8 py-8 md:py-10 outline-none {{ $rowIndent[$index % count($rowIndent)] }} {{ $index === 0 ? 'is-active' : '' }}"
                             >
-                                <span class="radar-row__node relative z-10 mt-2 w-14 h-14 shrink-0 rounded-full border border-white/15 bg-space-void flex items-center justify-center font-mono text-[11px] text-white/50 transition-all duration-300">
+                                <span class="radar-row__node relative z-10 mt-2 w-14 h-14 shrink-0 rounded-full border border-white/15 bg-space-void flex items-center justify-center font-mono text-xs text-white/70 transition-all duration-300">
                                     {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                                 </span>
                                 <div class="min-w-0 max-w-xl">
                                     <h3 class="radar-row__title font-display font-semibold text-2xl md:text-4xl leading-[1.05] tracking-tight text-white/70 transition-colors duration-300 mb-3">{{ $item['title'] ?? '' }}</h3>
-                                    <p class="text-white/50 leading-relaxed transition-colors duration-300 group-hover:text-white/70">{{ $item['description'] ?? '' }}</p>
+                                    <p class="text-white/70 leading-relaxed transition-colors duration-300 group-hover:text-white/70">{{ $item['description'] ?? '' }}</p>
                                     <span class="radar-row__bar block h-px mt-6 bg-gradient-to-r from-brand-400 to-transparent origin-left" aria-hidden="true"></span>
                                 </div>
                             </li>
@@ -335,9 +325,9 @@
                                     <div class="process-node relative w-16 h-16 mx-auto mb-6 rounded-full border border-white/15 bg-space-deep flex items-center justify-center text-brand-400">
                                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $processIcons[$index % 4] !!}</svg>
                                     </div>
-                                    <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400 mb-3">Step {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</p>
+                                    <p class="font-mono text-xs uppercase tracking-[0.25em] text-brand-400 mb-3">Step {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</p>
                                     <h3 class="font-display font-semibold text-lg text-white tracking-tight mb-2">{{ $step['title'] ?? '' }}</h3>
-                                    <p class="text-sm text-white/55 leading-relaxed max-w-xs mx-auto">{{ $step['description'] ?? '' }}</p>
+                                    <p class="text-sm text-white/70 leading-relaxed max-w-xs mx-auto">{{ $step['description'] ?? '' }}</p>
                                 </div>
                             @endforeach
                         </div>
@@ -369,7 +359,7 @@
                                     class="group relative flex flex-col md:flex-row md:items-center gap-4 md:gap-8 rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-5 md:px-8 md:py-6 transition-colors duration-300 hover:border-brand-400/50 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
                                 >
                                     <div class="flex items-center gap-4 md:w-64 shrink-0">
-                                        <span class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-white/60 transition-colors group-hover:bg-brand-400 group-hover:text-space-void group-hover:border-brand-400">
+                                        <span class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-white/70 transition-colors group-hover:bg-brand-400 group-hover:text-space-void group-hover:border-brand-400">
                                             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $categoryIcons[$cat['value']] !!}</svg>
                                         </span>
                                         <span>
@@ -413,7 +403,7 @@
                     <span class="absolute -left-4 -top-16 font-display font-extrabold text-[16rem] leading-none text-transparent [-webkit-text-stroke:1px_rgb(var(--lime-400)/0.25)] select-none pointer-events-none" aria-hidden="true">&ldquo;</span>
 
                     <figure data-reveal class="relative lg:col-span-7 lg:pt-16">
-                        <div class="flex items-center gap-3 mb-8 font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">
+                        <div class="flex items-center gap-3 mb-8 font-mono text-xs uppercase tracking-[0.25em] text-white/70">
                             <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
                             Transmisi klien
                             <span class="text-brand-400" aria-label="Rating {{ $leadQuote->rating }} dari 5">{{ str_repeat('★', (int) $leadQuote->rating) }}</span>
@@ -425,7 +415,7 @@
                             <span class="w-12 h-px bg-brand-400" aria-hidden="true"></span>
                             <span>
                                 <span class="block font-display font-semibold text-white">{{ $leadQuote->name }}</span>
-                                <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mt-1">{{ $leadQuote->position }}@if($leadQuote->company) / {{ $leadQuote->company }}@endif</span>
+                                <span class="block font-mono text-xs uppercase tracking-[0.18em] text-white/70 mt-1">{{ $leadQuote->position }}@if($leadQuote->company) / {{ $leadQuote->company }}@endif</span>
                             </span>
                         </figcaption>
                     </figure>
@@ -436,12 +426,12 @@
                             <figure class="relative rounded-2xl border border-white/10 bg-space-deep/80 p-6 md:p-7 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] transition-transform duration-500 hover:!rotate-0 {{ $tilts[$i % count($tilts)] }} {{ $i === 0 ? 'lg:mt-24' : 'lg:-mt-2' }}">
                                 <div class="flex items-center justify-between mb-4">
                                     <span></span>
-                                    <span class="font-mono text-[10px] text-white/40" aria-label="Rating {{ $t->rating }} dari 5">{{ str_repeat('★', (int) $t->rating) }}</span>
+                                    <span class="font-mono text-xs text-white/70" aria-label="Rating {{ $t->rating }} dari 5">{{ str_repeat('★', (int) $t->rating) }}</span>
                                 </div>
                                 <blockquote class="text-white/80 leading-relaxed mb-5">&ldquo;{{ $t->testimonial }}&rdquo;</blockquote>
                                 <figcaption>
                                     <span class="block font-display font-semibold text-sm text-white">{{ $t->name }}</span>
-                                    <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mt-1">{{ $t->position }}@if($t->company) / {{ $t->company }}@endif</span>
+                                    <span class="block font-mono text-xs uppercase tracking-[0.18em] text-white/70 mt-1">{{ $t->position }}@if($t->company) / {{ $t->company }}@endif</span>
                                 </figcaption>
                             </figure>
                             </div>
@@ -472,11 +462,11 @@
                                     aria-controls="home-faq-answer-{{ $faq->id }}"
                                     class="group w-full flex items-center gap-5 py-6 text-left"
                                 >
-                                    <span class="font-mono text-[10px] tracking-[0.2em] text-white/55 shrink-0">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="font-mono text-xs tracking-[0.2em] text-white/70 shrink-0">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                     <span class="flex-1 font-semibold text-white/85 transition-colors group-hover:text-brand-300">{{ $faq->question }}</span>
                                     <span data-faq-icon aria-hidden="true" class="w-8 h-8 shrink-0 rounded-full border border-white/15 flex items-center justify-center text-brand-400 transition-transform duration-300">+</span>
                                 </button>
-                                <div id="home-faq-answer-{{ $faq->id }}" class="hidden pb-6 pl-10 pr-12 text-white/55 leading-relaxed">{{ $faq->answer }}</div>
+                                <div id="home-faq-answer-{{ $faq->id }}" class="hidden pb-6 pl-10 pr-12 text-white/70 leading-relaxed">{{ $faq->answer }}</div>
                             </div>
                         @endforeach
                     </div>
@@ -512,10 +502,10 @@
                                     <img src="{{ \App\Support\Img::url($leadPost->featured_image, 960) }}" srcset="{{ \App\Support\Img::srcset($leadPost->featured_image, [480, 960, 1280, 1600]) }}" sizes="(min-width: 1024px) 55vw, 100vw" alt="{{ $leadPost->title }}" width="800" height="640" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100">
                                 @endif
                                 <div class="absolute inset-0 bg-gradient-to-t from-space-void via-space-void/40 to-transparent" aria-hidden="true"></div>
-                                <span class="absolute top-5 left-5 font-mono text-[10px] uppercase tracking-[0.2em] bg-brand-400 text-space-void px-3 py-1 rounded-full">Log &middot; 01</span>
+                                <span class="absolute top-5 left-5 font-mono text-xs uppercase tracking-[0.2em] bg-brand-400 text-space-void px-3 py-1 rounded-full">Log &middot; 01</span>
                                 <span class="absolute top-5 right-5 w-11 h-11 rounded-full border border-white/25 bg-black/30 flex items-center justify-center text-white transition-transform duration-500 group-hover:-rotate-45" aria-hidden="true">&rarr;</span>
                                 <div class="absolute inset-x-0 bottom-0 p-6 md:p-10">
-                                    <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 mb-4">
+                                    <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/70 mb-4">
                                         @if ($leadPost->category)
                                             <span class="text-brand-300">{{ $leadPost->category->name }}</span>
                                         @endif
@@ -527,7 +517,7 @@
                         </article>
 
                         <div class="lg:col-span-5 xl:col-span-4 lg:pt-24">
-                            <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-white/55 mb-6 flex items-center gap-3">
+                            <p class="font-mono text-xs uppercase tracking-[0.25em] text-white/70 mb-6 flex items-center gap-3">
                                 <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
                                 Transmisi terbaru
                             </p>
@@ -537,7 +527,7 @@
                                         <a href="/blog/{{ $post->slug }}" class="group relative flex items-center gap-5 rounded-2xl border border-transparent p-4 -mx-4 transition-colors hover:border-white/10 hover:bg-white/[0.03]">
                                             <span class="font-display font-extrabold text-5xl leading-none tabular-nums text-transparent [-webkit-text-stroke:1px_rgb(var(--ink)/0.22)] transition-all duration-300 group-hover:[-webkit-text-stroke:1px_rgb(var(--lime-400)/0.9)]" aria-hidden="true">{{ str_pad($i + 2, 2, '0', STR_PAD_LEFT) }}</span>
                                             <span class="min-w-0 flex-1">
-                                                <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-1.5">
+                                                <span class="block font-mono text-xs uppercase tracking-[0.18em] text-white/70 mb-1.5">
                                                     @if ($post->category)<span class="text-brand-400">{{ $post->category->name }}</span> &middot; @endif{{ $postDate($post) }}
                                                 </span>
                                                 <span class="block font-display font-semibold text-white tracking-tight leading-snug line-clamp-2 transition-colors group-hover:text-brand-300">{{ $post->title }}</span>
@@ -560,9 +550,6 @@
 
         {{-- Final CTA (lead capture form) --}}
         @if ($type === 'cta' && $ctaSection)
-            <x-public.offer-band pains="bisnis" />
-            @php($offerShown = true)
-
             <section class="contact-cta relative py-24 md:py-32 overflow-hidden">
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8 relative">
                   <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-space-deep/70 px-6 py-12 md:px-14 md:py-16">
@@ -593,7 +580,7 @@
 
                         <div class="w-full md:w-3/5">
                             @if (!empty($ctaSection['subtitle']))
-                                <p data-reveal class="flex items-center gap-3 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-white/50 mb-5">
+                                <p data-reveal class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-white/70 mb-5">
                                     <span class="text-brand-400">[ {{ str_pad($sectionNumber('cta'), 2, '0', STR_PAD_LEFT) }} ]</span>
                                     {{ $ctaSection['subtitle'] }}
                                 </p>
@@ -645,7 +632,7 @@
                                         <textarea name="message" rows="3" placeholder="Pesan (opsional)" class="field-input"></textarea>
                                     </div>
                                 </div>
-                                <button type="submit" data-lead-submit class="lead-submit">Kirim Pesan</button>
+                                <button type="submit" data-lead-submit class="lead-submit">Minta Contoh Layar Gratis</button>
                             </form>
                         </div>
                     </div>
@@ -656,8 +643,8 @@
 
     @endforeach
 
-    {{-- Without a contact section the offer still has to be on the page. --}}
-    @unless ($offerShown ?? false)
-        <x-public.offer-band pains="bisnis" />
-    @endunless
+    {{-- With every section hidden the offer still has to be on the page. --}}
+    @if ($sections->isEmpty())
+        @include('partials.public.home-offer')
+    @endif
 </x-layouts.public>

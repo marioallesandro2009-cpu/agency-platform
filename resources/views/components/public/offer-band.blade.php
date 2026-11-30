@@ -35,7 +35,7 @@
             @foreach ($painSets[$pains] as $pain)
                 <li data-reveal class="rounded-sm border border-white/15 bg-space-deep p-5">
                     <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
-                    <p class="text-sm text-white/65 leading-relaxed">{{ $pain['text'] }}</p>
+                    <p class="text-sm text-white/75 leading-relaxed">{{ $pain['text'] }}</p>
                 </li>
             @endforeach
         </ul>
