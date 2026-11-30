@@ -153,6 +153,8 @@
         <p class="mt-6 text-white/65">Kembali ke <a href="{{ url('/jasa-software-custom') }}" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">jasa pembuatan software custom</a>.</p>
     </section>
 
+    <x-public.offer-band />
+
     <x-public.contact-cta
         form-id="concept-cta-form"
         eyebrow="Konsultasi"

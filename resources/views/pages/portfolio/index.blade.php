@@ -101,6 +101,8 @@
         @endif
     </section>
 
+    <x-public.offer-band />
+
     <section class="max-w-[1440px] mx-auto px-4 md:px-8 pb-24 md:pb-32">
         <div data-reveal class="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-space-deep px-6 py-14 md:px-14 md:py-20 text-center">
             <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>

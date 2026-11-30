@@ -560,6 +560,9 @@
 
         {{-- Final CTA (lead capture form) --}}
         @if ($type === 'cta' && $ctaSection)
+            <x-public.offer-band pains="bisnis" />
+            @php($offerShown = true)
+
             <section class="contact-cta relative py-24 md:py-32 overflow-hidden">
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8 relative">
                   <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-space-deep/70 px-6 py-12 md:px-14 md:py-16">
@@ -652,4 +655,9 @@
         @endif
 
     @endforeach
+
+    {{-- Without a contact section the offer still has to be on the page. --}}
+    @unless ($offerShown ?? false)
+        <x-public.offer-band pains="bisnis" />
+    @endunless
 </x-layouts.public>

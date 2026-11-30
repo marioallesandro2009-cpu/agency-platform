@@ -1,0 +1,59 @@
+{{--
+    The shared sales block: optional pains, the low-risk first step, and three
+    reassurances. One primary action on purpose, so every page asks the same thing.
+--}}
+@props([
+    'pains' => null,
+    'offer' => true,
+    'href' => '/konsultasi',
+])
+
+@php
+    $painSets = [
+        'website' => [
+            ['title' => 'Calon klien mencari, yang muncul bukan Anda', 'text' => 'Mereka memeriksa dulu sebelum menghubungi.'],
+            ['title' => 'Profil perusahaan masih berupa file lama', 'text' => 'Dikirim ulang lewat chat, isinya sudah tertinggal.'],
+            ['title' => 'Pertanyaan yang sama dijawab berulang', 'text' => 'Layanan, wilayah, dan cara pesan dijelaskan satu per satu.'],
+        ],
+        'bisnis' => [
+            ['title' => 'Calon klien sulit memeriksa perusahaan Anda', 'text' => 'Tanpa website yang jelas, mereka ragu menghubungi.'],
+            ['title' => 'Data dicatat di banyak tempat', 'text' => 'Angkanya berbeda, lalu dicocokkan manual.'],
+            ['title' => 'Chat masuk, tindak lanjutnya hilang', 'text' => 'Tidak ada yang tahu siapa yang harus membalas.'],
+        ],
+    ];
+    $reassurances = [
+        'Dikerjakan bertahap, tiap tahap bisa Anda periksa',
+        'Kepemilikan kode, data, dan akses ditulis di kontrak',
+        'Biaya server dan layanan langganan disebut di awal',
+    ];
+@endphp
+
+<section {{ $attributes->merge(['class' => 'max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16']) }}>
+    @if ($pains)
+        <h2 data-reveal class="font-display font-bold text-2xl md:text-3xl text-white mb-5 [text-wrap:balance]">Terasa Akrab?</h2>
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-8">
+            @foreach ($painSets[$pains] as $pain)
+                <li data-reveal class="rounded-sm border border-white/15 bg-space-deep p-5">
+                    <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
+                    <p class="text-sm text-white/65 leading-relaxed">{{ $pain['text'] }}</p>
+                </li>
+            @endforeach
+        </ul>
+    @endif
+
+    @if ($offer)
+        <div data-reveal class="rounded-sm border border-brand-400/60 bg-brand-400/15 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
+            <div class="flex-1">
+                <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Lihat Dulu, Baru Putuskan</h2>
+                <p class="text-white/80 leading-relaxed">Ceritakan kebutuhan Anda sekitar 20 menit. Kami gambarkan satu contoh layarnya tanpa biaya. Tidak cocok, tidak ada kewajiban apa pun.</p>
+            </div>
+            <a href="{{ $href }}" class="btn-space btn-space--lg btn-space--pill shrink-0">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+    @endif
+
+    <ul class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/15 border border-white/15 text-sm text-white/80">
+        @foreach ($reassurances as $reassurance)
+            <li class="bg-space-void p-4">{{ $reassurance }}</li>
+        @endforeach
+    </ul>
+</section>

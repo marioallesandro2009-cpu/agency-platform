@@ -24,6 +24,20 @@
         ['title' => 'Data dan integrasi', 'example' => 'Dashboard, API, migrasi'],
     ];
 
+    $pains = [
+        ['title' => 'Stok di catatan beda dengan di gudang', 'text' => 'Selisihnya baru ketahuan saat barang dicari.'],
+        ['title' => 'Tagihan baru ingat setelah lewat jatuh tempo', 'text' => 'Pekerjaan sudah selesai, uangnya belum masuk.'],
+        ['title' => 'Calon pelanggan chat, lalu hilang', 'text' => 'Tidak ada yang tahu siapa yang harus menindaklanjuti.'],
+    ];
+
+    $packages = [
+        ['value' => 'Website Perusahaan', 'name' => 'Tampil', 'text' => 'Website perusahaan agar calon klien menemukan dan memeriksa Anda.', 'recommended' => false],
+        ['value' => 'Software Custom: satu modul', 'name' => 'Rapi', 'text' => 'Satu modul sistem untuk pekerjaan yang paling merepotkan.', 'recommended' => false],
+        ['value' => 'Website + Software Custom', 'name' => 'Terhubung', 'text' => 'Website dan sistem tersambung: permintaan masuk langsung tercatat.', 'recommended' => true],
+    ];
+
+    $addons = \App\Http\Controllers\LeadController::ADDONS;
+
     $divisions = ['Operasional', 'IT', 'Keuangan', 'Audit', 'SDM', 'Sales', 'Gudang', 'Manajemen'];
 
     $checks = [
@@ -102,11 +116,11 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-7">
                     <p data-reveal-load class="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300 mb-6">Jasa Pembuatan Software Custom &amp; Aplikasi</p>
-                    <h1 data-reveal-load class="font-display font-bold text-[2.15rem] sm:text-5xl xl:text-[3.75rem] leading-[1.08] text-white mb-6 [text-wrap:balance]">Software Custom untuk Masalah yang Tidak Bisa Diselesaikan Aplikasi Biasa</h1>
-                    <p data-reveal-load style="--d: 120ms" class="text-lg text-white/70 leading-relaxed max-w-2xl mb-9">Dari sistem operasional, otomasi alur kerja, hingga portal klien. Kalau kebutuhan perusahaan Anda tidak ada produk jadinya, kami bangun sistemnya.</p>
+                    <h1 data-reveal-load class="font-display font-bold text-[2.15rem] sm:text-5xl xl:text-[3.75rem] leading-[1.08] text-white mb-6 [text-wrap:balance]">Pekerjaan Masih Dicatat di Tiga Tempat? Saatnya Software Custom</h1>
+                    <p data-reveal-load style="--d: 120ms" class="text-lg text-white/70 leading-relaxed max-w-2xl mb-9">Kami buatkan sistem dan website yang mengikuti cara kerja perusahaan Anda, bukan sebaliknya.</p>
                     <div data-reveal-load style="--d: 200ms" class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                        <a href="{{ $consultUrl }}" class="btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
-                        <a href="#diagnosis" class="btn-space btn-space--lg btn-space--glass">Cek Kebutuhan Perusahaan <span class="btn-space__arrow" aria-hidden="true">&darr;</span></a>
+                        <a href="{{ $consultUrl }}" class="btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="{{ $concepts->isNotEmpty() ? '#contoh-sistem' : '#solusi' }}" class="btn-space btn-space--lg btn-space--glass">Lihat Contoh Sistem <span class="btn-space__arrow" aria-hidden="true">&darr;</span></a>
                     </div>
                 </div>
 
@@ -136,6 +150,19 @@
                 @endforeach
             </ul>
         </div>
+    </section>
+
+    {{-- the pain, in the words of the people who live with it --}}
+    <section class="max-w-[1320px] mx-auto px-4 md:px-8 pt-12 md:pt-16">
+        <x-public.corp-heading label="Terasa Akrab?" title="Yang Diam-Diam Menguras Waktu dan Uang" />
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            @foreach ($pains as $pain)
+                <li data-reveal class="rounded-sm border border-white/15 bg-space-deep p-5">
+                    <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
+                    <p class="text-sm text-white/65 leading-relaxed">{{ $pain['text'] }}</p>
+                </li>
+            @endforeach
+        </ul>
     </section>
 
     {{-- what can be built, broad on purpose so it doesn't read as reporting only --}}
@@ -170,16 +197,30 @@
             @endif
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 @foreach ($concepts as $concept)
-                    <a href="{{ route('software-examples.show', $concept) }}" class="block rounded-sm border border-white/15 bg-space-deep p-5 hover:border-brand-400">
-                        <span class="block font-mono text-[11px] uppercase tracking-[0.1em] text-brand-300 mb-2">{{ $concept->category }}</span>
-                        <span class="block font-display font-bold text-lg leading-snug text-white mb-2">{{ $concept->title }}</span>
-                        <span class="block text-sm text-white/65 leading-relaxed">{{ $concept->card_summary }}</span>
-                    </a>
+                    <article class="flex flex-col rounded-sm border border-white/15 bg-space-deep p-5 hover:border-brand-400">
+                        <a href="{{ route('software-examples.show', $concept) }}" class="block mb-4">
+                            <span class="block font-mono text-[11px] uppercase tracking-[0.1em] text-brand-300 mb-2">{{ $concept->category }}</span>
+                            <span class="block font-display font-bold text-lg leading-snug text-white mb-2">{{ $concept->title }}</span>
+                            <span class="block text-sm text-white/65 leading-relaxed">{{ $concept->card_summary }}</span>
+                        </a>
+                        <a href="/konsultasi?service={{ rawurlencode('Seperti contoh: ' . $concept->title) }}" class="mt-auto text-sm font-semibold text-brand-300 hover:text-brand-200">Mau yang seperti ini <span aria-hidden="true">&rarr;</span></a>
+                    </article>
                 @endforeach
             </div>
             <p class="mt-4 text-sm text-white/55">Contoh konsep, bukan proyek klien.</p>
         </section>
     @endif
+
+    {{-- the low-risk first step --}}
+    <section class="max-w-[1320px] mx-auto px-4 md:px-8 pb-12 md:pb-16">
+        <div data-reveal class="rounded-sm border border-brand-400/60 bg-brand-400/15 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
+            <div class="flex-1">
+                <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Lihat Dulu, Baru Putuskan</h2>
+                <p class="text-white/80 leading-relaxed">Ceritakan cara kerja Anda sekitar 20 menit. Kami gambarkan satu contoh layarnya tanpa biaya. Tidak cocok, tidak ada kewajiban apa pun.</p>
+            </div>
+            <a href="{{ $consultUrl }}" class="btn-space btn-space--lg btn-space--pill shrink-0">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+    </section>
 
     {{-- Before/after: what the same report looks like today and with a system --}}
     <section class="border-y border-white/10 bg-space-deep/60 py-12 md:py-16">
@@ -283,22 +324,55 @@
         </div>
     </section>
 
-    {{-- pricing is handled in conversation, so this block only routes to contact --}}
-    <section id="harga" class="force-dark corp-band relative overflow-hidden scroll-mt-20 text-white">
-        <img src="/images/software/server-rack.webp" alt="" aria-hidden="true" width="1280" height="852" loading="lazy" class="absolute inset-y-0 right-0 w-full lg:w-1/2 h-full object-cover opacity-40">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#0b2a6f] from-50% to-[#0b2a6f]/40" aria-hidden="true"></div>
-        <div class="relative max-w-[1320px] mx-auto px-4 md:px-8 py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-            <div class="lg:col-span-7">
-                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/70 mb-4">{{ $no['harga'] }} &nbsp; Harga</p>
-                <h2 class="font-display font-bold text-2xl md:text-4xl leading-[1.12] text-white mb-4 [text-wrap:balance]">Harga Disesuaikan dengan Kebutuhan Perusahaan Anda</h2>
-                <p class="text-white/80 md:text-lg leading-relaxed max-w-2xl">Hubungi kami dan ceritakan kebutuhannya. Kami akan menyiapkan estimasi yang sesuai untuk perusahaan Anda.</p>
-            </div>
-            <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
-                <a href="/kontak" class="btn-space btn-space--lg btn-space--pill">Hubungi Kami <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
-                @if ($whatsappUrl)
-                    <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--glass">Chat WhatsApp <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
-                @endif
-            </div>
+    {{-- pricing is handled in conversation: pick a shape, add extras, then talk --}}
+    <section id="harga" class="force-dark corp-band scroll-mt-20 text-white">
+        <div class="max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/70 mb-4">{{ $no['harga'] }} &nbsp; Harga</p>
+            <h2 class="font-display font-bold text-2xl md:text-4xl leading-[1.12] text-white mb-4 [text-wrap:balance]">Harga Disesuaikan dengan Kebutuhan Perusahaan Anda</h2>
+            <p class="text-white/80 md:text-lg leading-relaxed max-w-2xl mb-8">Pilih bentuk yang paling mendekati. Estimasi tertulis kami siapkan setelah diskusi.</p>
+            <form action="/konsultasi" method="get">
+                <fieldset>
+                    <legend class="sr-only">Pilih paket</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        @foreach ($packages as $package)
+                            <label class="flex flex-col gap-3 cursor-pointer rounded-sm bg-space-void p-5 {{ $package['recommended'] ? 'border-2 border-brand-400' : 'border border-white/20' }}">
+                                <span class="flex items-center justify-between gap-3">
+                                    <span class="flex items-center gap-3">
+                                        <input type="radio" name="service" value="{{ $package['value'] }}" class="shrink-0 w-5 h-5" @checked($package['recommended'])>
+                                        <span class="font-display font-bold text-xl text-white">{{ $package['name'] }}</span>
+                                    </span>
+                                    @if ($package['recommended'])
+                                        <span class="rounded-full bg-brand-400/15 px-3 py-1 text-xs font-semibold text-brand-300">Disarankan</span>
+                                    @endif
+                                </span>
+                                <span class="text-sm text-white/70 leading-relaxed">{{ $package['text'] }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+                </fieldset>
+                <fieldset class="mt-6">
+                    <legend class="font-semibold text-white mb-3">Perlu tambahan?</legend>
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                        @foreach ($addons as $key => $label)
+                            <label class="flex items-center gap-3 cursor-pointer rounded-sm border border-white/20 bg-space-void px-4 py-3 text-sm text-white/85">
+                                <input type="checkbox" name="tambahan[]" value="{{ $key }}" class="corp-check shrink-0">
+                                {{ $label }}
+                            </label>
+                        @endforeach
+                    </div>
+                </fieldset>
+                <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                    <button type="submit" class="btn-space btn-space--lg btn-space--pill">Lanjut Konsultasi <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></button>
+                    @if ($whatsappUrl)
+                        <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--glass">Chat WhatsApp <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+                    @endif
+                </div>
+            </form>
+            <ul class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/20 border border-white/20 text-sm text-white/85">
+                <li class="bg-space-void p-4">Dikerjakan bertahap, tiap tahap bisa Anda periksa</li>
+                <li class="bg-space-void p-4">Kepemilikan kode, data, dan akses ditulis di kontrak</li>
+                <li class="bg-space-void p-4">Biaya server dan layanan langganan disebut di awal</li>
+            </ul>
         </div>
     </section>
 
@@ -391,8 +465,8 @@
 
     <x-public.contact-cta
         form-id="custom-software-cta-form"
-        eyebrow="Mulai dari Diskusi"
-        title="Ceritakan Proses yang Paling Menguras Waktu Tim Anda"
+        eyebrow="Mulai dari Contoh Layar"
+        title="Masih Mau Dicatat Manual Minggu Depan?"
         description="Diskusi awal gratis dan tanpa kewajiban. Anda akan mendapat gambaran solusi dan langkah berikutnya, meski akhirnya memutuskan tidak membuat software."
         source="konsultasi"
         service-interested="Software Custom"

@@ -354,4 +354,6 @@
             </div>
         </div>
     </div>
+    <x-public.offer-band />
+
 </x-layouts.public>

@@ -58,6 +58,8 @@
         <p class="mt-8 text-white/65 max-w-3xl">Semua halaman di atas adalah contoh konsep, bukan proyek klien. Baca juga <a href="{{ url('/jasa-software-custom') }}" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">jasa pembuatan software custom</a>.</p>
     </section>
 
+    <x-public.offer-band />
+
     <x-public.contact-cta
         form-id="concept-index-cta-form"
         eyebrow="Mulai dari Diskusi"

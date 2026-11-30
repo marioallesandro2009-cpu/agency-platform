@@ -12,10 +12,19 @@ use Illuminate\Support\Facades\Mail;
 
 class LeadController extends Controller
 {
+    /** Optional extras offered next to a package; the keys travel in ?tambahan[]=. */
+    public const ADDONS = ["pelatihan" => "Pelatihan tim", "maintenance" => "Maintenance bulanan"];
+
     public function konsultasi(Request $request)
     {
         $serviceInterested = $request->query("service");
         $selectedPackage = null;
+
+        // Only known extras are appended; anything else in the query is ignored.
+        $extras = array_intersect_key(self::ADDONS, array_flip(array_filter((array) $request->query("tambahan"), "is_string")));
+        if (is_string($serviceInterested) && $extras) {
+            $serviceInterested .= " (tambahan: " . implode(", ", $extras) . ")";
+        }
 
         $category = $request->query("kategori");
         $tier = $request->query("tier");

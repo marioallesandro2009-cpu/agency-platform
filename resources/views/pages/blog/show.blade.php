@@ -124,4 +124,5 @@
             </div>
         </section>
     @endif
+    <x-public.offer-band />
 </x-layouts.public>

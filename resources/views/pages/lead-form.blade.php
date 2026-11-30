@@ -200,4 +200,5 @@
             </form>
         </div>
     </section>
+    <x-public.offer-band :offer="false" class="!pt-0" />
 </x-layouts.public>
