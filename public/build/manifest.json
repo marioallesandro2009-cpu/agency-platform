@@ -927,7 +927,7 @@
     ]
   },
   "resources/js/blade-app.js": {
-    "file": "assets/blade-app-7vYv8kvE.js",
+    "file": "assets/blade-app-CEmlyOf1.js",
     "name": "blade-app",
     "src": "resources/js/blade-app.js",
     "isEntry": true,
@@ -943,7 +943,7 @@
       "resources/js/space/planet.js"
     ],
     "css": [
-      "assets/blade-app-BKrvqqk7.css"
+      "assets/blade-app-uwlZQqaN.css"
     ]
   },
   "resources/js/space/planet.js": {

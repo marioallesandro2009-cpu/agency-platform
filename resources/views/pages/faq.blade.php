@@ -60,7 +60,7 @@
                     <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
                     <p class="relative font-display font-semibold text-lg text-white mb-2">Masih ada pertanyaan?</p>
                     <p class="relative text-sm text-white/55 mb-5">Kami siap membantu kebutuhan spesifik Anda.</p>
-                    <a href="/konsultasi" class="relative btn-space btn-space--pill">Konsultasi Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="{{ \App\Support\WhatsApp::url('Halo, saya punya pertanyaan.') }}" target="_blank" rel="noopener" class="relative btn-space btn-space--pill">Chat WhatsApp <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
         </aside>
@@ -106,7 +106,7 @@
             <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
             <h2 class="relative font-display font-semibold text-2xl text-white tracking-tight mb-3">Masih ada pertanyaan?</h2>
             <p class="relative text-white/55 mb-8">Kami siap membantu menjawab kebutuhan spesifik Anda.</p>
-            <a href="/konsultasi" class="relative btn-space btn-space--lg btn-space--pill">Tanyakan Langsung <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ \App\Support\WhatsApp::url('Halo, saya punya pertanyaan.') }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">Tanyakan Langsung <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 

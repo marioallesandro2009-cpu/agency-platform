@@ -11,7 +11,7 @@
         ['label' => 'Jasa & Layanan', 'href' => '/jasa-website'],
         ['label' => $service->name],
     ];
-    $consultUrl = '/konsultasi?service=' . rawurlencode('Software Custom');
+    $consultUrl = \App\Support\WhatsApp::url('Halo, saya mau minta contoh layar gratis untuk software custom.');
     $whatsappUrl = ($settings['contact']['whatsapp_number'] ?? null)
         ? 'https://wa.me/' . $settings['contact']['whatsapp_number'] . '?text=' . rawurlencode('Halo, saya ingin menanyakan estimasi software custom untuk perusahaan kami.')
         : null;
@@ -35,8 +35,6 @@
         ['value' => 'Software Custom: satu modul', 'name' => 'Rapi', 'text' => 'Satu modul sistem untuk pekerjaan yang paling merepotkan.', 'recommended' => false],
         ['value' => 'Website + Software Custom', 'name' => 'Terhubung', 'text' => 'Website dan sistem tersambung: permintaan masuk langsung tercatat.', 'recommended' => true],
     ];
-
-    $addons = \App\Http\Controllers\LeadController::ADDONS;
 
     $divisions = ['Operasional', 'IT', 'Keuangan', 'Audit', 'SDM', 'Sales', 'Gudang', 'Manajemen'];
 
@@ -119,7 +117,7 @@
                     <h1 data-reveal-load class="font-display font-bold text-[2.15rem] sm:text-5xl xl:text-[3.75rem] leading-[1.08] text-white mb-6 [text-wrap:balance]">Pekerjaan Masih Dicatat di Tiga Tempat? Saatnya Software Custom</h1>
                     <p data-reveal-load style="--d: 120ms" class="text-lg text-white/70 leading-relaxed max-w-2xl mb-9">Kami buatkan sistem dan website yang mengikuti cara kerja perusahaan Anda, bukan sebaliknya.</p>
                     <div data-reveal-load style="--d: 200ms" class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                        <a href="{{ $consultUrl }}" class="btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
                         <a href="{{ $concepts->isNotEmpty() ? '#contoh-sistem' : '#solusi' }}" class="btn-space btn-space--lg btn-space--glass">Lihat Contoh Sistem <span class="btn-space__arrow" aria-hidden="true">&darr;</span></a>
                     </div>
                 </div>
@@ -203,7 +201,7 @@
                             <span class="block font-display font-bold text-lg leading-snug text-white mb-2">{{ $concept->title }}</span>
                             <span class="block text-sm text-white/65 leading-relaxed">{{ $concept->card_summary }}</span>
                         </a>
-                        <a href="/konsultasi?service={{ rawurlencode('Seperti contoh: ' . $concept->title) }}" class="mt-auto text-sm font-semibold text-brand-300 hover:text-brand-200">Mau yang seperti ini <span aria-hidden="true">&rarr;</span></a>
+                        <a href="{{ \App\Support\WhatsApp::url('Halo, saya mau sistem seperti contoh ' . $concept->title . '.') }}" target="_blank" rel="noopener" class="mt-auto text-sm font-semibold text-brand-300 hover:text-brand-200">Mau yang seperti ini <span aria-hidden="true">&rarr;</span></a>
                     </article>
                 @endforeach
             </div>
@@ -218,7 +216,7 @@
                 <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Lihat Dulu, Baru Putuskan</h2>
                 <p class="text-white/80 leading-relaxed">Ceritakan cara kerja Anda sekitar 20 menit. Kami gambarkan satu contoh layarnya tanpa biaya. Tidak cocok, tidak ada kewajiban apa pun.</p>
             </div>
-            <a href="{{ $consultUrl }}" class="btn-space btn-space--lg btn-space--pill shrink-0">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 
@@ -318,7 +316,7 @@
                         <p class="font-display font-bold text-2xl text-white mb-2">Proses Anda sudah membebani bisnis</p>
                         <p class="text-white/70 leading-relaxed">Kondisi ini biasanya tidak membaik dengan sendirinya. Saat tim dan transaksi bertambah, bebannya ikut bertambah. Sebaiknya segera dipetakan.</p>
                     </div>
-                    <a href="{{ $consultUrl }}" class="btn-space btn-space--pill mt-6">Bahas Hasil Ini <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--pill mt-6">Bahas Hasil Ini <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
         </div>
@@ -330,44 +328,21 @@
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/70 mb-4">{{ $no['harga'] }} &nbsp; Harga</p>
             <h2 class="font-display font-bold text-2xl md:text-4xl leading-[1.12] text-white mb-4 [text-wrap:balance]">Harga Disesuaikan dengan Kebutuhan Perusahaan Anda</h2>
             <p class="text-white/80 md:text-lg leading-relaxed max-w-2xl mb-8">Pilih bentuk yang paling mendekati. Estimasi tertulis kami siapkan setelah diskusi.</p>
-            <form action="/konsultasi" method="get">
-                <fieldset>
-                    <legend class="sr-only">Pilih paket</legend>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        @foreach ($packages as $package)
-                            <label class="flex flex-col gap-3 cursor-pointer rounded-sm bg-space-void p-5 {{ $package['recommended'] ? 'border-2 border-brand-400' : 'border border-white/20' }}">
-                                <span class="flex items-center justify-between gap-3">
-                                    <span class="flex items-center gap-3">
-                                        <input type="radio" name="service" value="{{ $package['value'] }}" class="shrink-0 w-5 h-5" @checked($package['recommended'])>
-                                        <span class="font-display font-bold text-xl text-white">{{ $package['name'] }}</span>
-                                    </span>
-                                    @if ($package['recommended'])
-                                        <span class="rounded-full bg-brand-400/15 px-3 py-1 text-xs font-semibold text-brand-300">Disarankan</span>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-white/70 leading-relaxed">{{ $package['text'] }}</span>
-                            </label>
-                        @endforeach
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                @foreach ($packages as $package)
+                    <div class="flex flex-col gap-3 rounded-sm bg-space-void p-5 {{ $package['recommended'] ? 'border-2 border-brand-400' : 'border border-white/20' }}">
+                        <div class="flex items-center justify-between gap-3">
+                            <h3 class="font-display font-bold text-xl text-white">{{ $package['name'] }}</h3>
+                            @if ($package['recommended'])
+                                <span class="rounded-full bg-brand-400/15 px-3 py-1 text-xs font-semibold text-brand-300">Disarankan</span>
+                            @endif
+                        </div>
+                        <p class="text-sm text-white/70 leading-relaxed">{{ $package['text'] }}</p>
+                        <a href="{{ \App\Support\WhatsApp::url('Halo, saya tertarik paket ' . $package['value'] . '.') }}" target="_blank" rel="noopener" class="mt-auto text-sm font-semibold text-brand-300 hover:text-brand-200">Chat soal paket ini <span aria-hidden="true">&rarr;</span></a>
                     </div>
-                </fieldset>
-                <fieldset class="mt-6">
-                    <legend class="font-semibold text-white mb-3">Perlu tambahan?</legend>
-                    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                        @foreach ($addons as $key => $label)
-                            <label class="flex items-center gap-3 cursor-pointer rounded-sm border border-white/20 bg-space-void px-4 py-3 text-sm text-white/85">
-                                <input type="checkbox" name="tambahan[]" value="{{ $key }}" class="corp-check shrink-0">
-                                {{ $label }}
-                            </label>
-                        @endforeach
-                    </div>
-                </fieldset>
-                <div class="mt-7 flex flex-col sm:flex-row gap-3">
-                    <button type="submit" class="btn-space btn-space--lg btn-space--pill">Lanjut Konsultasi <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></button>
-                    @if ($whatsappUrl)
-                        <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--glass">Chat WhatsApp <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
-                    @endif
-                </div>
-            </form>
+                @endforeach
+            </div>
+            <p class="mt-5 text-white/80">Bisa ditambah: pelatihan tim dan maintenance bulanan.</p>
             <ul class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/20 border border-white/20 text-sm text-white/85">
                 <li class="bg-space-void p-4">Dikerjakan bertahap, tiap tahap bisa Anda periksa</li>
                 <li class="bg-space-void p-4">Kepemilikan kode, data, dan akses ditulis di kontrak</li>
@@ -464,11 +439,9 @@
     @endif
 
     <x-public.contact-cta
-        form-id="custom-software-cta-form"
         eyebrow="Mulai dari Contoh Layar"
         title="Masih Mau Dicatat Manual Minggu Depan?"
         description="Diskusi awal gratis dan tanpa kewajiban. Anda akan mendapat gambaran solusi dan langkah berikutnya, meski akhirnya memutuskan tidak membuat software."
-        source="konsultasi"
         service-interested="Software Custom"
     />
 </x-layouts.public>

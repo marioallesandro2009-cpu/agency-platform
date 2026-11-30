@@ -261,7 +261,6 @@
 
     <div class="pt-24 md:pt-32">
         <x-public.contact-cta
-            form-id="about-cta-form"
             title="Mau Mulai dari Satu Contoh Layar?"
             description="Ceritakan kebutuhan website Anda, kami akan bantu wujudkan dalam waktu singkat."
         />

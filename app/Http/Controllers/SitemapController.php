@@ -39,8 +39,6 @@ class SitemapController extends Controller
             ["route" => "about", "priority" => "0.5"],
             ["route" => "faq", "priority" => "0.5"],
             ["route" => "blog.index", "priority" => "0.7"],
-            ["route" => "konsultasi", "priority" => "0.6"],
-            ["route" => "kontak", "priority" => "0.6"],
         ] as $page) {
             $urls[] = ["loc" => route($page["route"]), "lastmod" => null, "priority" => $page["priority"]];
         }

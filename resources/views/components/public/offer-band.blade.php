@@ -5,7 +5,7 @@
 @props([
     'pains' => null,
     'offer' => true,
-    'href' => '/konsultasi',
+    'topic' => null,
 ])
 
 @php
@@ -47,7 +47,7 @@
                 <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Lihat Dulu, Baru Putuskan</h2>
                 <p class="text-white/80 leading-relaxed">Ceritakan kebutuhan Anda sekitar 20 menit. Kami gambarkan satu contoh layarnya tanpa biaya. Tidak cocok, tidak ada kewajiban apa pun.</p>
             </div>
-            <a href="{{ $href }}" class="btn-space btn-space--lg btn-space--pill shrink-0">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ \App\Support\WhatsApp::url($topic ? "Halo, saya mau minta contoh layar gratis untuk {$topic}." : null) }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     @endif
 

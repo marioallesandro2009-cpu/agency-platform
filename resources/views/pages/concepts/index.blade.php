@@ -61,11 +61,9 @@
     <x-public.offer-band />
 
     <x-public.contact-cta
-        form-id="concept-index-cta-form"
         eyebrow="Mulai dari Diskusi"
         title="Ceritakan Proses yang Ingin Dirapikan"
         description="Diskusi awal gratis dan tanpa kewajiban. Kebutuhan Anda tidak harus ada di daftar ini."
-        source="konsultasi"
         service-interested="Software Custom"
     />
 </x-layouts.public>

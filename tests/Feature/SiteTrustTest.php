@@ -37,28 +37,6 @@ class SiteTrustTest extends TestCase
         $this->get("/tentang-kami")->assertOk()->assertDontSee("Rating Klien");
     }
 
-    public function test_lead_keeps_contact_position_and_visit_origin(): void
-    {
-        $this->post("/leads", [
-            "name" => "PT Maju",
-            "whatsapp" => "081234567890",
-            "source" => "konsultasi",
-            "contact_position" => "Andi, Direktur",
-            "utm_source" => "email",
-            "utm_medium" => "outreach",
-            "utm_campaign" => "developer-perumahan",
-            "referrer" => "https://example.test/artikel",
-            "landing_page" => "/jasa-software-custom",
-        ]);
-
-        $this->assertDatabaseHas("leads", [
-            "name" => "PT Maju",
-            "contact_position" => "Andi, Direktur",
-            "utm_campaign" => "developer-perumahan",
-            "landing_page" => "/jasa-software-custom",
-        ]);
-    }
-
     public function test_content_migration_replaces_old_copy_and_keeps_admin_edits(): void
     {
         $about = PageSection::create([

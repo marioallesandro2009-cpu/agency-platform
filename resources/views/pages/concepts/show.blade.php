@@ -1,5 +1,5 @@
 @php
-    $consultUrl = '/konsultasi?service=' . rawurlencode('Software Custom');
+    $consultUrl = \App\Support\WhatsApp::url('Halo, saya mau tanya soal contoh ' . $example->title . '.');
     $pageUrl = route('software-examples.show', $example);
     $breadcrumbItems = [
         ['label' => 'Home', 'href' => '/'],
@@ -57,7 +57,7 @@
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300 mb-3">{{ $example->category }}</p>
             <h1 class="font-display font-bold text-[2.15rem] sm:text-5xl leading-[1.08] text-white mb-5 max-w-4xl [text-wrap:balance]">{{ $example->title }}</h1>
             <p class="text-lg text-white/75 leading-relaxed max-w-2xl mb-8">{{ $example->about }}</p>
-            <a href="{{ $consultUrl }}" class="btn-space btn-space--lg btn-space--pill">Konsultasi <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Konsultasi <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 
@@ -156,11 +156,9 @@
     <x-public.offer-band />
 
     <x-public.contact-cta
-        form-id="concept-cta-form"
         eyebrow="Konsultasi"
         title="Kami Dapat Membangun Sesuai Cara Kerja Anda"
         description="Diskusi awal gratis dan tanpa kewajiban. Ceritakan proses yang berjalan sekarang."
-        source="konsultasi"
         service-interested="Software Custom"
     />
 </x-layouts.public>

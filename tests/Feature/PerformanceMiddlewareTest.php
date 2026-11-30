@@ -19,7 +19,7 @@ class PerformanceMiddlewareTest extends TestCase
 
     public function test_post_requests_are_not_recorded_as_visits(): void
     {
-        $this->post('/leads', ['name' => 'Budi', 'whatsapp' => '081234567890', 'source' => 'kontak']);
+        $this->post('/faq');
 
         $this->assertSame(0, PageVisit::count());
     }

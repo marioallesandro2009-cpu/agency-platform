@@ -14,7 +14,7 @@
                 <span class="hidden sm:inline">Respon &lt; 24 jam</span>
             </div>
             <a
-                href="{{ $whatsappUrl ?? '/konsultasi' }}"
+                href="{{ $whatsappUrl ?? '/' }}"
                 @if ($whatsappUrl) target="_blank" rel="noopener" @endif
                 class="group block pb-12 md:pb-20"
                 aria-label="Mulai proyek bersama kami"
@@ -56,8 +56,6 @@
                     '/blog' => 'Blog Website & Software',
                     '/tentang-kami' => 'Tentang ' . ($settings['general']['website_name'] ?? 'Kami'),
                     '/faq' => 'Pertanyaan Umum (FAQ)',
-                    '/konsultasi' => 'Konsultasi Gratis',
-                    '/kontak' => 'Hubungi Kami',
                 ] + (($showConceptPages ?? false) ? ['/contoh-sistem' => 'Contoh Sistem'] : []) as $href => $label)
                     <li><a href="{{ $href }}" class="hover:text-white transition-colors">{{ $label }}</a></li>
                 @endforeach

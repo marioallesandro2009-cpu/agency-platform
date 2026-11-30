@@ -19,7 +19,7 @@
         subtitle="Kami membangun website yang cepat, modern, dan sesuai kebutuhan bisnis Anda — dari website perusahaan hingga sistem custom."
     >
         <div class="flex flex-wrap gap-3">
-            <a href="/konsultasi" class="btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
             <a href="/harga" class="btn-space btn-space--lg btn-space--glass">Lihat Harga <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </x-public.space-page-header>
@@ -148,7 +148,7 @@
         </section>
     @endif
 
-    <x-public.offer-band pains="website" href="/konsultasi?service=Website+Perusahaan" />
+    <x-public.offer-band pains="website" topic="website perusahaan" />
 
     <section class="max-w-[1440px] mx-auto px-4 md:px-8 pb-24 md:pb-32">
         <div data-reveal class="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-space-deep px-6 py-14 md:px-14 md:py-20 text-center">
@@ -156,7 +156,7 @@
             <p class="relative font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400 mb-5">[ 05 ] &mdash; Mulai</p>
             <h2 class="relative font-display font-semibold text-3xl md:text-5xl text-white tracking-tight mb-5 [text-wrap:balance]">Masih Mau Calon Klien Mencari Tanpa Menemukan Anda?</h2>
             <p class="relative text-white/60 mb-10">Konsultasikan kebutuhan Anda secara gratis, tanpa komitmen.</p>
-            <a href="/konsultasi" class="relative btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 </x-layouts.public>

@@ -1,10 +1,11 @@
 @php
     $space = $space ?? false;
     $homeItem = collect($navMenu ?? [])->firstWhere('url', '/');
-    $menuItems = collect($navMenu ?? [])->reject(fn ($item) => $item['url'] === '/');
-    // Software Custom has no price list: its 'Harga' goes to contact, not to the website packages.
+    // The contact page no longer exists, whatever the stored menu says.
+    $menuItems = collect($navMenu ?? [])->reject(fn ($item) => in_array($item['url'], ['/', '/kontak', '/konsultasi'], true));
+    // Software Custom has no price list: its 'Harga' goes to its own packages, not the website ones.
     if ($corporate ?? false) {
-        $menuItems = $menuItems->map(fn ($item) => $item['url'] === '/harga' ? ['label' => $item['label'], 'url' => '/kontak'] : $item);
+        $menuItems = $menuItems->map(fn ($item) => $item['url'] === '/harga' ? ['label' => $item['label'], 'url' => '/jasa-software-custom#harga'] : $item);
     }
     // A service that already has its own top-level menu link must not repeat in the dropdown.
     $topLevelUrls = $menuItems->pluck('url')->all();

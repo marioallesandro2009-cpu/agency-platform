@@ -20,7 +20,6 @@ use App\Http\Controllers\PricingController as PublicPricingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\FaqController as PublicFaqController;
-use App\Http\Controllers\LeadController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SoftwareExampleController;
@@ -57,9 +56,9 @@ Route::middleware("track.visit")->group(function () {
     Route::get("/blog/category/{blogCategory}", [App\Http\Controllers\BlogController::class, "category"])->name("blog.category");
     Route::get("/blog/{blogPost}", [App\Http\Controllers\BlogController::class, "show"])->name("blog.show");
 
-    Route::get("/konsultasi", [LeadController::class, "konsultasi"])->name("konsultasi");
-    Route::get("/kontak", [LeadController::class, "kontak"])->name("kontak");
-    Route::post("/leads", [LeadController::class, "store"])->middleware("throttle:5,1")->name("leads.store");
+    // The lead forms were removed (git tag "arsip-formulir-lead"); old links land on the home page.
+    Route::redirect("/konsultasi", "/", 302)->name("konsultasi");
+    Route::redirect("/kontak", "/", 302)->name("kontak");
 });
 
 Route::get("/dashboard", function () {

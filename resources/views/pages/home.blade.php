@@ -90,8 +90,8 @@
                             {{ $hero['subtitle'] ?? '' }}
                         </p>
                         <div data-reveal-load style="--d: 240ms" class="flex flex-col sm:flex-row sm:flex-wrap items-start gap-3">
-                            <a href="{{ $hero['cta_primary_url'] ?? '/konsultasi' }}" class="btn-space btn-space--lg btn-space--pill">
-                                {{ $hero['cta_primary_text'] ?? 'Konsultasi Gratis' }} <span class="btn-space__arrow" aria-hidden="true">&rarr;</span>
+                            <a href="{{ \App\Support\WhatsApp::resolve($hero['cta_primary_url'] ?? null) }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">
+                                {{ $hero['cta_primary_text'] ?? 'Chat WhatsApp' }} <span class="btn-space__arrow" aria-hidden="true">&rarr;</span>
                             </a>
                             <a href="{{ $hero['cta_secondary_url'] ?? '/portfolio' }}" class="btn-space btn-space--lg btn-space--glass">
                                 {{ $hero['cta_secondary_text'] ?? 'Lihat Portfolio' }} <span class="btn-space__arrow" aria-hidden="true">&rarr;</span>
@@ -132,7 +132,7 @@
                             </h2>
                             <p class="text-white/70 text-left leading-relaxed mb-8">{{ $about['description'] ?? '' }}</p>
                             @if (!empty($about['button_text']))
-                                <a href="{{ $about['button_url'] ?: '/tentang-kami' }}" class="btn-space btn-space--lg btn-space--pill">
+                                <a href="{{ \App\Support\WhatsApp::resolve($about['button_url'] ?: '/tentang-kami') }}" class="btn-space btn-space--lg btn-space--pill">
                                     {{ $about['button_text'] }} <span class="btn-space__arrow" aria-hidden="true">&rarr;</span>
                                 </a>
                             @endif
@@ -550,95 +550,11 @@
 
         {{-- Final CTA (lead capture form) --}}
         @if ($type === 'cta' && $ctaSection)
-            <section class="contact-cta relative py-24 md:py-32 overflow-hidden">
-                <div class="max-w-[1440px] mx-auto px-4 md:px-8 relative">
-                  <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-space-deep/70 px-6 py-12 md:px-14 md:py-16">
-                    <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
-                    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-20">
-                        <div class="w-full md:w-2/5 flex justify-center flex-shrink-0">
-                            @if ($mascots['cta_kontak']['image_path'] ?? null)
-                                <img src="{{ \App\Support\Img::url($mascots['cta_kontak']['image_path'], 480) }}" srcset="{{ \App\Support\Img::srcset($mascots['cta_kontak']['image_path'], [480, 960]) }}" sizes="384px" alt="{{ $mascots['cta_kontak']['alt_text'] ?? '' }}" width="384" height="417" loading="lazy" class="w-full h-auto max-w-sm object-contain">
-                            @else
-                                <svg viewBox="0 0 360 320" class="w-full max-w-sm" role="img" aria-label="Ilustrasi kirim pesan">
-                                    <g fill="#a3e635">
-                                        <circle id="dot1" class="dot" cx="60" cy="60" r="3" />
-                                        <circle id="dot2" class="dot" cx="300" cy="50" r="2.5" />
-                                        <circle id="dot3" class="dot" cx="320" cy="140" r="3" />
-                                        <circle id="dot4" class="dot" cx="30" cy="165" r="2.5" />
-                                        <circle id="dot5" class="dot" cx="280" cy="235" r="3" />
-                                    </g>
-                                    <circle cx="180" cy="175" r="120" fill="#65a30d" opacity="0.12" />
-                                    <g class="ambient-float-lg">
-                                        <polygon points="90,205 285,120 195,168" fill="#a3e635" />
-                                        <polygon points="195,168 285,120 215,235" fill="#4d7c0f" />
-                                        <line x1="195" y1="168" x2="285" y2="120" stroke="#1a2e05" stroke-width="3" stroke-linecap="round" />
-                                        <polygon points="90,205 285,120 215,235 195,168" fill="none" stroke="#1a2e05" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
-                                    </g>
-                                </svg>
-                            @endif
-                        </div>
-
-                        <div class="w-full md:w-3/5">
-                            @if (!empty($ctaSection['subtitle']))
-                                <p data-reveal class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-white/70 mb-5">
-                                    <span class="text-brand-400">[ {{ str_pad($sectionNumber('cta'), 2, '0', STR_PAD_LEFT) }} ]</span>
-                                    {{ $ctaSection['subtitle'] }}
-                                </p>
-                            @endif
-                            <h2 data-reveal data-reveal-delay="80" class="font-display font-semibold text-3xl md:text-5xl leading-[1.05] tracking-tight text-white mb-5 [text-wrap:balance]">
-                                {{ $ctaSection['title'] ?? 'Siap Membangun Website Impian Anda?' }}
-                            </h2>
-                            @if (!empty($ctaSection['description']))
-                                <p data-reveal data-reveal-delay="120" class="text-gray-300 mb-8">{{ $ctaSection['description'] }}</p>
-                            @endif
-
-                            <div id="home-cta-form-success" class="hidden flex items-start gap-3 bg-white/5 border border-white/10 rounded-lg p-5">
-                                <span class="text-brand-400 text-xl leading-none shrink-0 mt-0.5" aria-hidden="true">&#10022;</span>
-                                <div>
-                                    <p class="font-semibold text-white mb-1">Terima kasih!</p>
-                                    <p class="text-sm text-gray-300">Kami akan menghubungi Anda dalam 1x24 jam via WhatsApp.</p>
-                                </div>
-                            </div>
-
-                            <form data-lead-form="#home-cta-form" id="home-cta-form" action="{{ route('leads.store') }}" method="POST" class="space-y-4">
-                                @csrf
-                                <input type="hidden" name="source" value="cta_home">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <div class="lead-field">
-                                            <svg class="lead-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 4-6 8-6s8 2 8 6" /></svg>
-                                            <input name="name" type="text" placeholder="Nama" required class="field-input">
-                                        </div>
-                                        <p data-field-error="name" class="field-error"></p>
-                                    </div>
-                                    <div>
-                                        <div class="lead-field">
-                                            <svg class="lead-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" /></svg>
-                                            <input name="whatsapp" type="text" placeholder="Nomor WhatsApp" required class="field-input">
-                                        </div>
-                                        <p data-field-error="whatsapp" class="field-error"></p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="lead-field">
-                                        <svg class="lead-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>
-                                        <input name="email" type="email" placeholder="E-mail (opsional)" class="field-input">
-                                    </div>
-                                    <p data-field-error="email" class="field-error"></p>
-                                </div>
-                                <div>
-                                    <div class="lead-field lead-field--textarea">
-                                        <svg class="lead-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
-                                        <textarea name="message" rows="3" placeholder="Pesan (opsional)" class="field-input"></textarea>
-                                    </div>
-                                </div>
-                                <button type="submit" data-lead-submit class="lead-submit">Minta Contoh Layar Gratis</button>
-                            </form>
-                        </div>
-                    </div>
-                  </div>
-                </div>
-            </section>
+            <x-public.contact-cta
+                eyebrow="Mulai Sekarang"
+                :title="$ctaSection['title'] ?? 'Mau Lihat Contoh Layarnya Dulu?'"
+                :description="$ctaSection['description'] ?? ''"
+            />
         @endif
 
     @endforeach

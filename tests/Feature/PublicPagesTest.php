@@ -33,8 +33,6 @@ class PublicPagesTest extends TestCase
             'about' => ['/tentang-kami'],
             'faq' => ['/faq'],
             'blog index' => ['/blog'],
-            'konsultasi' => ['/konsultasi'],
-            'kontak' => ['/kontak'],
         ];
     }
 

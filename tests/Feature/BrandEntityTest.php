@@ -53,7 +53,7 @@ class BrandEntityTest extends TestCase
 
     public function test_every_page_has_exactly_one_organization_and_website_with_the_same_name(): void
     {
-        foreach (["/", "/tentang-kami", "/faq", "/kontak", "/blog", "/portfolio", "/harga"] as $uri) {
+        foreach (["/", "/tentang-kami", "/faq", "/blog", "/portfolio", "/harga"] as $uri) {
             $blocks = $this->blocks($uri);
 
             $this->assertCount(1, $this->ofType($blocks, "Organization"), $uri);
@@ -181,7 +181,7 @@ class BrandEntityTest extends TestCase
     {
         $seen = [];
 
-        foreach (["/", "/harga", "/jasa-website", "/portfolio", "/tentang-kami", "/faq", "/blog", "/konsultasi", "/kontak"] as $uri) {
+        foreach (["/", "/harga", "/jasa-website", "/portfolio", "/tentang-kami", "/faq", "/blog"] as $uri) {
             $html = $this->get($uri)->assertOk()->getContent();
             preg_match('#<meta name="description" content="([^"]*)"#', $html, $match);
             $description = html_entity_decode($match[1] ?? "", ENT_QUOTES);
@@ -212,7 +212,7 @@ class BrandEntityTest extends TestCase
         $html = $this->get("/faq")->assertOk()->getContent();
         preg_match("#<footer.*?</footer>#s", $html, $footer);
 
-        foreach (["/jasa-website", "/harga", "/portfolio", "/blog", "/tentang-kami", "/faq", "/konsultasi", "/kontak"] as $href) {
+        foreach (["/jasa-website", "/harga", "/portfolio", "/blog", "/tentang-kami", "/faq"] as $href) {
             $this->assertStringContainsString('href="' . $href . '"', $footer[0] ?? "", $href);
         }
     }

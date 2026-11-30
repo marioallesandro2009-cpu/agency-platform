@@ -7,7 +7,7 @@ import { canRunPlanet } from "./space/capability";
 // deliberately NOT going through createInertiaApp. These pages render
 // their full text content server-side in Blade; this file only adds the
 // same visual motion (scroll-reveal) and the genuinely interactive bits
-// (nav toggle, pricing tabs, maintenance billing toggle, lead form) on
+// (nav toggle, pricing tabs, maintenance billing toggle) on
 // top of already-complete HTML.
 
 const EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
@@ -190,104 +190,6 @@ function initNeedCheck() {
     });
 }
 
-// ---- Lead attribution ---------------------------------------------------
-// Remembers where a visitor first came from (a new campaign link replaces
-// it) and adds that to every lead form as hidden fields. Values are cut to
-// the server's limits so a long URL can never fail validation on a field
-// the visitor cannot see.
-function initLeadAttribution() {
-    const key = "leadAttribution";
-    const params = new URLSearchParams(window.location.search);
-    const utmFields = ["utm_source", "utm_medium", "utm_campaign"];
-
-    let data = null;
-    try {
-        data = JSON.parse(localStorage.getItem(key));
-    } catch (e) {}
-
-    if (!data || utmFields.some((field) => params.get(field))) {
-        const external = document.referrer && new URL(document.referrer).host !== window.location.host;
-        data = { referrer: external ? document.referrer.slice(0, 500) : "", landing_page: window.location.pathname.slice(0, 500) };
-        utmFields.forEach((field) => (data[field] = (params.get(field) || "").slice(0, 100)));
-        try {
-            localStorage.setItem(key, JSON.stringify(data));
-        } catch (e) {}
-    }
-
-    document.querySelectorAll("[data-lead-form], [data-lead-wizard]").forEach((form) => {
-        Object.entries(data).forEach(([name, value]) => {
-            if (!value) return;
-            const input = document.createElement("input");
-            input.type = "hidden";
-            input.name = name;
-            input.value = value;
-            form.appendChild(input);
-        });
-    });
-}
-
-// ---- Lead capture form (ContactCtaForm equivalent) ---------------------
-function getCookie(name) {
-    const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
-    return match ? decodeURIComponent(match[2]) : null;
-}
-
-function initLeadForms() {
-    document.querySelectorAll("[data-lead-form]").forEach((form) => {
-        const submitBtn = form.querySelector("[data-lead-submit]");
-        const successBox = document.querySelector(form.dataset.leadForm + "-success");
-
-        form.addEventListener("submit", async (event) => {
-            event.preventDefault();
-            form.querySelectorAll("[data-field-error]").forEach((el) => (el.textContent = ""));
-            form.querySelectorAll(".field-input--error").forEach((el) => el.classList.remove("field-input--error"));
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.dataset.originalText = submitBtn.dataset.originalText || submitBtn.textContent;
-                submitBtn.textContent = "Mengirim...";
-            }
-
-            try {
-                const response = await fetch(form.action, {
-                    method: "POST",
-                    credentials: "same-origin",
-                    headers: {
-                        Accept: "application/json",
-                        "X-XSRF-TOKEN": getCookie("XSRF-TOKEN"),
-                    },
-                    body: new FormData(form),
-                });
-
-                if (response.status === 422) {
-                    const data = await response.json();
-                    Object.entries(data.errors || {}).forEach(([field, messages]) => {
-                        const input = form.querySelector(`[name="${field}"]`);
-                        const errorEl = form.querySelector(`[data-field-error="${field}"]`);
-                        if (input) input.classList.add("field-input--error");
-                        if (errorEl) errorEl.textContent = messages[0];
-                    });
-                    return;
-                }
-
-                if (!response.ok) throw new Error("Request failed");
-
-                form.classList.add("hidden");
-                if (successBox) successBox.classList.remove("hidden");
-            } catch (err) {
-                // eslint-disable-next-line no-console
-                console.error("Lead form submit failed", err);
-                alert("Gagal mengirim pesan. Silakan coba lagi atau hubungi kami lewat WhatsApp.");
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = submitBtn.dataset.originalText;
-                }
-            }
-        });
-    });
-}
-
 // ---- Decorative WebGL islands (ScannerBackground / WaveBackground) -----
 // These two components have zero Inertia coupling (no usePage/Link/router),
 // so the exact same Vue SFCs used on the Inertia pages are reused here
@@ -460,143 +362,6 @@ function initSplitHeadlines() {
         el.classList.add("split-ready");
         io.observe(el);
     });
-}
-
-// /konsultasi + /kontak: 4-step lead wizard. Client-side checks gate steps
-// 1-2 (same rules as LeadController::store), step 4 shows a summary, and the
-// submit goes through fetch; a 422 jumps back to the step holding the first
-// invalid field.
-const WHATSAPP_PATTERN = /^[0-9+\-\s()]{8,30}$/;
-
-function initLeadWizard() {
-    const form = document.querySelector("[data-lead-wizard]");
-    if (!form) return;
-
-    const steps = [...form.querySelectorAll("[data-step]")];
-    const nodes = [...document.querySelectorAll("[data-step-node]")];
-    const counter = form.querySelector("[data-step-counter]");
-    const errorBox = form.querySelector("[data-step-error]");
-    const back = form.querySelector("[data-step-back]");
-    const next = form.querySelector("[data-step-next]");
-    const submit = form.querySelector("[data-step-submit]");
-    const budgetInput = form.querySelector("[data-budget-input]");
-    const field = (name) => form.elements.namedItem(name);
-    const total = steps.length;
-    let current = 1;
-
-    const fieldStep = { name: 1, whatsapp: 1, email: 1, service_interested: 2, budget_estimate: 2, address: 3, message: 3 };
-
-    function fillSummary() {
-        const v = (n) => (field(n)?.value || "").trim();
-        const set = (key, text) => {
-            const el = form.querySelector(`[data-summary="${key}"]`);
-            if (el) el.textContent = text;
-        };
-        set("identity", [v("name"), v("contact_position"), v("email"), v("whatsapp")].filter(Boolean).join(" · "));
-        set("needs", [v("service_interested"), v("budget_estimate")].filter(Boolean).join(" · "));
-        set("details", [v("address"), v("message")].filter(Boolean).join(" · ") || "Tidak diisi");
-    }
-
-    function show(step) {
-        current = step;
-        steps.forEach((s) => s.classList.toggle("hidden", Number(s.dataset.step) !== step));
-        nodes.forEach((n) => {
-            const i = Number(n.dataset.stepNode);
-            n.dataset.state = i < step ? "done" : i === step ? "active" : "upcoming";
-            if (i === step) n.setAttribute("aria-current", "step");
-            else n.removeAttribute("aria-current");
-        });
-        if (counter) counter.textContent = String(step).padStart(2, "0");
-        back.classList.toggle("invisible", step === 1);
-        next.classList.toggle("hidden", step === total);
-        submit.classList.toggle("hidden", step !== total);
-        if (step === total) fillSummary();
-        errorBox.textContent = "";
-    }
-
-    function stepValid(step) {
-        if (step === 1) {
-            if (!field("name").value.trim() || !WHATSAPP_PATTERN.test(field("whatsapp").value.trim())) {
-                errorBox.textContent = "Lengkapi Nama Perusahaan dan Nomor WA yang valid terlebih dahulu.";
-                return false;
-            }
-        }
-        if (step === 2 && !field("service_interested").value.trim()) {
-            errorBox.textContent = "Pilih Jenis Layanan terlebih dahulu.";
-            return false;
-        }
-        return true;
-    }
-
-    next.addEventListener("click", () => {
-        if (stepValid(current)) show(Math.min(current + 1, total));
-    });
-    back.addEventListener("click", () => show(Math.max(current - 1, 1)));
-    form.querySelectorAll("[data-step-goto]").forEach((btn) =>
-        btn.addEventListener("click", () => show(Number(btn.dataset.stepGoto)))
-    );
-    // Enter in a text field advances instead of submitting early.
-    form.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && e.target.tagName === "INPUT" && current < total) {
-            e.preventDefault();
-            next.click();
-        }
-    });
-
-    form.querySelectorAll("[data-budget]").forEach((btn) =>
-        btn.addEventListener("click", () => {
-            budgetInput.value = btn.dataset.budget;
-            form.querySelectorAll("[data-budget]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        })
-    );
-
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        if (current !== total) return;
-        form.querySelectorAll("[data-field-error]").forEach((el) => (el.textContent = ""));
-        submit.disabled = true;
-        const label = submit.innerHTML;
-        submit.textContent = "Mengirim...";
-
-        try {
-            const response = await fetch(form.action, {
-                method: "POST",
-                credentials: "same-origin",
-                headers: { Accept: "application/json", "X-XSRF-TOKEN": getCookie("XSRF-TOKEN") },
-                body: new FormData(form),
-            });
-
-            if (response.status === 422) {
-                const data = await response.json();
-                const entries = Object.entries(data.errors || {});
-                entries.forEach(([name, messages]) => {
-                    const el = form.querySelector(`[data-field-error="${name}"]`);
-                    if (el) el.textContent = messages[0];
-                });
-                const firstStep = Math.min(...entries.map(([name]) => fieldStep[name] || total));
-                show(firstStep);
-                errorBox.textContent = "Periksa kembali isian yang ditandai.";
-                return;
-            }
-            if (!response.ok) throw new Error("Request failed");
-
-            const data = await response.json().catch(() => ({}));
-            const message = document.querySelector("[data-lead-success-message]");
-            if (message && data.message) message.textContent = data.message;
-            document.querySelector("[data-lead-body]")?.classList.add("hidden");
-            document.querySelector("[data-lead-success]")?.classList.remove("hidden");
-            window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-        } catch (err) {
-            // eslint-disable-next-line no-console
-            console.error("Lead wizard submit failed", err);
-            errorBox.textContent = "Gagal mengirim. Silakan coba lagi atau hubungi kami lewat WhatsApp.";
-        } finally {
-            submit.disabled = false;
-            submit.innerHTML = label;
-        }
-    });
-
-    show(1);
 }
 
 // FAQ page: client-side search + category filter over the server-rendered
@@ -835,9 +600,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initNeedCheck();
     initPricingTabs();
     initBillingToggle();
-    initLeadAttribution();
-    initLeadForms();
-    initLeadWizard();
     initValuesConsole();
 
     // decorative

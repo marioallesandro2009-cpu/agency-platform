@@ -9,7 +9,7 @@
 
     $isSoftware = $post->category?->slug === 'custom-software';
     $ctaTitle = $isSoftware ? 'Punya proses yang ingin dirapikan dengan software?' : 'Mau website seperti yang dibahas di artikel ini?';
-    $ctaUrl = $isSoftware ? '/jasa-software-custom' : '/konsultasi';
+    $ctaUrl = $isSoftware ? '/jasa-software-custom' : \App\Support\WhatsApp::url('Halo, saya baru membaca artikel Anda dan mau bertanya.');
     $ctaLabel = $isSoftware ? 'Lihat Layanan Software Custom' : 'Konsultasi Gratis Sekarang';
 
     $articleJsonLd = [
