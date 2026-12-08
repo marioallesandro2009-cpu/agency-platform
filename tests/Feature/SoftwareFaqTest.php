@@ -31,6 +31,21 @@ class SoftwareFaqTest extends TestCase
         $this->assertSame(8, $website->fresh()->order);
     }
 
+    public function test_software_payment_question_follows_the_ai_question_and_runs_once(): void
+    {
+        Faq::query()->delete();
+        $this->migrate();
+        $payment = fn () => (require database_path("migrations/2026_12_08_400000_add_software_payment_faq.php"))->up();
+        $payment();
+        $payment();
+
+        $questions = Faq::ordered()->pluck("question")->values();
+        $this->assertCount(8, $questions);
+        $this->assertSame("Apakah AI bisa menggantikan staf?", $questions[5]);
+        $this->assertSame("Bagaimana pembayaran software custom? Apakah perlu DP?", $questions[6]);
+        $this->assertStringContainsString("DP 50%", Faq::where("question", $questions[6])->value("answer"));
+    }
+
     public function test_the_stale_consultation_form_answer_is_replaced_but_admin_edits_stay(): void
     {
         Faq::query()->delete();
