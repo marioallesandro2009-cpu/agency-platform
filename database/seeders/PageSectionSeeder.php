@@ -62,12 +62,13 @@ class PageSectionSeeder extends Seeder
                 "title" => "Kenapa Memilih Kami",
                 "subtitle" => "Keunggulan",
                 "content" => [
-                    "items" => [
-                        ["title" => "Desain Custom", "description" => "Bukan template pasaran, setiap website dirancang sesuai identitas bisnis Anda."],
-                        ["title" => "SEO Friendly", "description" => "Dibangun dengan fondasi SEO yang baik agar mudah ditemukan di Google."],
-                        ["title" => "Support Berkelanjutan", "description" => "Kami dampingi setelah website live, bukan cuma serah terima."],
-                        ["title" => "Harga Transparan", "description" => "Tidak ada biaya tersembunyi, semua dijelaskan di awal."],
-                        ["title" => "Kode Custom, Bukan Template", "description" => "Dibangun dari kode asli tanpa tumpukan plugin pihak ketiga, sehingga performa lebih cepat, celah keamanan lebih sedikit, dan fitur bisa disesuaikan penuh dengan kebutuhan bisnis Anda.", "icon" => "code"],
+                                        "items" => [
+                        ["title" => "Dirancang dari Proses Anda", "description" => "Kami mulai dari cara kerja tim Anda, lalu merancang sistem yang mengikutinya, bukan sebaliknya."],
+                        ["title" => "Dikerjakan Bertahap", "description" => "Tiap tahap bisa Anda periksa sebelum lanjut, jadi arah pekerjaan tidak melenceng jauh."],
+                        ["title" => "Kepemilikan Jelas", "description" => "Kepemilikan kode, data, dan akses ditulis di kontrak."],
+                        ["title" => "Biaya Disebut di Awal", "description" => "Biaya pengerjaan, server, dan layanan langganan dijelaskan sebelum proyek berjalan, tanpa biaya tersembunyi."],
+                        ["title" => "Didampingi Setelah Dipakai", "description" => "Kami mendampingi setelah sistem dipakai tim Anda, bukan cuma serah terima."],
+                        ["title" => "Langsung dengan yang Mengerjakan", "description" => "Langsung ngobrol dengan yang mengerjakan project Anda, bukan lewat sales berlapis. Respon chat dalam hitungan jam, bukan hari."],
                     ],
                 ],
                 "is_visible" => true,
@@ -80,10 +81,10 @@ class PageSectionSeeder extends Seeder
                 "subtitle" => "Bagaimana Kami Bekerja",
                 "content" => [
                     "steps" => [
-                        ["title" => "Konsultasi", "description" => "Diskusi kebutuhan dan tujuan website Anda."],
-                        ["title" => "Perencanaan", "description" => "Menyusun struktur, desain, dan fitur website."],
-                        ["title" => "Pengembangan", "description" => "Proses desain dan development website."],
-                        ["title" => "Peluncuran", "description" => "Website live dan siap digunakan."],
+                        ["title" => "Konsultasi", "description" => "Anda menceritakan proses kerja dan masalah yang ingin dirapikan."],
+                        ["title" => "Perencanaan", "description" => "Kami memetakan alur kerja, data, dan tahap pengerjaan, lalu menyepakati ruang lingkupnya."],
+                        ["title" => "Pengembangan", "description" => "Sistem dibangun bertahap, dan tiap tahap bisa Anda periksa dan beri masukan."],
+                        ["title" => "Peluncuran", "description" => "Sistem dipakai tim Anda, lalu kami mendampingi setelah serah terima."],
                     ],
                 ],
                 "is_visible" => true,
