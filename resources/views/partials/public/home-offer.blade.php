@@ -8,7 +8,7 @@
     <section class="max-w-[1320px] mx-auto px-4 md:px-8 pt-16 md:pt-20 pb-4 md:pb-6">
         <h2 data-reveal class="font-display font-bold text-2xl md:text-3xl text-white mb-2 [text-wrap:balance]">Seperti Ini Layar yang Bisa Kami Bangun</h2>
         <p class="text-white/70 mb-6">Contoh konsep dengan data ilustrasi, bukan proyek klien.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-[1.35fr_1fr_1fr] gap-4">
             @foreach ($concepts as $example)
                 @include('pages.concepts.card', ['isTop' => false])
             @endforeach

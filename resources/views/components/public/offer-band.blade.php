@@ -11,15 +11,19 @@
 @php
     $painSets = [
         'website' => [
-            ['title' => 'Calon klien mencari, yang muncul bukan Anda', 'text' => 'Mereka memeriksa dulu sebelum menghubungi.'],
-            ['title' => 'Profil perusahaan masih berupa file lama', 'text' => 'Dikirim ulang lewat chat, isinya sudah tertinggal.'],
-            ['title' => 'Pertanyaan yang sama dijawab berulang', 'text' => 'Layanan, wilayah, dan cara pesan dijelaskan satu per satu.'],
+            ['title' => 'Calon klien mencari, yang muncul bukan Anda', 'text' => 'Mereka memeriksa dulu sebelum menghubungi.', 'impact' => 'Peluang bisa lewat tanpa Anda tahu ada yang berminat.'],
+            ['title' => 'Profil perusahaan masih berupa file lama', 'text' => 'Dikirim ulang lewat chat, isinya sudah tertinggal.', 'impact' => 'Calon klien menilai perusahaan dari informasi yang sudah usang.'],
+            ['title' => 'Pertanyaan yang sama dijawab berulang', 'text' => 'Layanan, wilayah, dan cara pesan dijelaskan satu per satu.', 'impact' => 'Waktu staf terpakai untuk hal yang sama setiap hari.'],
         ],
         'bisnis' => [
-            ['title' => 'Pekerjaan yang sama diketik ulang setiap hari', 'text' => 'Pesanan, laporan, dan tagihan disalin dari satu tempat ke tempat lain.'],
-            ['title' => 'Data dicatat di banyak tempat', 'text' => 'Angkanya berbeda, lalu dicocokkan manual.'],
-            ['title' => 'Chat masuk, tindak lanjutnya hilang', 'text' => 'Tidak ada yang tahu siapa yang harus membalas.'],
+            ['title' => 'Pekerjaan yang sama diketik ulang setiap hari', 'text' => 'Pesanan, laporan, dan tagihan disalin dari satu tempat ke tempat lain.', 'impact' => 'Waktu tim habis untuk menyalin, dan salah ketik ikut tersalin.'],
+            ['title' => 'Data dicatat di banyak tempat', 'text' => 'Angkanya berbeda, lalu dicocokkan manual.', 'impact' => 'Rapat dibuka dengan berdebat soal angka mana yang benar.'],
+            ['title' => 'Chat masuk, tindak lanjutnya hilang', 'text' => 'Tidak ada yang tahu siapa yang harus membalas.', 'impact' => 'Pelanggan menunggu dan peluang penjualan terlewat.'],
         ],
+    ];
+    $painHeadings = [
+        'website' => 'Di Mana Calon Klien Berhenti?',
+        'bisnis' => 'Di Mana Waktu Tim Anda Terbuang?',
     ];
     $reassurances = [
         'Dikerjakan bertahap, tiap tahap bisa Anda periksa',
@@ -30,15 +34,19 @@
 
 <section {{ $attributes->merge(['class' => 'max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16']) }}>
     @if ($pains)
-        <h2 data-reveal class="font-display font-bold text-2xl md:text-3xl text-white mb-5 [text-wrap:balance]">Terasa Akrab?</h2>
-        <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-8">
+        <h2 data-reveal class="font-display font-bold text-2xl md:text-3xl text-white mb-6 [text-wrap:balance]">{{ $painHeadings[$pains] }}</h2>
+        <ol class="border-t border-white/15 mb-10">
             @foreach ($painSets[$pains] as $pain)
-                <li data-reveal class="rounded-sm border border-white/15 bg-space-deep p-5">
-                    <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
-                    <p class="text-sm text-white/75 leading-relaxed">{{ $pain['text'] }}</p>
+                <li data-reveal class="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-2 py-5 border-b border-white/15">
+                    <span class="md:col-span-1 font-mono text-xs text-brand-400 pt-1" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <div class="md:col-span-5">
+                        <p class="font-display font-bold text-lg leading-snug text-white mb-1">{{ $pain['title'] }}</p>
+                        <p class="text-sm text-white/75 leading-relaxed">{{ $pain['text'] }}</p>
+                    </div>
+                    <p class="md:col-span-6 text-white/85 leading-relaxed md:pt-0.5"><span class="block font-mono text-xs uppercase tracking-[0.14em] text-white/60 mb-1">Akibatnya</span>{{ $pain['impact'] }}</p>
                 </li>
             @endforeach
-        </ul>
+        </ol>
     @endif
 
     @if ($offer)
