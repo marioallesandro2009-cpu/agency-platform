@@ -547,8 +547,9 @@
         @if ($type === 'cta' && $ctaSection)
             <x-public.contact-cta
                 eyebrow="Mulai Sekarang"
-                :title="$ctaSection['title'] ?? 'Mau Lihat Contoh Layarnya Dulu?'"
+                :title="$ctaSection['title'] ?? 'Mau Membahas Kebutuhan Anda?'"
                 :description="$ctaSection['description'] ?? ''"
+                :button="$ctaSection['cta_text'] ?? 'Diskusikan Kebutuhan Anda'"
             />
         @endif
 

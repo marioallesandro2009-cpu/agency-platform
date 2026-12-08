@@ -238,8 +238,8 @@
     <x-public.offer-band :topic="$service->name" />
 
     <x-public.contact-cta
-        :title="'Mau Lihat Contoh Layar ' . $service->name . '?'"
-        description="Ceritakan kebutuhan Anda lewat chat. Kami gambarkan satu contoh layarnya tanpa biaya."
+        :title="'Mau Membahas Kebutuhan ' . $service->name . '?'"
+        description="Ceritakan kebutuhan Anda lewat chat. Konsultasi awal gratis dan tanpa kewajiban."
         :service-interested="$service->name"
     />
 </x-layouts.public>

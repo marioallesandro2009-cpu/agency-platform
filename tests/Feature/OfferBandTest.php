@@ -22,7 +22,7 @@ class OfferBandTest extends TestCase
         foreach (["/", "/jasa-website", "/harga", "/portfolio", "/tentang-kami", "/faq"] as $uri) {
             $html = $this->get($uri)->assertOk()->getContent();
 
-            $this->assertSame(1, substr_count($html, "Lihat Dulu, Baru Putuskan"), $uri);
+            $this->assertSame(1, substr_count($html, "Konsultasi Awal Gratis, Tanpa Kewajiban"), $uri);
             $this->assertStringContainsString("https://wa.me/628111222333", $html, $uri);
             $this->assertStringNotContainsString('href="/konsultasi', $html, $uri);
             $this->assertStringNotContainsString('href="/kontak', $html, $uri);

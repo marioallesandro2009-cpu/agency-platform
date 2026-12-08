@@ -44,10 +44,10 @@
     @if ($offer)
         <div data-reveal class="rounded-sm border border-brand-400/60 bg-brand-400/15 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
             <div class="flex-1">
-                <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Lihat Dulu, Baru Putuskan</h2>
-                <p class="text-white/80 leading-relaxed">Ceritakan kebutuhan Anda sekitar 20 menit. Kami gambarkan satu contoh layarnya tanpa biaya. Tidak cocok, tidak ada kewajiban apa pun.</p>
+                <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Konsultasi Awal Gratis, Tanpa Kewajiban</h2>
+                <p class="text-white/80 leading-relaxed">Ceritakan proses kerja Anda sekitar 20 menit. Siapkan gambaran pekerjaan yang ingin dirapikan dan alat yang dipakai sekarang. Kami bantu menilai solusi yang cocok. Tidak cocok, tidak ada kewajiban apa pun.</p>
             </div>
-            <a href="{{ \App\Support\WhatsApp::url($topic ? "Halo, saya mau minta contoh layar gratis untuk {$topic}." : null) }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ \App\Support\WhatsApp::url($topic ? "Halo, saya mau mendiskusikan kebutuhan {$topic}." : null) }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Diskusikan Kebutuhan Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     @endif
 

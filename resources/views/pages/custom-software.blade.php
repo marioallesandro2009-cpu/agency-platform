@@ -11,7 +11,7 @@
         ['label' => 'Jasa & Layanan', 'href' => '/jasa-website'],
         ['label' => $service->name],
     ];
-    $consultUrl = \App\Support\WhatsApp::url('Halo, saya mau minta contoh layar gratis untuk software custom.');
+    $consultUrl = \App\Support\WhatsApp::url('Halo, saya mau mendiskusikan kebutuhan software custom.');
     $whatsappUrl = ($settings['contact']['whatsapp_number'] ?? null)
         ? 'https://wa.me/' . $settings['contact']['whatsapp_number'] . '?text=' . rawurlencode('Halo, saya ingin menanyakan estimasi software custom untuk perusahaan kami.')
         : null;
@@ -117,7 +117,7 @@
                     <h1 data-reveal-load class="font-display font-bold text-[2.15rem] sm:text-5xl xl:text-[3.75rem] leading-[1.08] text-white mb-6 [text-wrap:balance]">Pekerjaan Masih Dicatat di Tiga Tempat? Saatnya Software Custom</h1>
                     <p data-reveal-load style="--d: 120ms" class="text-lg text-white/70 leading-relaxed max-w-2xl mb-9">Kami buatkan sistem dan website yang mengikuti cara kerja perusahaan Anda, bukan sebaliknya.</p>
                     <div data-reveal-load style="--d: 200ms" class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                        <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Sistem Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
                         <a href="{{ $concepts->isNotEmpty() ? '#contoh-sistem' : '#solusi' }}" class="btn-space btn-space--lg btn-space--glass">Lihat Contoh Sistem <span class="btn-space__arrow" aria-hidden="true">&darr;</span></a>
                     </div>
                 </div>
@@ -213,10 +213,10 @@
     <section class="max-w-[1320px] mx-auto px-4 md:px-8 pb-12 md:pb-16">
         <div data-reveal class="rounded-sm border border-brand-400/60 bg-brand-400/15 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
             <div class="flex-1">
-                <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Lihat Dulu, Baru Putuskan</h2>
-                <p class="text-white/80 leading-relaxed">Ceritakan cara kerja Anda sekitar 20 menit. Kami gambarkan satu contoh layarnya tanpa biaya. Tidak cocok, tidak ada kewajiban apa pun.</p>
+                <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Konsultasi Awal Gratis, Tanpa Kewajiban</h2>
+                <p class="text-white/80 leading-relaxed">Ceritakan proses kerja Anda sekitar 20 menit. Siapkan gambaran pekerjaan yang ingin dirapikan dan alat yang dipakai sekarang. Kami bantu menilai solusi yang cocok. Tidak cocok, tidak ada kewajiban apa pun.</p>
             </div>
-            <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Diskusikan Kebutuhan Sistem Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 
@@ -439,7 +439,8 @@
     @endif
 
     <x-public.contact-cta
-        eyebrow="Mulai dari Contoh Layar"
+        eyebrow="Mulai dari Diskusi"
+        button="Diskusikan Kebutuhan Sistem Anda"
         title="Masih Mau Dicatat Manual Minggu Depan?"
         description="Diskusi awal gratis dan tanpa kewajiban. Anda akan mendapat gambaran solusi dan langkah berikutnya, meski akhirnya memutuskan tidak membuat software."
         service-interested="Software Custom"

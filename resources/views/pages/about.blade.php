@@ -261,8 +261,8 @@
 
     <div class="pt-24 md:pt-32">
         <x-public.contact-cta
-            title="Mau Mulai dari Satu Contoh Layar?"
-            description="Ceritakan kebutuhan website Anda, kami akan bantu wujudkan dalam waktu singkat."
+            title="Mau Mulai dari Diskusi Kebutuhan?"
+            description="Ceritakan proses kerja Anda, kami bantu menilai solusi yang cocok. Konsultasi awal gratis dan tanpa kewajiban."
         />
     </div>
 </x-layouts.public>
