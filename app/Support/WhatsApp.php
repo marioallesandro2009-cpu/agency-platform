@@ -10,7 +10,7 @@ use App\Models\Setting;
  */
 class WhatsApp
 {
-    public const OFFER = "Halo, saya mau minta contoh layar gratis.";
+    public const OFFER = "Halo, saya mau mendiskusikan kebutuhan sistem untuk bisnis saya.";
 
     public static function url(?string $message = null): string
     {

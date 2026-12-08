@@ -33,9 +33,9 @@ class HomeOrderTest extends TestCase
 
         $html = $this->get("/")->assertOk()->getContent();
 
-        $this->assertLessThan(strpos($html, "Kenalan"), strpos($html, "Lihat Dulu, Baru Putuskan"));
+        $this->assertLessThan(strpos($html, "Kenalan"), strpos($html, "Konsultasi Awal Gratis, Tanpa Kewajiban"));
         $this->assertLessThan(strpos($html, "Kenalan"), strpos($html, "Layanan"));
-        $this->assertSame(1, substr_count($html, "Lihat Dulu, Baru Putuskan"));
+        $this->assertSame(1, substr_count($html, "Konsultasi Awal Gratis, Tanpa Kewajiban"));
         $this->assertMatchesRegularExpression('#<h1[^>]*>.*Jasa Website &amp; Software Custom untuk Perusahaan.*</h1>#s', $html);
         $this->assertStringNotContainsString("data-hud-clock", $html);
         $this->assertStringContainsString("Lihat Contoh Sistem", $html);

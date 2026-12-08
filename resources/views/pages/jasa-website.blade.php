@@ -19,7 +19,7 @@
         subtitle="Website yang cepat, rapi, dan sesuai kebutuhan bisnis Anda, dari company profile sampai sistem yang tersambung dengan cara kerja perusahaan."
     >
         <div class="flex flex-wrap gap-3">
-            <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Website Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
             <a href="/harga" class="btn-space btn-space--lg btn-space--glass">Lihat Harga <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </x-public.space-page-header>
@@ -166,7 +166,7 @@
             <p class="relative font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400 mb-5">[ 05 ] &mdash; Mulai</p>
             <h2 class="relative font-display font-semibold text-3xl md:text-5xl text-white tracking-tight mb-5 [text-wrap:balance]">Masih Mau Calon Klien Mencari Tanpa Menemukan Anda?</h2>
             <p class="relative text-white/60 mb-10">Konsultasikan kebutuhan Anda secara gratis, tanpa komitmen.</p>
-            <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Website Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 </x-layouts.public>
