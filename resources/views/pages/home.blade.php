@@ -165,45 +165,7 @@
                     :label="$servicesSection['subtitle'] ?? 'Layanan Kami'"
                     :title="$servicesSection['title'] ?? 'Solusi Website untuk Setiap Kebutuhan'"
                 />
-                @foreach ($services as $index => $service)
-                    <div data-reveal data-reveal-delay="{{ min($index * 60, 240) }}" class="py-4 md:py-5">
-                        <div data-glow class="group relative overflow-hidden rounded-2xl border border-white/10 bg-space-deep/60 p-6 md:p-10 transition-colors duration-300 hover:border-brand-400/40">
-                            <div class="space-card__glow pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
-
-                            <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                                <div class="lg:col-span-6 order-2 {{ $index % 2 === 1 ? 'lg:order-2' : 'lg:order-1' }}">
-                                    <div class="flex items-start justify-between gap-4 mb-6">
-                                        <span class="font-display font-extrabold text-6xl md:text-7xl leading-none tabular-nums text-transparent [-webkit-text-stroke:1px_rgb(var(--ink)/0.22)] transition-all duration-500 group-hover:[-webkit-text-stroke:1px_rgb(var(--lime-400)/0.8)]" aria-hidden="true">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                                        @if ($service->badge_label)
-                                            <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-300 border border-brand-400/30 bg-brand-400/10 px-2.5 py-1 rounded-full">{{ $service->badge_label }}</p>
-                                        @endif
-                                    </div>
-                                    <h3 class="font-display font-semibold text-2xl md:text-3xl text-white tracking-tight mb-4">{{ $service->name }}</h3>
-                                    <p class="text-white/70 leading-relaxed mb-5 max-w-md">{{ $service->short_description }}</p>
-                                    <ul class="text-sm text-white/70 space-y-2 mb-7">
-                                        @foreach (collect($service->features ?? [])->take(3) as $feature)
-                                            <li class="flex items-start gap-3">
-                                                <span class="w-3 h-px bg-brand-400 shrink-0 mt-[0.7rem]" aria-hidden="true"></span>
-                                                <span>{{ $feature }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                    <a href="/{{ $service->slug }}" class="inline-flex items-center gap-2 text-brand-300 hover:text-brand-200 font-mono text-xs uppercase tracking-[0.18em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded">
-                                        Pelajari lebih lanjut
-                                        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-                                    </a>
-                                </div>
-                                <div class="lg:col-span-6 order-1 {{ $index % 2 === 1 ? 'lg:order-1' : 'lg:order-2' }}">
-                                    <div class="hud-frame relative p-2">
-                                        <div class="aspect-[16/10] rounded-lg overflow-hidden bg-space-panel art-frame">
-                                            <img data-reveal-image src="{{ $service->image ? \App\Support\Img::url($service->image, 960) : 'https://placehold.co/640x400/0b0d14/0b0d14?text=%20' }}" alt="{{ $service->image ? $service->name : '' }}" width="640" height="400" loading="lazy" class="w-full h-full object-cover opacity-90 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
+                @include('partials.public.home-lanes')
             </section>
         @endif
 
