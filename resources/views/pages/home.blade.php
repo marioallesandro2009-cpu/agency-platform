@@ -265,7 +265,34 @@
             @endphp
             <section class="relative py-24 md:py-32 overflow-hidden">
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8">
-                    <x-public.space-heading :index="$sectionNumber('pricing')" :label="$pricingSection['subtitle'] ?? 'Investasi'" :title="$pricingSection['title'] ?? 'Paket Harga'" />
+                    <x-public.space-heading :index="$sectionNumber('pricing')" :label="$pricingSection['subtitle'] ?? 'Investasi'" :title="$pricingSection['title'] ?? 'Biaya dan Harga Awal'" />
+
+                    {{-- Software and AI are priced by scope, so no fixed price is shown.
+                         Only facts stated elsewhere on the site: cost after consultation,
+                         third-party costs named up front, 50% down payment. --}}
+                    <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6 border-t border-white/15 py-8 md:py-10 mb-10 md:mb-12">
+                        <div class="lg:col-span-4">
+                            <p class="font-mono text-xs uppercase tracking-[0.14em] text-brand-400 mb-2">Software dan AI</p>
+                            <p class="font-display font-bold text-2xl md:text-3xl text-white tracking-tight">Biaya mengikuti ruang lingkup</p>
+                        </div>
+                        <div class="lg:col-span-8">
+                        <dl class="space-y-5">
+                            @foreach ([
+                                'Cara menentukan' => 'Biaya dibahas setelah konsultasi, berdasarkan proses yang ingin dirapikan.',
+                                'Biaya lain' => 'Server dan layanan langganan pihak lain, misalnya layanan AI atau WhatsApp, kami sebut di awal.',
+                                'Pembayaran' => 'DP 50% untuk memulai pengerjaan. Sisanya dilunasi setelah sistem selesai dan siap dipakai.',
+                            ] as $term => $detail)
+                                <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-6 gap-y-1">
+                                    <dt class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 pt-1">{{ $term }}</dt>
+                                    <dd class="text-white/80 leading-relaxed">{{ $detail }}</dd>
+                                </div>
+                            @endforeach
+                        </dl>
+                        <p class="pt-7"><a href="{{ \App\Support\WhatsApp::url('Halo, saya mau mendiskusikan kebutuhan sistem untuk bisnis saya.') }}" target="_blank" rel="noopener" class="btn-space btn-space--pill">Diskusikan Kebutuhan Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a></p>
+                        </div>
+                    </div>
+
+                    <p data-reveal class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 mb-4">Website: harga awal per paket</p>
                     <ol class="relative space-y-3 md:space-y-4">
                         @foreach ($priceCategories as $index => $cat)
                             @php
