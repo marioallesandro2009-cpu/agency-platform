@@ -13,8 +13,8 @@ class SettingSeeder extends Seeder
         $settings = [
             // General
             ["key" => "website_name", "value" => "ExodineWeb", "group" => "general"],
-            ["key" => "tagline", "value" => "Jasa Website & Software Custom untuk Perusahaan", "group" => "general"],
-            ["key" => "description", "value" => "Kami membantu bisnis Anda hadir online dengan website profesional, cepat, dan SEO-friendly.", "group" => "general"],
+            ["key" => "tagline", "value" => "Software Custom & AI Solution untuk Bisnis", "group" => "general"],
+            ["key" => "description", "value" => "Kami membangun software custom dan solusi AI yang mengikuti cara kerja bisnis Anda, dari sistem operasional dan otomatisasi sampai website perusahaan.", "group" => "general"],
             ["key" => "logo", "value" => null, "group" => "general"],
             ["key" => "logo_dark", "value" => null, "group" => "general"],
             ["key" => "favicon", "value" => null, "group" => "general"],

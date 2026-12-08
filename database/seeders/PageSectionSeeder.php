@@ -13,10 +13,10 @@ class PageSectionSeeder extends Seeder
             [
                 "page" => "home",
                 "section_type" => "hero",
-                "title" => "Jasa Website Profesional untuk Bisnis & UMKM",
-                "subtitle" => "Kami bantu bisnis Anda hadir online dengan website cepat, modern, dan SEO-friendly.",
+                "title" => "Pekerjaan Masih Manual, Data Tersebar di Mana-Mana?",
+                "subtitle" => "Kami bangun software, otomatisasi, dan solusi AI yang mengikuti cara kerja bisnis Anda. Website adalah salah satu bentuknya.",
                 "content" => [
-                    "eyebrow" => "Jasa Website Profesional",
+                    "eyebrow" => "Software Custom & AI Solution untuk Bisnis",
                     "cta_primary_text" => "Konsultasi Gratis",
                     "cta_primary_url" => "/konsultasi",
                     "cta_secondary_text" => "Lihat Portfolio",
@@ -41,7 +41,7 @@ class PageSectionSeeder extends Seeder
             [
                 "page" => "home",
                 "section_type" => "services",
-                "title" => "Solusi Website untuk Setiap Kebutuhan",
+                "title" => "Software, AI, dan Website untuk Setiap Kebutuhan",
                 "subtitle" => "Layanan Kami",
                 "content" => null,
                 "is_visible" => true,

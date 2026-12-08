@@ -55,17 +55,17 @@ class CorporateContentSeeder extends Seeder
     private function seedService(int $categoryId): void
     {
         Service::updateOrCreate(["slug" => "jasa-software-custom"], [
-            "name" => "Software Custom",
-            "short_description" => "Dari sistem operasional dan persetujuan otomatis hingga portal klien, dibangun untuk kebutuhan yang tidak ada produk jadinya.",
+            "name" => "Software Custom & AI Solution",
+            "short_description" => "Dari sistem operasional, otomatisasi, dan chatbot AI hingga portal klien, dibangun untuk kebutuhan yang tidak ada produk jadinya.",
             "badge_label" => "Untuk Perusahaan",
             "description" => "Sistem operasional, otomasi alur kerja, portal, integrasi, dan dashboard yang dirancang sesuai kebutuhan perusahaan Anda.",
             "icon" => "code",
             "image" => "/images/blog/jasa-software-custom.jpg",
-            "seo_title" => "Jasa Pembuatan Software Custom dan Aplikasi Perusahaan",
-            "seo_description" => "Jasa pembuatan software custom untuk sistem operasional, otomasi alur kerja, portal klien, integrasi, dan dashboard, dirancang mengikuti kebutuhan perusahaan.",
+            "seo_title" => "Jasa Pembuatan Software Custom dan Solusi AI untuk Bisnis",
+            "seo_description" => "Jasa pembuatan software custom dan solusi AI untuk sistem operasional, otomasi alur kerja, chatbot, portal klien, integrasi, dan dashboard, sesuai kebutuhan bisnis.",
             "features" => [
                 "Peringatan otomatis untuk selisih data, jatuh tempo, dan persetujuan tertahan",
-                "Otomasi alur kerja, chatbot internal, dan pembacaan dokumen",
+                "Otomasi alur kerja, chatbot AI, dan pembacaan dokumen",
                 "ERP, HRIS, CRM, dan portal web sesuai alur kerja Anda",
             ],
             "faqs" => [
@@ -81,7 +81,7 @@ class CorporateContentSeeder extends Seeder
             "cta_text" => "Diskusikan Kebutuhan",
             "cta_url" => "/konsultasi?service=Software%20Custom",
             "is_featured" => true,
-            "order" => 5,
+            "order" => 0,
             "is_published" => true,
             "show_portfolio" => false,
             "blog_category_id" => $categoryId,
@@ -135,8 +135,8 @@ class CorporateContentSeeder extends Seeder
     private function seedPositioning(): void
     {
         $settings = [
-            "tagline" => "Jasa Website & Software Custom untuk Perusahaan",
-            "description" => "Kami membangun website profesional dan software custom yang mengikuti cara kerja bisnis Anda, dari perusahaan berkembang hingga korporat.",
+            "tagline" => "Software Custom & AI Solution untuk Bisnis",
+            "description" => "Kami membangun software custom dan solusi AI yang mengikuti cara kerja bisnis Anda, dari sistem operasional dan otomatisasi sampai website perusahaan.",
         ];
         foreach ($settings as $key => $value) {
             Setting::where("key", $key)->update(["value" => $value]);
@@ -147,13 +147,13 @@ class CorporateContentSeeder extends Seeder
         $hero = PageSection::where("page", "home")->where("section_type", "hero")->first();
         if ($hero) {
             $hero->update([
-                "title" => "Jasa Website & Software Custom untuk Perusahaan",
-                "subtitle" => "Dari website yang membangun kepercayaan hingga software yang merapikan operasional, semuanya mengikuti cara kerja bisnis Anda.",
-                "content" => array_merge($hero->content ?? [], ["eyebrow" => "Website & Software Custom"]),
+                "title" => "Pekerjaan Masih Manual, Data Tersebar di Mana-Mana?",
+                "subtitle" => "Kami bangun software, otomatisasi, dan solusi AI yang mengikuti cara kerja bisnis Anda. Website adalah salah satu bentuknya.",
+                "content" => array_merge($hero->content ?? [], ["eyebrow" => "Software Custom & AI Solution untuk Bisnis"]),
             ]);
         }
 
         PageSection::where("page", "home")->where("section_type", "services")
-            ->update(["title" => "Website dan Software untuk Setiap Kebutuhan"]);
+            ->update(["title" => "Software, AI, dan Website untuk Setiap Kebutuhan"]);
     }
 }

@@ -54,7 +54,7 @@
                 <span class="font-bold text-xl tracking-tight {{ $space ? 'font-display text-white' : 'text-gray-900' }}">{{ $settings['general']['website_name'] ?? '' }}</span>
             @endif
             @if ($space)
-                <span class="hidden 2xl:inline font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">// Digital Studio</span>
+                <span class="hidden 2xl:inline font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">// Software &amp; AI Solution</span>
             @endif
         </a>
 
