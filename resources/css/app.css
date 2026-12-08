@@ -363,8 +363,13 @@ textarea.field-input {
 /* Hero: darken the text side and fade the bottom into the page void. */
 .space-hero__scrim {
     background:
-        linear-gradient(90deg, rgb(var(--space-void) / 0.85) 0%, rgb(var(--space-void) / 0.35) 45%, transparent 70%),
+        linear-gradient(90deg, rgb(var(--space-void) / 0.94) 0%, rgb(var(--space-void) / 0.62) 48%, transparent 78%),
         linear-gradient(0deg, rgb(var(--space-void)) 0%, transparent 30%);
+}
+/* The planet is the backdrop, not the subject: slightly dimmer so the headline
+   that crosses it stays the first thing read. */
+.space-hero .planet-bg {
+    filter: brightness(0.85);
 }
 @media (max-width: 767px) {
     .space-hero__scrim {
@@ -379,7 +384,6 @@ textarea.field-input {
 }
 .space-hero__title-glow {
     color: #fff;
-    filter: drop-shadow(0 0 30px rgb(163 230 53 / 0.22));
 }
 .scroll-cue > span {
     animation: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
@@ -728,7 +732,7 @@ html[data-theme="light"] .theme-toggle .theme-toggle__moon {
    its dark ink never sits on the dark hero. */
 html[data-theme="light"] .theme-space .space-hero {
     margin: 0.75rem 0.75rem 0;
-    border-radius: 2rem;
+    border-radius: 0.5rem;
     min-height: calc(100svh - 0.75rem);
 }
 html[data-theme="light"] .space-header {
