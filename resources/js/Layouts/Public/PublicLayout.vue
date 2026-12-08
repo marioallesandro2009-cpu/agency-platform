@@ -126,7 +126,7 @@ const headerClass = computed(() => {
                         :alt="settings.general?.website_name"
                     />
                     <span v-else class="font-bold text-xl tracking-tight" :class="space ? 'font-display text-white' : 'text-gray-900'">{{ settings.general?.website_name }}</span>
-                    <span v-if="space" class="hidden xl:inline font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">// Digital Studio</span>
+                    <span v-if="space" class="hidden xl:inline font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">// Software &amp; AI Solution</span>
                 </Link>
 
                 <nav class="hidden flex-1 items-center justify-center" :class="space ? 'lg:flex gap-6 xl:gap-7 whitespace-nowrap' : 'md:flex gap-8'">

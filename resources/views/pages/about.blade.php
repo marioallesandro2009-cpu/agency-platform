@@ -34,7 +34,7 @@
 <x-layouts.public
     theme="space"
     seo-title="Tentang Kami"
-    :seo-description="($settings['general']['website_name'] ?? '') . ', studio website dan software custom untuk perusahaan' . (($settings['contact']['address'] ?? null) ? ' di ' . $settings['contact']['address'] : '') . '. Kenali cara kerja, misi, dan teknologi kami.'"
+    :seo-description="($settings['general']['website_name'] ?? '') . ', software house untuk software custom, solusi AI, dan website perusahaan' . (($settings['contact']['address'] ?? null) ? ' di ' . $settings['contact']['address'] : '') . '. Kenali cara kerja, misi, dan teknologi kami.'"
 >
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Tentang Kami']]"

@@ -53,7 +53,7 @@
                     '/jasa-website' => 'Jasa Pembuatan Website',
                     '/harga' => 'Harga Paket Website',
                     '/portfolio' => 'Portofolio Proyek',
-                    '/blog' => 'Blog Website & Software',
+                    '/blog' => 'Blog Software & Teknologi',
                     '/tentang-kami' => 'Tentang ' . ($settings['general']['website_name'] ?? 'Kami'),
                     '/faq' => 'Pertanyaan Umum (FAQ)',
                 ] + (($showConceptPages ?? false) ? ['/contoh-sistem' => 'Contoh Sistem'] : []) as $href => $label)

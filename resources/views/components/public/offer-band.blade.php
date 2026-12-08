@@ -16,7 +16,7 @@
             ['title' => 'Pertanyaan yang sama dijawab berulang', 'text' => 'Layanan, wilayah, dan cara pesan dijelaskan satu per satu.'],
         ],
         'bisnis' => [
-            ['title' => 'Calon klien sulit memeriksa perusahaan Anda', 'text' => 'Tanpa website yang jelas, mereka ragu menghubungi.'],
+            ['title' => 'Pekerjaan yang sama diketik ulang setiap hari', 'text' => 'Pesanan, laporan, dan tagihan disalin dari satu tempat ke tempat lain.'],
             ['title' => 'Data dicatat di banyak tempat', 'text' => 'Angkanya berbeda, lalu dicocokkan manual.'],
             ['title' => 'Chat masuk, tindak lanjutnya hilang', 'text' => 'Tidak ada yang tahu siapa yang harus membalas.'],
         ],

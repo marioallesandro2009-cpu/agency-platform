@@ -35,7 +35,7 @@ Pemeriksa otomatis (`node scripts/cek-artikel.mjs`) menegakkan sebagian besar at
 ## Topik
 
 1. Ambil dulu dari `docs/blog-mingguan/antrian-judul.txt` (judul dari pemilik). Satu judul per baris. Setelah dipakai, pindahkan ke bagian "Sudah dipakai" di berkas itu.
-2. Kalau antrian kurang dari 5, buat sendiri topik yang belum ada di blog. Bidang: website perusahaan, software custom, SEO untuk bisnis, digitalisasi proses kantor, keamanan dan performa website, UMKM yang butuh website (bukan toko online).
+2. Kalau antrian kurang dari 5, buat sendiri topik yang belum ada di blog. Bidang: software custom, otomatisasi kerja dan AI praktis untuk bisnis, website perusahaan, SEO untuk bisnis, digitalisasi proses kantor, keamanan dan performa website, UMKM yang butuh website (bukan toko online).
 3. Kategori yang tersedia: `tips-website`, `seo`, `umkm`, `studi-kasus`, `custom-software`, `website-korporat`.
 
 ## Format berkas

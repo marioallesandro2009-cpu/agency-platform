@@ -14,7 +14,7 @@
 <x-layouts.public
     theme="space"
     seo-title="FAQ"
-    :seo-description="'Jawaban ' . ($settings['general']['website_name'] ?? '') . ' atas pertanyaan yang sering diajukan seputar jasa pembuatan website dan software custom.'"
+    :seo-description="'Jawaban ' . ($settings['general']['website_name'] ?? '') . ' atas pertanyaan yang sering diajukan seputar software custom, solusi AI, dan jasa pembuatan website.'"
     :seo-json-ld="[$faqJsonLd]"
 >
     <x-public.space-page-header

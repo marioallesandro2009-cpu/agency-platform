@@ -16,7 +16,7 @@
         eyebrow="Jasa Website"
         code="SVC"
         title="Jasa Website Profesional"
-        subtitle="Kami membangun website yang cepat, modern, dan sesuai kebutuhan bisnis Anda — dari website perusahaan hingga sistem custom."
+        subtitle="Website yang cepat, rapi, dan sesuai kebutuhan bisnis Anda, dari company profile sampai sistem yang tersambung dengan cara kerja perusahaan."
     >
         <div class="flex flex-wrap gap-3">
             <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Minta Contoh Layar Gratis <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
@@ -26,7 +26,7 @@
 
     {{-- Service index: big rows, outlined numeral, image peeks in on hover --}}
     <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-24 md:py-32">
-        <x-public.space-heading index="01" label="Layanan" title="Jenis Layanan Website Kami" />
+        <x-public.space-heading index="01" label="Layanan" title="Layanan Website dan Sistem Kami" />
         <div class="border-t border-white/10">
             @foreach ($services as $index => $service)
                 <a
@@ -147,6 +147,16 @@
             </div>
         </section>
     @endif
+
+    <section class="max-w-[1320px] mx-auto px-4 md:px-8 pt-4 pb-4">
+        <div data-reveal class="rounded-sm border border-white/15 bg-space-deep p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+            <div class="flex-1">
+                <h2 class="font-display font-bold text-xl md:text-2xl text-white mb-2">Butuh Lebih dari Sekadar Website?</h2>
+                <p class="text-white/75 leading-relaxed">Otomatisasi pekerjaan berulang, chatbot AI, dan sistem internal dibahas di halaman Software Custom &amp; AI Solution.</p>
+            </div>
+            <a href="/jasa-software-custom" class="btn-space btn-space--lg btn-space--glass shrink-0">Lihat Software Custom &amp; AI <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+    </section>
 
     <x-public.offer-band pains="website" topic="website perusahaan" />
 
