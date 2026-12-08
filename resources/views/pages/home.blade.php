@@ -388,6 +388,7 @@
                                 <div id="home-faq-answer-{{ $faq->id }}" class="hidden pb-6 pl-10 pr-12 text-white/70 leading-relaxed">{{ $faq->answer }}</div>
                             </div>
                         @endforeach
+                        <p class="pt-8"><a href="/faq" class="btn-space btn-space--glass">Lihat semua pertanyaan <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a></p>
                     </div>
                 </div>
             </section>

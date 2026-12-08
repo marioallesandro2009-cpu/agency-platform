@@ -99,7 +99,8 @@ class HomeController extends Controller
             "testimonialsSection" => $this->sectionMeta($testimonialsSection),
             "testimonials" => Testimonial::published()->ordered()->get(),
             "faqSection" => $this->sectionMeta($faqSection),
-            "faqs" => Faq::published()->ordered()->get(),
+            // The first six (software and AI); the full list lives on /faq.
+            "faqs" => Faq::published()->ordered()->limit(6)->get(),
             "ctaSection" => $cta,
             "portfolioSection" => $this->sectionMeta($portfolioSection),
             "portfolioProjects" => PortfolioProject::published()->ordered()->limit(3)->get([
