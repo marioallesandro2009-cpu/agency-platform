@@ -93,7 +93,7 @@ class PageSectionSeeder extends Seeder
             [
                 "page" => "home",
                 "section_type" => "pricing",
-                "title" => "Paket Harga",
+                "title" => "Biaya dan Harga Awal",
                 "subtitle" => "Investasi",
                 "content" => null,
                 "is_visible" => true,
