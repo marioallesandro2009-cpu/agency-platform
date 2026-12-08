@@ -105,7 +105,7 @@
                     <div class="max-w-[1440px] mx-auto px-4 md:px-8 h-14 flex items-center justify-between gap-6 font-mono text-xs uppercase tracking-[0.22em] text-white/70">
                         <span class="flex items-center gap-3">
                             <span class="scroll-cue relative block w-px h-6 bg-white/15 overflow-hidden"><span class="absolute inset-x-0 top-0 h-2 bg-brand-400"></span></span>
-                            Scroll untuk menjelajah
+                            Gulir ke bawah
                         </span>
                     </div>
                 </div>
@@ -278,7 +278,7 @@
                                     </span>
                                 @endforeach
                                 <span class="radar__core"></span>
-                                <span class="absolute left-1/2 -bottom-8 -translate-x-1/2 font-mono text-[9px] uppercase tracking-[0.3em] text-white/70 whitespace-nowrap">Scan &middot; {{ str_pad($whyCount, 2, '0', STR_PAD_LEFT) }} sinyal</span>
+                                <span class="absolute left-1/2 -bottom-8 -translate-x-1/2 font-mono text-[9px] uppercase tracking-[0.3em] text-white/70 whitespace-nowrap">{{ str_pad($whyCount, 2, '0', STR_PAD_LEFT) }} alasan</span>
                             </div>
                         </div>
                     </div>
@@ -310,11 +310,6 @@
         {{-- Process: orbit rings --}}
         @if ($type === 'process' && $process)
             <section class="relative py-24 md:py-36 overflow-hidden">
-                <div class="orbits absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
-                    @for ($n = 1; $n <= 6; $n++)
-                        <span class="orbit" style="--i: {{ $n }}"></span>
-                    @endfor
-                </div>
                 <div class="relative max-w-[1440px] mx-auto px-4 md:px-8">
                     <x-public.space-heading :index="$sectionNumber('process')" :label="$process['subtitle'] ?? ''" :title="$process['title'] ?? ''" center />
                     <div class="relative">
@@ -325,7 +320,7 @@
                                     <div class="process-node relative w-16 h-16 mx-auto mb-6 rounded-full border border-white/15 bg-space-deep flex items-center justify-center text-brand-400">
                                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $processIcons[$index % 4] !!}</svg>
                                     </div>
-                                    <p class="font-mono text-xs uppercase tracking-[0.25em] text-brand-400 mb-3">Step {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</p>
+                                    <p class="font-mono text-xs uppercase tracking-[0.25em] text-brand-400 mb-3">Langkah {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</p>
                                     <h3 class="font-display font-semibold text-lg text-white tracking-tight mb-2">{{ $step['title'] ?? '' }}</h3>
                                     <p class="text-sm text-white/70 leading-relaxed max-w-xs mx-auto">{{ $step['description'] ?? '' }}</p>
                                 </div>
@@ -363,7 +358,7 @@
                                             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $categoryIcons[$cat['value']] !!}</svg>
                                         </span>
                                         <span>
-                                            <span class="block font-mono text-[9px] uppercase tracking-[0.25em] text-white/35">Step {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                            <span class="block font-mono text-[9px] uppercase tracking-[0.25em] text-white/60">Paket {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                             <span class="block font-display font-semibold text-lg md:text-xl text-white tracking-tight">{{ $cat['label'] }}</span>
                                         </span>
                                     </div>
@@ -372,7 +367,7 @@
                                             <span class="ladder-beam absolute inset-y-0 left-0 rounded-full" style="width: {{ round($ratio * 100) }}%"></span>
                                         </span>
                                         <span class="shrink-0 text-right">
-                                            <span class="block font-mono text-[9px] uppercase tracking-[0.25em] text-white/35">Mulai dari</span>
+                                            <span class="block font-mono text-[9px] uppercase tracking-[0.25em] text-white/60">Mulai dari</span>
                                             <span class="block font-display text-xl md:text-2xl text-brand-300 tabular-nums">{{ $price ? \App\Support\PriceFormatter::idr($price) : 'Segera Hadir' }}</span>
                                         </span>
                                         <span class="hidden md:inline-flex w-10 h-10 shrink-0 rounded-full border border-white/15 items-center justify-center text-white transition-transform duration-300 group-hover:-rotate-45" aria-hidden="true">&rarr;</span>
@@ -391,7 +386,7 @@
             @php
                 $leadQuote = $testimonials->first();
                 $otherQuotes = $testimonials->slice(1)->values();
-                $tilts = ['lg:rotate-[2deg] lg:translate-x-6', 'lg:-rotate-[1.5deg] lg:-translate-x-4', 'lg:rotate-[1deg] lg:translate-x-10'];
+                $tilts = [''];
             @endphp
             <section class="relative max-w-[1440px] mx-auto px-4 md:px-8 py-24 md:py-32 overflow-hidden">
                 <x-public.space-heading
@@ -405,7 +400,7 @@
                     <figure data-reveal class="relative lg:col-span-7 lg:pt-16">
                         <div class="flex items-center gap-3 mb-8 font-mono text-xs uppercase tracking-[0.25em] text-white/70">
                             <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
-                            Transmisi klien
+                            Kata klien
                             <span class="text-brand-400" aria-label="Rating {{ $leadQuote->rating }} dari 5">{{ str_repeat('★', (int) $leadQuote->rating) }}</span>
                         </div>
                         <blockquote class="font-display font-semibold text-2xl md:text-4xl lg:text-[2.75rem] leading-[1.18] tracking-tight text-white [text-wrap:balance]">
@@ -423,7 +418,7 @@
                     <div class="lg:col-span-5 space-y-6 lg:space-y-0">
                         @foreach ($otherQuotes as $i => $t)
                             <div data-reveal data-reveal-delay="{{ ($i + 1) * 120 }}">
-                            <figure class="relative rounded-2xl border border-white/10 bg-space-deep/80 p-6 md:p-7 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] transition-transform duration-500 hover:!rotate-0 {{ $tilts[$i % count($tilts)] }} {{ $i === 0 ? 'lg:mt-24' : 'lg:-mt-2' }}">
+                            <figure class="relative rounded-2xl border border-white/10 bg-space-deep/80 p-6 md:p-7 {{ $i === 0 ? 'lg:mt-24' : '' }}">
                                 <div class="flex items-center justify-between mb-4">
                                     <span></span>
                                     <span class="font-mono text-xs text-white/70" aria-label="Rating {{ $t->rating }} dari 5">{{ str_repeat('★', (int) $t->rating) }}</span>
@@ -502,7 +497,7 @@
                                     <img src="{{ \App\Support\Img::url($leadPost->featured_image, 960) }}" srcset="{{ \App\Support\Img::srcset($leadPost->featured_image, [480, 960, 1280, 1600]) }}" sizes="(min-width: 1024px) 55vw, 100vw" alt="{{ $leadPost->title }}" width="800" height="640" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100">
                                 @endif
                                 <div class="absolute inset-0 bg-gradient-to-t from-space-void via-space-void/40 to-transparent" aria-hidden="true"></div>
-                                <span class="absolute top-5 left-5 font-mono text-xs uppercase tracking-[0.2em] bg-brand-400 text-space-void px-3 py-1 rounded-full">Log &middot; 01</span>
+                                <span class="absolute top-5 left-5 font-mono text-xs uppercase tracking-[0.2em] bg-brand-400 text-space-void px-3 py-1 rounded-full">Terbaru</span>
                                 <span class="absolute top-5 right-5 w-11 h-11 rounded-full border border-white/25 bg-black/30 flex items-center justify-center text-white transition-transform duration-500 group-hover:-rotate-45" aria-hidden="true">&rarr;</span>
                                 <div class="absolute inset-x-0 bottom-0 p-6 md:p-10">
                                     <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/70 mb-4">
@@ -519,7 +514,7 @@
                         <div class="lg:col-span-5 xl:col-span-4 lg:pt-24">
                             <p class="font-mono text-xs uppercase tracking-[0.25em] text-white/70 mb-6 flex items-center gap-3">
                                 <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
-                                Transmisi terbaru
+                                Artikel terbaru
                             </p>
                             <ol class="space-y-2">
                                 @foreach ($logPosts as $i => $post)
