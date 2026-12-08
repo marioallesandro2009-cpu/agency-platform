@@ -204,63 +204,25 @@
 
         {{-- Why Us --}}
         @if ($type === 'why_us' && $whyUs)
-            {{--
-                Why Us as a radar scan: a sweeping radar on the left with one
-                "blip" per reason, and the reasons themselves as a staggered
-                trajectory list on the right (each row indented differently,
-                so the nodes trace a zig-zag path). Hovering a row locks the
-                radar onto its blip; idle, the radar cycles through them.
-            --}}
+            {{-- Reasons as a plain numbered list: the heading stays in view on wide screens while the rows scroll. --}}
             @php
                 $whyItems = array_values($whyUs['items'] ?? []);
-                $whyCount = max(count($whyItems), 1);
-                $blipRadii = [38, 24, 42, 30, 18, 34];
-                $rowIndent = ['lg:ml-0', 'lg:ml-16', 'lg:ml-6', 'lg:ml-24', 'lg:ml-10', 'lg:ml-20'];
             @endphp
-            <section class="relative py-24 md:py-36 overflow-hidden" data-radar>
-                <div class="max-w-[1440px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
+            <section class="relative py-24 md:py-32">
+                <div class="max-w-[1440px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
                     <div class="lg:col-span-5">
                         <div class="lg:sticky lg:top-28">
-                            <x-public.space-heading :index="$sectionNumber('why_us')" :label="$whyUs['subtitle'] ?? ''" :title="$whyUs['title'] ?? ''" class="!mb-10" />
-
-                            <div class="radar relative w-[82%] sm:w-full max-w-[420px] mx-auto lg:mx-0" aria-hidden="true">
-                                <div class="radar__sweep"></div>
-                                @foreach ($whyItems as $index => $item)
-                                    @php
-                                        $angle = deg2rad(-90 + $index * (360 / $whyCount) + 22);
-                                        $r = $blipRadii[$index % count($blipRadii)];
-                                    @endphp
-                                    <span
-                                        class="radar__blip {{ cos($angle) < -0.05 ? 'radar__blip--left' : '' }} {{ $index === 0 ? 'is-active' : '' }}"
-                                        data-radar-blip="{{ $index }}"
-                                        style="left: {{ round(50 + $r * cos($angle), 2) }}%; top: {{ round(50 + $r * sin($angle), 2) }}%;"
-                                    >
-                                        <span class="radar__dot"></span>
-                                        <span class="radar__label">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }} &middot; {{ \Illuminate\Support\Str::limit($item['title'] ?? '', 18) }}</span>
-                                    </span>
-                                @endforeach
-                                <span class="radar__core"></span>
-                                <span class="absolute left-1/2 -bottom-8 -translate-x-1/2 font-mono text-[9px] uppercase tracking-[0.3em] text-white/70 whitespace-nowrap">{{ str_pad($whyCount, 2, '0', STR_PAD_LEFT) }} alasan</span>
-                            </div>
+                            <x-public.space-heading :index="$sectionNumber('why_us')" :label="$whyUs['subtitle'] ?? ''" :title="$whyUs['title'] ?? ''" class="!mb-0" />
                         </div>
                     </div>
 
-                    <ol class="lg:col-span-7 relative lg:pt-28">
+                    <ol class="lg:col-span-7 border-t border-white/15">
                         @foreach ($whyItems as $index => $item)
-                            <li
-                                data-reveal
-                                data-reveal-delay="{{ $index * 80 }}"
-                                data-radar-item="{{ $index }}"
-                                tabindex="0"
-                                class="radar-row group relative flex gap-6 md:gap-8 py-8 md:py-10 outline-none {{ $rowIndent[$index % count($rowIndent)] }} {{ $index === 0 ? 'is-active' : '' }}"
-                            >
-                                <span class="radar-row__node relative z-10 mt-2 w-14 h-14 shrink-0 rounded-full border border-white/15 bg-space-void flex items-center justify-center font-mono text-xs text-white/70 transition-all duration-300">
-                                    {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                                </span>
-                                <div class="min-w-0 max-w-xl">
-                                    <h3 class="radar-row__title font-display font-semibold text-2xl md:text-4xl leading-[1.05] tracking-tight text-white/70 transition-colors duration-300 mb-3">{{ $item['title'] ?? '' }}</h3>
-                                    <p class="text-white/70 leading-relaxed transition-colors duration-300 group-hover:text-white/70">{{ $item['description'] ?? '' }}</p>
-                                    <span class="radar-row__bar block h-px mt-6 bg-gradient-to-r from-brand-400 to-transparent origin-left" aria-hidden="true"></span>
+                            <li data-reveal class="grid grid-cols-[2.5rem_1fr] md:grid-cols-[4rem_1fr] gap-x-4 py-7 border-b border-white/15">
+                                <span class="font-mono text-xs text-brand-400 pt-2" aria-hidden="true">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <div class="min-w-0 max-w-2xl">
+                                    <h3 class="font-display font-semibold text-xl md:text-2xl leading-snug tracking-tight text-white mb-2">{{ $item['title'] ?? '' }}</h3>
+                                    <p class="text-white/75 leading-relaxed">{{ $item['description'] ?? '' }}</p>
                                 </div>
                             </li>
                         @endforeach
