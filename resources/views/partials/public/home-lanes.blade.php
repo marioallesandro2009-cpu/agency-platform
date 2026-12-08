@@ -29,7 +29,8 @@
             'message' => 'Halo, saya mau mengonsultasikan solusi AI untuk bisnis saya.',
         ],
     ];
-    $labels = ['problem' => 'Masalah', 'impact' => 'Dampaknya', 'solution' => 'Cara kami menyelesaikan'];
+    // Presented as examples: every business has its own version of these problems.
+    $labels = ['problem' => 'Contoh masalah', 'impact' => 'Contoh dampaknya', 'solution' => 'Cara kami menyelesaikan'];
 @endphp
 
 <div class="grid grid-cols-1 lg:grid-cols-12 border-t border-white/15">
@@ -49,7 +50,7 @@
                 @endforeach
             </dl>
 
-            <p class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 mb-3">Yang kami bangun</p>
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 mb-3">Contoh yang kami bangun</p>
             <ul class="text-sm text-white/80 space-y-2 mb-9">
                 @foreach ($lane['built'] as $item)
                     <li class="flex items-start gap-3">
