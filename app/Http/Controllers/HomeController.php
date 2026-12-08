@@ -81,8 +81,12 @@ class HomeController extends Controller
         return view("pages.home", [
             "sections" => $visibleTypes,
             // Shown only once the concept pages are published.
+            // Operational systems first (the main business), then one AI example.
             "concepts" => SoftwareExample::pageIsLive()
-                ? SoftwareExample::published()->ordered()->limit(3)->get()
+                ? SoftwareExample::published()->ordered()->get()
+                    ->sortBy(fn ($example) => ["sistem-stok-gudang" => 0, "pesanan-sampai-penagihan" => 1, "chatbot-ai-bisnis" => 2][$example->slug] ?? 99)
+                    ->take(3)
+                    ->values()
                 : collect(),
             "hero" => $hero,
             "about" => $about,
