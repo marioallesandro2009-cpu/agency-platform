@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SoftwareExampleController as AdminSoftwareExampleController;
 use App\Http\Controllers\Admin\TechStackController;
 use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\AiSolutionController;
 use App\Http\Controllers\GeneralServiceController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PortfolioController;
@@ -48,6 +49,7 @@ Route::middleware("track.visit")->group(function () {
     Route::get("/jasa-toko-online", [ServiceController::class, "show"])->name("service.toko-online")->defaults("service", "jasa-toko-online");
     Route::get("/jasa-web-development", [ServiceController::class, "show"])->name("service.web-development")->defaults("service", "jasa-web-development");
     Route::get("/jasa-software-custom", [ServiceController::class, "show"])->name("service.custom-software")->defaults("service", "jasa-software-custom");
+    Route::get("/solusi-ai", [AiSolutionController::class, "index"])->name("ai-solutions");
     Route::get("/contoh-sistem", [SoftwareExampleController::class, "index"])->name("software-examples");
     Route::get("/contoh-sistem/{softwareExample}", [SoftwareExampleController::class, "show"])->name("software-examples.show");
     Route::get("/tentang-kami", [AboutController::class, "index"])->name("about");
