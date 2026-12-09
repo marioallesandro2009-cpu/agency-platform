@@ -224,6 +224,17 @@ function initSpaceVisuals() {
     const stars = document.querySelector("[data-starfield]");
     if (stars) mountStarField(stars);
 
+    // Small 3D scene (planet/satellite in dark, sun/clouds/balloon in light) in the page headers.
+    const scenes = document.querySelectorAll("[data-scene]");
+    if (scenes.length && navigator.connection?.saveData !== true) {
+        const startScenes = () =>
+            import("./space/scene").then(({ mountScene }) => scenes.forEach((canvas) => mountScene(canvas)));
+        const idle = () =>
+            "requestIdleCallback" in window ? requestIdleCallback(startScenes, { timeout: 2500 }) : setTimeout(startScenes, 800);
+        if (document.readyState === "complete") idle();
+        else window.addEventListener("load", idle, { once: true });
+    }
+
     const planet = document.querySelector("[data-planet]");
     if (planet && canRunPlanet()) {
         const start = () => import("./space/planet").then(({ mountPlanet }) => mountPlanet(planet));

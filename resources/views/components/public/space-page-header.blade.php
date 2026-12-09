@@ -28,8 +28,11 @@
     <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle at 85% 50%, rgb(var(--lime-400) / 0.10), transparent 45%), radial-gradient(ellipse 50% 60% at 60% 0%, rgb(124 92 255 / 0.10), transparent 70%);"></div>
 
     @if ($art)
-        {{-- NASA photo (public domain), see /images/space --}}
-        <img src="/images/space/{{ $art }}.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" class="page-photo hidden lg:block absolute right-0 top-0 h-full w-[46%] object-cover opacity-80 pointer-events-none">
+        {{-- Dark: faded NASA photo behind. Both themes: a small 3D scene (planet or sky objects). --}}
+        <img src="/images/space/{{ $art }}.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" class="page-photo page-photo--dark-only hidden lg:block absolute right-0 top-0 h-full w-[46%] object-cover opacity-70 pointer-events-none">
+        <div class="hidden lg:block absolute right-[4%] top-1/2 -translate-y-1/2 w-[400px] xl:w-[460px] h-[85%] max-h-[360px] pointer-events-none" aria-hidden="true">
+            <canvas data-scene class="scene-canvas w-full h-full"></canvas>
+        </div>
     @endif
 
     <div class="relative max-w-[1440px] mx-auto px-4 md:px-8">

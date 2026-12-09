@@ -1478,6 +1478,7 @@ html[data-theme="light"] .sky-light {
         linear-gradient(180deg, #cde7f7 0%, #e4f0f5 38%, rgb(244 243 237) 78%);
 }
 .sky-light__sun {
+    display: none;
     position: absolute;
     top: 4.5%;
     right: 9%;
@@ -1541,4 +1542,17 @@ html[data-theme="light"] .sky-light {
 .page-photo {
     -webkit-mask-image: radial-gradient(ellipse 70% 75% at 60% 50%, #000 35%, transparent 75%);
     mask-image: radial-gradient(ellipse 70% 75% at 60% 50%, #000 35%, transparent 75%);
+}
+
+/* 3D hero scene canvas: fades in once its first frame is drawn. */
+.scene-canvas {
+    opacity: 0;
+    transition: opacity 600ms ease;
+}
+.scene-canvas.is-ready {
+    opacity: 1;
+}
+/* The NASA photo belongs to the dark (space) theme only. */
+html[data-theme="light"] .page-photo--dark-only {
+    display: none !important;
 }

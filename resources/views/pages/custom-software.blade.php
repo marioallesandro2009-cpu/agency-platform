@@ -93,8 +93,8 @@
                     </div>
                 </div>
                 <div data-reveal-load style="--d: 160ms" class="lg:col-span-5 max-w-md mx-auto w-full">
-                    <div class="hud-frame relative p-2">
-                    <img src="/images/space/earth-iss.webp" alt="Bumi dilihat dari orbit" width="700" height="466" fetchpriority="high" class="w-full h-auto rounded-lg object-cover">
+                    <div class="relative aspect-[6/5] w-full" role="img" aria-label="Objek 3D: planet dan satelit di tema gelap, matahari dan balon udara di tema terang">
+                    <canvas data-scene class="scene-canvas w-full h-full"></canvas>
                 </div>
                 </div>
             </div>
