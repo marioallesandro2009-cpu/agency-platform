@@ -22,17 +22,17 @@
     ];
 
     $pains = [
-        ['title' => 'Data tersebar di mana-mana', 'text' => 'Spreadsheet, chat, dan dokumen tidak nyambung.'],
-        ['title' => 'Kerjaan manual berulang', 'text' => 'Input ulang dan rekap menghabiskan waktu.'],
+        ['title' => 'Data tersebar di mana-mana', 'text' => 'Pesanan dan stok dicatat di spreadsheet dan chat, angkanya beda-beda.'],
+        ['title' => 'Kerjaan manual berulang', 'text' => 'Rekap laporan tiap minggu masih dikerjakan manual.'],
         ['title' => 'Sulit dipantau', 'text' => 'Mau tahu progres harus tanya satu per satu.'],
-        ['title' => 'Aplikasi siap pakai kurang pas', 'text' => 'Fiturnya tidak sesuai cara kerja Anda.'],
+        ['title' => 'Aplikasi siap pakai kurang pas', 'text' => 'Banyak fitur yang tidak dipakai, tapi yang dibutuhkan tidak ada.'],
     ];
 
     $solutions = [
-        ['name' => 'Aplikasi Bisnis', 'text' => 'Aplikasi untuk alur kerja khusus di bisnis Anda.'],
-        ['name' => 'Sistem Data dan Laporan', 'text' => 'Data bisnis tersimpan rapi di satu tempat dan mudah dilihat.'],
-        ['name' => 'Otomasi Kerja', 'text' => 'Tugas berulang jalan sendiri, tim bisa fokus ke hal lain.'],
-        ['name' => 'Fitur AI', 'text' => 'Chatbot, baca dokumen, dan fitur AI lain di dalam aplikasi, kalau memang cocok.'],
+        ['name' => 'Aplikasi untuk Alur Kerja Khusus', 'text' => 'Dibuat untuk proses yang tidak dicakup aplikasi siap pakai.'],
+        ['name' => 'Data Rapi dan Laporan Otomatis', 'text' => 'Data bisnis tersimpan di satu tempat, laporannya tersusun sendiri.'],
+        ['name' => 'Tugas Berulang Jalan Sendiri', 'text' => 'Tim bisa fokus ke hal lain.'],
+        ['name' => 'Fitur AI (Kalau Cocok)', 'text' => 'Chatbot, baca dokumen, dan fitur AI lain di dalam aplikasi, kalau memang cocok.'],
     ];
 
     $aiExplore = [
@@ -97,10 +97,10 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-7">
                     <p data-reveal-load class="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300 mb-6">Software Custom</p>
-                    <h1 data-reveal-load class="font-display font-bold text-[2.15rem] sm:text-5xl xl:text-[3.75rem] leading-[1.08] text-white mb-6 [text-wrap:balance]">Aplikasi dan Sistem yang Dibuat Sesuai Cara Kerja Anda.</h1>
-                    <p data-reveal-load style="--d: 120ms" class="text-lg text-white/70 leading-relaxed max-w-2xl mb-9">Aplikasi bisnis, sistem data, otomasi kerja, sampai fitur AI. Kami buat sesuai kebutuhan Anda, bukan sebaliknya.</p>
+                    <h1 data-reveal-load class="font-display font-bold text-[2.15rem] sm:text-5xl xl:text-[3.75rem] leading-[1.08] text-white mb-6 [text-wrap:balance]">Rapikan Pekerjaan Bisnis dalam Satu Sistem yang Dibuat untuk Anda.</h1>
+                    <p data-reveal-load style="--d: 120ms" class="text-lg text-white/70 leading-relaxed max-w-2xl mb-9">Data tersebar, kerjaan manual berulang, atau aplikasi siap pakai yang kurang pas? Kami buatkan sistem yang mengikuti cara kerja Anda.</p>
                     <div data-reveal-load style="--d: 200ms" class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                        <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Konsultasikan Kebutuhan Sistem <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Sistem <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
                         <a href="{{ $concepts->isNotEmpty() ? '#contoh-sistem' : '#solusi' }}" class="btn-space btn-space--lg btn-space--glass">Lihat Contoh Sistem <span class="btn-space__arrow" aria-hidden="true">&darr;</span></a>
                     </div>
                 </div>
@@ -203,7 +203,7 @@
     {{-- Portfolio --}}
     <section class="max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
         <x-public.corp-heading :index="$no['portfolio']" label="Portofolio" title="Lihat Hasil Kerja Kami">
-        <p data-reveal class="text-white/70 max-w-3xl mt-4">Ada proyek dan contoh kapabilitas di portfolio, supaya Anda bisa melihat cara kami bekerja.</p></x-public.corp-heading>
+        <p data-reveal class="text-white/70 max-w-3xl mt-4">Lihat proyek yang sudah dikerjakan dan contoh sistem buatan kami. Contoh sistem adalah demonstrasi, bukan proyek klien.</p></x-public.corp-heading>
         <a data-reveal href="/portfolio" class="btn-space btn-space--lg btn-space--glass">Lihat Portfolio <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
     </section>
 
@@ -242,7 +242,7 @@
         eyebrow="Mulai dari Diskusi"
         button="Konsultasikan Kebutuhan Sistem"
         title="Punya Proses yang Mau Dirapikan?"
-        description="Ceritakan kendalanya, kita cari solusi yang pas. Diskusi awal tanpa kewajiban."
+        description="Ceritakan proses yang mau dirapikan. Kami balas lewat WhatsApp dan bantu cek apakah software custom memang yang Anda butuhkan."
         service-interested="Software Custom"
         :message="\App\Support\WhatsApp::SOFTWARE"
     />

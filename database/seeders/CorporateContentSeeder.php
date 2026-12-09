@@ -61,8 +61,8 @@ class CorporateContentSeeder extends Seeder
             "description" => "Sistem operasional, otomasi alur kerja, portal, integrasi, dan dashboard yang dirancang sesuai kebutuhan perusahaan Anda.",
             "icon" => "code",
             "image" => "/images/blog/jasa-software-custom.jpg",
-            "seo_title" => "Jasa Pembuatan Software Custom dan Solusi AI untuk Bisnis",
-            "seo_description" => "Jasa pembuatan software custom dan solusi AI untuk sistem operasional, otomasi alur kerja, chatbot, portal klien, integrasi, dan dashboard, sesuai kebutuhan bisnis.",
+            "seo_title" => "Jasa Pembuatan Software Custom untuk Bisnis",
+            "seo_description" => "Buat aplikasi dan sistem sesuai cara kerja bisnis Anda: data rapi, kerjaan otomatis, bisa ditambah fitur AI. Diskusi dulu lewat WhatsApp.",
             "features" => [
                 "Peringatan otomatis untuk selisih data, jatuh tempo, dan persetujuan tertahan",
                 "Otomasi alur kerja, chatbot AI, dan pembacaan dokumen",
