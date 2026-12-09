@@ -1772,3 +1772,15 @@ html[data-theme="light"] .space-header.is-solid {
     border-color: rgb(var(--ink) / 0.08);
     backdrop-filter: blur(10px);
 }
+
+/* slightly smaller cards */
+.bento-card { border-radius: 1.25rem; }
+.bento-arch { border-radius: 9rem 9rem 1.25rem 1.25rem; padding-top: 2.5rem !important; }
+.bento-leaf { border-radius: 2rem 0.4rem 2rem 0.4rem; }
+.bento-leaf-r { border-radius: 0.4rem 2rem 0.4rem 2rem; }
+.bento-pill { border-radius: 1.75rem; }
+.rc-tile { width: 2.4rem; height: 2.4rem; padding: 0.6rem; border-radius: 0.7rem; }
+.rc-art { min-height: 6rem; margin: 0.25rem 0; }
+.rc-art__svg { width: min(100%, 13.5rem); }
+.bento-card[class*="row-span-2"] .font-display { font-size: clamp(1.3rem, 1.9vw, 1.7rem); }
+.bento-card[class*="row-span-2"] p:not(.font-display) { font-size: 0.95rem; }
