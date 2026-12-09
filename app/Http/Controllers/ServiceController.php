@@ -33,7 +33,7 @@ class ServiceController extends Controller
 
         return view($view, [
             "concepts" => $showConcepts
-                ? SoftwareExample::published()->ordered()->get(["id", "title", "slug", "category", "card_summary"])
+                ? SoftwareExample::published()->ordered()->get(["id", "title", "slug", "category", "card_summary", "mockup"])
                 : collect(),
             "conceptsAreDraft" => $showConcepts && ! $conceptsLive,
             "service" => $service,

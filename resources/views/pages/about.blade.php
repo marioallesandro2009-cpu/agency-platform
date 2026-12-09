@@ -38,14 +38,14 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Tentang Kami']]"
         :eyebrow="($about['subtitle'] ?? null) ?: 'Siapa Kami'"
-        art="station"
+        art="earth-iss"
         code="ABT"
         :title="($about['title'] ?? null) ?: 'Tentang Kami'"
     />
 
     {{-- Profile + stats --}}
     @if (!empty($about['description']))
-        <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-20 md:py-28">
+        <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-12 md:py-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                 <div data-reveal="left" class="lg:col-span-6 order-2 lg:order-1">
                     @if ($mascots['intro_tentang_kami']['image_path'] ?? null)
@@ -100,7 +100,7 @@
             {{-- Stats as a star chart: numbers at different sizes and heights,
                  strung on one dashed orbit line, instead of four equal cells. --}}
             @if (!empty($stats))
-                <div class="relative mt-20 md:mt-28">
+                <div class="relative mt-12 md:mt-16">
                     <svg class="hidden md:block absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-40 pointer-events-none" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
                         <path d="M0 120 C 200 20, 380 150, 560 70 S 860 10, 1000 90" fill="none" stroke="rgb(var(--ink) / 0.15)" stroke-width="1" stroke-dasharray="4 6" vector-effect="non-scaling-stroke" />
                     </svg>
@@ -123,7 +123,7 @@
 
     {{-- Misi & Visi: the words themselves are the visual, as giant outlined type --}}
     @if (!empty($about['mission']) || !empty($about['vision']))
-        <section class="relative py-20 md:py-28 border-y border-white/10 overflow-hidden">
+        <section class="relative py-12 md:py-16 border-y border-white/10 overflow-hidden">
             <div class="max-w-[1440px] mx-auto px-4 md:px-8">
                 <p class="flex items-center gap-4 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-white/45 mb-12">
                     <span class="text-brand-400">[ {{ $sectionNumbers['mission'] }} ]</span>
@@ -156,7 +156,7 @@
          a dwell-time progress bar) + a big HUD display of the active value.
          Driven by blade-app.js initValuesConsole. --}}
     @if (!empty($values))
-        <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-20 md:py-28" data-values-console>
+        <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-12 md:py-16" data-values-console>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-5">
                     <x-public.space-heading :index="$sectionNumbers['values']" label="Nilai" title="Nilai-Nilai Kami" />
@@ -247,7 +247,7 @@
 
     <x-public.offer-band />
 
-    <div class="pt-24 md:pt-32">
+    <div class="pt-12 md:pt-16">
         <x-public.contact-cta
             title="Mau Mulai dari Diskusi Kebutuhan?"
             description="Ceritakan proses kerja Anda. Konsultasi awal gratis."

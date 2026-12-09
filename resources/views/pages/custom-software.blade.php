@@ -78,6 +78,9 @@
     :seo-image="$service->image"
     :seo-json-ld="[$serviceJsonLd, $faqJsonLd]"
 >
+    @push('head')
+        @include('partials.public.mockups.head')
+    @endpush
     {{-- Hero: short claim on the left, the orbit picture on the right --}}
     <section class="relative overflow-hidden pt-24 md:pt-28 pb-12 md:pb-16 border-b border-white/10">
         <div class="relative max-w-[1320px] mx-auto px-4 md:px-8">
@@ -93,7 +96,9 @@
                     </div>
                 </div>
                 <div data-reveal-load style="--d: 160ms" class="lg:col-span-5 max-w-md mx-auto w-full">
-                    @include('partials.public.space.orbit')
+                    <div class="relative aspect-[5/4] w-full min-h-[320px] lg:aspect-square lg:w-[125%] lg:-ml-[12%] lg:-my-6" role="img" aria-label="Objek 3D: planet dan satelit di tema gelap, matahari dan balon udara di tema terang">
+                    <canvas data-scene class="scene-canvas w-full h-full"></canvas>
+                </div>
                 </div>
             </div>
         </div>
@@ -102,10 +107,12 @@
     {{-- Problem --}}
     <section class="max-w-[1320px] mx-auto px-4 md:px-8 pt-12 md:pt-16">
         <x-public.corp-heading label="Masalah" title="Kerja Mulai Terasa Ribet?" />
-        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        @php $painSpan = ['md:col-span-5 md:row-span-2 bento-arch', 'md:col-span-4 bento-leaf', 'md:col-span-3 bento-pill', 'md:col-span-7 bento-leaf-r']; @endphp
+        <ul class="grid grid-cols-1 md:grid-cols-12 gap-2.5 bento-grid">
             @foreach ($pains as $pain)
-                <li data-reveal class="rounded-sm border border-white/15 bg-space-deep p-5">
-                    <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg>
+                <li data-reveal class="bento-card {{ $painSpan[$loop->index % 4] }} {{ $loop->first ? 'bento-card--accent' : '' }} p-5 md:p-6">
+                    <span class="rc-head"><svg class="rc-tile" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg></span>
+                    @if ($loop->index % 4 === 0)<x-public.rc-art type="scatter" />@endif
                     <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
                     <p class="text-sm text-white/65 leading-relaxed">{{ $pain['text'] }}</p>
                 </li>
@@ -116,10 +123,12 @@
     {{-- What we build, with AI as one of the options --}}
     <section id="solusi" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
         <x-public.corp-heading :index="$no['solusi']" label="Solusi" title="Yang Bisa Kami Buat" />
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        @php $solSpan = ['md:col-span-7 bento-leaf', 'md:col-span-5 md:row-span-2 bento-arch', 'md:col-span-4 bento-pill', 'md:col-span-3 bento-leaf-r']; @endphp
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
             @foreach ($solutions as $group)
-                <article data-reveal class="rounded-sm border border-white/10 bg-space-deep p-5">
-                    <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $group['icon'] }}"/></svg>
+                <article data-reveal class="bento-card {{ $solSpan[$loop->index % 4] }} p-5 md:p-6">
+                    <span class="rc-head"><svg class="rc-tile" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $group['icon'] }}"/></svg></span>
+                    @if ($loop->index % 4 === 1)<x-public.rc-art type="orbit" />@endif
                     <h3 class="font-display font-bold text-xl leading-snug text-white mb-2">{{ $group['name'] }}</h3>
                     <p class="text-sm text-white/75 leading-relaxed">{{ $group['text'] }}</p>
                 </article>
@@ -146,16 +155,11 @@
             @if ($conceptsAreDraft)
                 <p class="mb-5 text-sm font-semibold text-brand-300" role="status">Draf: bagian ini hanya terlihat oleh admin.</p>
             @endif
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            @php $conSpan = ['md:col-span-7 bento-leaf', 'md:col-span-5 bento-leaf-r', 'md:col-span-5 bento-leaf-r', 'md:col-span-7 bento-leaf', 'md:col-span-4 bento-pill', 'md:col-span-8 bento-leaf']; @endphp
+            @include('partials.public.mockups.icons')
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
                 @foreach ($concepts as $concept)
-                    <article class="flex flex-col rounded-sm border border-white/15 bg-space-deep p-5 hover:border-brand-400">
-                        <a href="{{ route('software-examples.show', $concept) }}" class="block mb-4">
-                            <span class="block font-mono text-[11px] uppercase tracking-[0.1em] text-brand-300 mb-2">{{ $concept->category }}</span>
-                            <span class="block font-display font-bold text-lg leading-snug text-white mb-2">{{ $concept->title }}</span>
-                            <span class="block text-sm text-white/65 leading-relaxed">{{ $concept->card_summary }}</span>
-                        </a>
-                        <a href="{{ \App\Support\WhatsApp::url('Halo, saya mau sistem seperti contoh ' . $concept->title . '.') }}" target="_blank" rel="noopener" class="mt-auto text-sm font-semibold text-brand-300 hover:text-brand-200">Mau yang seperti ini <span aria-hidden="true">&rarr;</span></a>
-                    </article>
+                    @include('pages.concepts.card', ['example' => $concept, 'isTop' => false, 'span' => $conSpan[$loop->index % 6]])
                 @endforeach
             </div>
             <p class="mt-4 text-sm text-white/55">Contoh konsep, bukan proyek klien.</p>

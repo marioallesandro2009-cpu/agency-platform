@@ -38,10 +38,12 @@
 <section {{ $attributes->merge(['class' => 'max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16']) }}>
     @if (in_array($pains, ['bisnis', 'website'], true))
         <h2 data-reveal class="font-display font-bold text-2xl md:text-3xl text-white mb-6 [text-wrap:balance]">{{ $painHeadings[$pains] }}</h2>
-        <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-10">
+        @php $painSpan = ['md:col-span-5 md:row-span-2 bento-arch', 'md:col-span-7 bento-leaf', 'md:col-span-7 bento-leaf-r']; @endphp
+        <ul class="grid grid-cols-1 md:grid-cols-12 gap-2.5 mb-10">
             @foreach ($painSets[$pains] as $pain)
-                <li data-reveal class="rounded-sm border border-white/15 bg-space-deep p-5">
-                    <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg>
+                <li data-reveal class="bento-card {{ $painSpan[$loop->index % 3] }} {{ $loop->first ? 'bento-card--accent' : '' }} p-5 md:p-6">
+                    <span class="rc-head"><svg class="rc-tile" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg></span>
+                    @if ($loop->index % 3 === 0)<x-public.rc-art type="scatter" />@endif
                     <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
                     <p class="text-sm text-white/70 leading-relaxed">{{ $pain['text'] }}</p>
                 </li>

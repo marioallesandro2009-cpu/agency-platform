@@ -224,6 +224,17 @@ function initSpaceVisuals() {
     const stars = document.querySelector("[data-starfield]");
     if (stars) mountStarField(stars);
 
+    // Small 3D scene (planet/satellite in dark, sun/clouds/balloon in light) in the page headers.
+    const scenes = document.querySelectorAll("[data-scene]");
+    if (scenes.length && navigator.connection?.saveData !== true) {
+        const startScenes = () =>
+            import("./space/scene").then(({ mountScene }) => scenes.forEach((canvas) => mountScene(canvas)));
+        const idle = () =>
+            "requestIdleCallback" in window ? requestIdleCallback(startScenes, { timeout: 2500 }) : setTimeout(startScenes, 800);
+        if (document.readyState === "complete") idle();
+        else window.addEventListener("load", idle, { once: true });
+    }
+
     const planet = document.querySelector("[data-planet]");
     if (planet && canRunPlanet()) {
         const start = () => import("./space/planet").then(({ mountPlanet }) => mountPlanet(planet));
@@ -255,6 +266,40 @@ function initSpaceHeader() {
 // Light/dark toggle for the space theme. The initial data-theme is set
 // before paint by the inline script in layouts/public.blade.php; this only
 // flips it, remembers the choice, and briefly enables colour transitions.
+// Metal cards: feed the cursor to the CSS glare / shine band and tilt the card toward it.
+function initBentoCards() {
+    if (!document.querySelector(".bento-card") || !window.matchMedia("(hover: hover)").matches) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reset = (card) => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--sx", "30%");
+    };
+    document.addEventListener(
+        "pointermove",
+        (e) => {
+            const card = e.target.closest?.(".bento-card");
+            if (!card) return;
+            const r = card.getBoundingClientRect();
+            const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+            const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+            card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            card.style.setProperty("--my", `${e.clientY - r.top}px`);
+            card.style.setProperty("--sx", `${(nx + 1) * 50}%`);
+            if (!reduce) {
+                const max = r.width > 520 ? 3.5 : 6;
+                card.style.setProperty("--rx", `${(-ny * max).toFixed(2)}deg`);
+                card.style.setProperty("--ry", `${(nx * max).toFixed(2)}deg`);
+            }
+        },
+        { passive: true },
+    );
+    document.addEventListener("pointerout", (e) => {
+        const card = e.target.closest?.(".bento-card");
+        if (card && !card.contains(e.relatedTarget)) reset(card);
+    });
+}
+
 function initThemeToggle() {
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -593,6 +638,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initNavbar();
     initSpaceHeader();
     initThemeToggle();
+    initBentoCards();
     initScrollReveal();
     initSplitHeadlines();
     initFaqAccordion();

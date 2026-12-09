@@ -727,17 +727,25 @@ html[data-theme="light"] .theme-toggle .theme-toggle__moon {
     display: block;
 }
 
-/* Light mode: the planet hero stays a dark "viewport", framed as an inset
-   rounded window on the paper page; the header is always frosted paper so
-   its dark ink never sits on the dark hero. */
+/* Light mode: the home hero is the open sky (3D sun, clouds and balloons) instead of the
+   dark dot-planet window; the header stays transparent like on every other page. */
 html[data-theme="light"] .theme-space .space-hero {
-    margin: 0.75rem 0.75rem 0;
-    border-radius: 0.5rem;
-    min-height: calc(100svh - 0.75rem);
+    background: transparent;
+    margin: 0;
+    border-radius: 0;
 }
-html[data-theme="light"] .space-header {
-    background-color: rgb(var(--space-void) / 0.95);
-    border-color: rgb(var(--ink) / 0.08);
+html[data-theme="light"] .space-hero .planet-bg,
+html[data-theme="light"] .space-hero__scrim {
+    display: none;
+}
+html[data-theme="light"] .home-sky-scene {
+    display: block;
+}
+html[data-theme="light"] .space-hero__title-glow {
+    color: rgb(var(--ink));
+}
+html[data-theme="light"] .space-hero .btn-space--glass {
+    color: rgb(var(--ink));
 }
 
 /* Inner-page header art: oversized outline word bleeding off the bottom
@@ -1457,3 +1465,322 @@ html .theme-space.theme-blue .force-dark {
     font-weight: 700;
     letter-spacing: -0.01em;
 }
+
+/* ------------------------------------------------------------------
+ * Light mode sky: a morning sky with a sun and slow clouds sits under the
+ * page (fixed, behind content). Hidden in dark mode, where the starfield
+ * is the sky. Clouds are plain CSS shapes that drift sideways.
+ * ---------------------------------------------------------------- */
+.sky-light {
+    display: none;
+}
+html[data-theme="light"] .sky-light {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 88% 8%, rgb(255 244 196 / 0.95) 0, rgb(255 226 140 / 0.55) 7%, rgb(255 226 140 / 0) 26%),
+        linear-gradient(180deg, #cde7f7 0%, #e4f0f5 38%, rgb(244 243 237) 78%);
+}
+.sky-light__sun {
+    display: none;
+    position: absolute;
+    top: 4.5%;
+    right: 9%;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #fffbe0, #ffd861 70%);
+    box-shadow: 0 0 60px 20px rgb(255 214 90 / 0.55);
+}
+.sky-cloud {
+    position: absolute;
+    left: -30%;
+    width: 15rem;
+    height: 3.2rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.85);
+    filter: blur(1.5px);
+    animation: sky-drift 120s linear infinite;
+}
+.sky-cloud::before,
+.sky-cloud::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    background: inherit;
+}
+.sky-cloud::before {
+    width: 6.5rem;
+    height: 4.6rem;
+    left: 2.2rem;
+    top: -2.2rem;
+}
+.sky-cloud::after {
+    width: 8rem;
+    height: 3.8rem;
+    right: 1.6rem;
+    top: -1.5rem;
+}
+.sky-cloud--1 { top: 9%; animation-duration: 150s; }
+.sky-cloud--2 { top: 24%; width: 11rem; opacity: 0.75; animation-duration: 110s; animation-delay: -60s; }
+.sky-cloud--3 { top: 46%; width: 17rem; opacity: 0.6; animation-duration: 190s; animation-delay: -110s; }
+.sky-cloud--4 { top: 68%; width: 12rem; opacity: 0.5; animation-duration: 140s; animation-delay: -30s; }
+@keyframes sky-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(190vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sky-cloud { animation: none; left: 12%; }
+    .sky-cloud--2 { left: 55%; }
+    .sky-cloud--3 { left: 30%; }
+    .sky-cloud--4 { left: 70%; }
+}
+
+/* Contoh sistem and the harga band now share the green space look. */
+.corp-band {
+    background: linear-gradient(120deg, #0c1606 0%, #1b3509 100%);
+    border-block: 1px solid rgb(163 230 53 / 0.35);
+}
+
+/* Header photo (NASA): fades out toward the text side and the bottom. */
+.page-photo {
+    -webkit-mask-image: radial-gradient(ellipse 70% 75% at 60% 50%, #000 35%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 75% at 60% 50%, #000 35%, transparent 75%);
+}
+
+/* 3D hero scene canvas: fades in once its first frame is drawn. */
+.scene-canvas {
+    opacity: 0;
+    transition: opacity 600ms ease;
+}
+.scene-canvas.is-ready {
+    opacity: 1;
+}
+/* The NASA photo belongs to the dark (space) theme only. */
+html[data-theme="light"] .page-photo--dark-only {
+    display: none !important;
+}
+
+/* Metal cards, ported from React Bits "Reflective Card": brushed graphite plate (silver in
+   light mode), polished bevel, a shine band and a glare that follow the cursor, and a tilt
+   toward it. Lightweight CSS version: no WebGL, so any number of cards stays cheap. */
+.bento-card {
+    --mx: 50%;
+    --my: 50%;
+    --sx: 30%;
+    --rx: 0deg;
+    --ry: 0deg;
+    --lift: 0px;
+    --mc-glare: 255 255 255;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.016) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, #27252e 0%, #1c1b21 55%, #212128 100%);
+    box-shadow:
+        0 22px 44px -22px rgb(0 0 0 / 0.8),
+        0 6px 16px -8px rgb(0 0 0 / 0.5),
+        inset 0 0 0 1px rgb(255 255 255 / 0.07),
+        inset 0 1px 0 rgb(255 255 255 / 0.11);
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+    transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease;
+}
+.bento-card::before,
+.bento-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+/* the light band that slides across as the card tilts */
+.bento-card::before {
+    z-index: -1;
+    background: linear-gradient(112deg, transparent 32%, rgb(var(--mc-glare) / 0.09) 46%, rgb(var(--mc-glare) / 0.02) 56%, transparent 70%);
+    background-size: 260% 100%;
+    background-position: var(--sx) 0;
+    transition: background-position 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* glare under the cursor + a faint lime bloom */
+.bento-card::after {
+    z-index: -1;
+    opacity: 0;
+    background:
+        radial-gradient(240px circle at var(--mx) var(--my), rgb(var(--mc-glare) / 0.2), transparent 65%),
+        radial-gradient(380px circle at var(--mx) var(--my), rgb(var(--lime-400) / 0.1), transparent 70%);
+    transition: opacity 260ms ease;
+}
+.bento-card:hover {
+    --lift: -3px;
+    box-shadow:
+        0 30px 50px -24px rgb(0 0 0 / 0.85),
+        0 10px 20px -10px rgb(0 0 0 / 0.5),
+        inset 0 0 0 1px rgb(255 255 255 / 0.1),
+        inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+.bento-card:hover::after {
+    opacity: 1;
+}
+.bento-card--accent {
+    background:
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.016) 0 1px, transparent 1px 3px),
+        radial-gradient(110% 90% at 100% 0%, rgb(var(--lime-400) / 0.22), transparent 62%),
+        linear-gradient(160deg, #2a2b2a 0%, #1c1d1b 60%, #20221d 100%);
+}
+html[data-theme="light"] .bento-card {
+    --mc-glare: 255 255 255;
+    background:
+        repeating-linear-gradient(90deg, rgb(0 0 0 / 0.02) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, #f1f1f3 0%, #e4e4e8 55%, #ececf0 100%);
+    box-shadow:
+        0 22px 44px -24px rgb(24 24 27 / 0.32),
+        0 6px 16px -10px rgb(24 24 27 / 0.18),
+        inset 0 0 0 1px rgb(24 24 27 / 0.08),
+        inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+html[data-theme="light"] .bento-card::before {
+    background: linear-gradient(112deg, transparent 32%, rgb(255 255 255 / 0.55) 46%, rgb(255 255 255 / 0.1) 56%, transparent 70%);
+    background-size: 260% 100%;
+    background-position: var(--sx) 0;
+}
+html[data-theme="light"] .bento-card--accent {
+    background:
+        repeating-linear-gradient(90deg, rgb(0 0 0 / 0.02) 0 1px, transparent 1px 3px),
+        radial-gradient(110% 90% at 100% 0%, rgb(var(--lime-400) / 0.3), transparent 62%),
+        linear-gradient(160deg, #f3f5ec 0%, #e4e8d8 60%, #eceee3 100%);
+}
+/* card head: icon tile + status chip (the Reflective Card header/footer pieces) */
+.rc-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+.bento-card[class*="row-span-2"] .rc-head {
+    margin-bottom: auto;
+    padding-bottom: 2rem;
+}
+.rc-tile {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.7rem;
+    flex: none;
+    border-radius: 0.8rem;
+    color: rgb(var(--lime-300));
+    background: linear-gradient(180deg, #3a3644 0%, #27242f 100%);
+    box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+html[data-theme="light"] .rc-tile {
+    color: rgb(var(--lime-600, 77 124 15));
+    background: linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%);
+    box-shadow: 0 4px 10px -5px rgb(24 24 27 / 0.25), inset 0 0 0 1px rgb(24 24 27 / 0.08), inset 0 1px 0 #fff;
+}
+.rc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: rgb(var(--ink) / 0.6);
+}
+.rc-chip i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgb(var(--ink) / 0.35);
+}
+.bento-card--accent .rc-chip i {
+    background: #22c55e;
+    box-shadow: 0 0 8px 1px rgb(34 197 94 / 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+    .bento-card, .bento-card:hover { transform: none; }
+}
+@media (hover: none) {
+    .bento-card:hover { --lift: 0px; }
+    .bento-card::after { display: none; }
+}
+/* the tall card of each bento set gets a bigger headline so it never looks empty */
+.bento-card[class*="row-span-2"] .font-display {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.15;
+}
+.bento-card[class*="row-span-2"] p:not(.font-display) {
+    font-size: 1rem;
+}
+
+/* ---- creative card shapes: arch (portal), leaf (two sharp corners), pill ---- */
+.bento-arch {
+    border-radius: 12rem 12rem 1.5rem 1.5rem;
+    padding-top: 3.25rem !important;
+    text-align: center;
+}
+.bento-arch .rc-head {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.bento-leaf { border-radius: 2.5rem 0.5rem 2.5rem 0.5rem; }
+.bento-leaf-r { border-radius: 0.5rem 2.5rem 0.5rem 2.5rem; }
+.bento-pill { border-radius: 2.25rem; }
+.bento-pill, .bento-leaf, .bento-leaf-r { padding-left: 1.75rem !important; padding-right: 1.75rem !important; }
+
+/* animated artwork inside the tall cards */
+.rc-art {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 8.5rem;
+    margin: 0.5rem 0;
+    color: rgb(var(--lime-300));
+}
+html[data-theme="light"] .rc-art { color: rgb(77 124 15); }
+.rc-art__svg { width: min(100%, 17rem); height: auto; overflow: visible; }
+.rc-art__fill { fill: currentColor; }
+.rc-float { animation: rc-float 6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.4s); transform-box: fill-box; }
+.rc-spin { transform-origin: 120px 75px; animation: rc-spin var(--t, 16s) linear infinite; }
+.rc-spin--rev { animation-direction: reverse; }
+.rc-bar { transform-box: fill-box; transform-origin: bottom; animation: rc-bar 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.5s); }
+.rc-dash { animation: rc-dash 3s linear infinite; }
+@keyframes rc-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes rc-spin { to { transform: rotate(360deg); } }
+@keyframes rc-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.72); } }
+@keyframes rc-dash { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) {
+    .rc-float, .rc-spin, .rc-bar, .rc-dash { animation: none; }
+}
+
+/* Light mode header: transparent over the sky, frosted paper once scrolled. */
+html[data-theme="light"] .space-header {
+    background-color: transparent;
+    border-color: transparent;
+}
+html[data-theme="light"] .space-header.is-solid {
+    background-color: rgb(var(--space-void) / 0.9);
+    border-color: rgb(var(--ink) / 0.08);
+    backdrop-filter: blur(10px);
+}
+
+/* slightly smaller cards */
+.bento-card { border-radius: 1.25rem; }
+.bento-arch { border-radius: 9rem 9rem 1.25rem 1.25rem; padding-top: 2.5rem !important; }
+.bento-leaf { border-radius: 2rem 0.4rem 2rem 0.4rem; }
+.bento-leaf-r { border-radius: 0.4rem 2rem 0.4rem 2rem; }
+.bento-pill { border-radius: 1.75rem; }
+.rc-tile { width: 2.4rem; height: 2.4rem; padding: 0.6rem; border-radius: 0.7rem; }
+.rc-art { min-height: 6rem; margin: 0.25rem 0; }
+.rc-art__svg { width: min(100%, 13.5rem); }
+.bento-card[class*="row-span-2"] .font-display { font-size: clamp(1.3rem, 1.9vw, 1.7rem); }
+.bento-card[class*="row-span-2"] p:not(.font-display) { font-size: 0.95rem; }

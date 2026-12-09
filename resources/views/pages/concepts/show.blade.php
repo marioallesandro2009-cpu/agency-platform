@@ -32,7 +32,6 @@
 
 <x-layouts.public
     theme="space"
-    accent="blue"
     :seo-title="$example->seo_title"
     :seo-description="$example->seo_description"
     :seo-json-ld="[$serviceJsonLd, $faqJsonLd]"

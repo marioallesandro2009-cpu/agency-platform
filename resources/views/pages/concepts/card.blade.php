@@ -1,4 +1,4 @@
-<a href="{{ route('software-examples.show', $example) }}" class="group flex flex-col overflow-hidden rounded-xl bg-space-deep transition duration-300 hover:-translate-y-1 {{ ($isTop ?? false) ? 'border-2 border-brand-400' : 'border border-white/15 hover:border-brand-400' }}">
+<a href="{{ route('software-examples.show', $example) }}" class="group flex flex-col overflow-hidden bento-card {{ $span ?? '' }} {{ ($isTop ?? false) ? 'bento-card--accent' : '' }}">
     @if ($example->mockup)
         <div class="thumb" aria-hidden="true">
             @include('partials.public.mockups.screens.' . $example->mockup, ['thumb' => true])

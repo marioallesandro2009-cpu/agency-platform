@@ -25,8 +25,8 @@
         subtitle="Artikel dan insight seputar pembuatan website, software custom, dan strategi digital perusahaan."
     />
 
-    <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-16 md:py-24">
-        <nav class="flex flex-wrap items-center gap-2 mb-14" aria-label="Kategori artikel">
+    <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-10 md:py-14">
+        <nav class="flex flex-wrap items-center gap-2 mb-8" aria-label="Kategori artikel">
             <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.25em] text-white/40 mr-3">Filter &rarr;</span>
             <a href="/blog" @if (!$activeCategory) aria-current="page" @endif class="space-tab px-5 py-2.5 rounded-full font-mono text-[11px] uppercase tracking-[0.15em]">
                 Semua
@@ -50,8 +50,8 @@
 
         @if ($featured)
             {{-- Featured: newest post, wide card --}}
-            <article data-reveal class="group mb-10 md:mb-12">
-                <a href="/blog/{{ $featured->slug }}" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center rounded-2xl border border-white/10 bg-white/[0.02] p-4 md:p-6 transition-colors hover:border-brand-400/40">
+            <article data-reveal class="group">
+                <a href="/blog/{{ $featured->slug }}" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border border-white/15 bg-space-deep/50 p-4 md:p-6 transition-colors hover:border-brand-400/40">
                     <div class="lg:col-span-7">
                         <div class="hud-frame relative p-2">
                             <div class="aspect-[16/9] rounded-lg overflow-hidden bg-space-panel">
@@ -86,15 +86,15 @@
                 sides each row, and the second card of a pair sits a little
                 lower. Images keep their own colours.
             --}}
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-10 items-start">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
                 @foreach ($rest->values() as $index => $post)
                     @php
                         $wide = ($index % 2 === 0) === (intdiv($index, 2) % 2 === 0);
                         $second = $index % 2 === 1;
                     @endphp
-                    <article data-reveal class="group {{ $wide ? 'md:col-span-7' : 'md:col-span-5' }} {{ $second ? 'md:mt-12' : '' }}">
-                        <a href="/blog/{{ $post->slug }}" class="block">
-                            <div class="relative {{ $wide ? 'aspect-[16/10]' : 'aspect-[4/3]' }} rounded-2xl overflow-hidden bg-space-panel ring-1 ring-white/10 mb-5 transition-shadow group-hover:ring-brand-400/40">
+                    <article data-reveal class="group bento-card {{ $wide ? 'md:col-span-7' : 'md:col-span-5' }}">
+                        <a href="/blog/{{ $post->slug }}" class="block p-4 md:p-5 h-full">
+                            <div class="relative {{ $wide ? 'aspect-[16/10]' : 'aspect-[4/3]' }} rounded-lg overflow-hidden bg-space-panel ring-1 ring-white/10 mb-4 transition-shadow group-hover:ring-brand-400/40">
                                 @if ($post->featured_image)
                                     <img src="{{ \App\Support\Img::url($post->featured_image, 960) }}" srcset="{{ \App\Support\Img::srcset($post->featured_image, [480, 960, 1280, 1600]) }}" sizes="(min-width: 768px) {{ $wide ? '58vw' : '40vw' }}, 100vw" alt="{{ $post->featured_image_alt ?: $post->title }}" width="560" height="420" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                                 @else

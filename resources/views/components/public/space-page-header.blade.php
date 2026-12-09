@@ -11,10 +11,10 @@
     'title',
     'subtitle' => '',
     'breadcrumbItems' => null,
-    'art' => null, // partials/public/space/<art>.blade.php, shown on wide screens only
+    'art' => null, // file name in public/images/space (nebula-carina, earth-iss, pillars), wide screens only
 ])
 
-<section class="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-24 border-b border-white/10">
+<section class="relative overflow-hidden pt-32 pb-10 md:pt-36 md:pb-14 border-b border-white/10">
     <!-- Art composition (no grid): giant cropped outline word, a diagonal
          light-trail hairline, off-canvas orbit arcs and a star-chart label. -->
     <span class="space-page-header__word" aria-hidden="true">{{ $eyebrow }}</span>
@@ -28,8 +28,9 @@
     <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle at 85% 50%, rgb(var(--lime-400) / 0.10), transparent 45%), radial-gradient(ellipse 50% 60% at 60% 0%, rgb(124 92 255 / 0.10), transparent 70%);"></div>
 
     @if ($art)
-        <div class="hidden lg:block absolute right-[4%] top-1/2 -translate-y-[40%] w-[260px] xl:w-[280px] pointer-events-none" aria-hidden="true">
-            @include('partials.public.space.' . $art)
+        {{-- 3D scene (space objects in dark, sky objects in light); the camera fits it to this box so nothing is cropped. --}}
+        <div class="hidden lg:block absolute -right-[2%] top-0 bottom-0 w-[60%] pointer-events-none" aria-hidden="true">
+            <canvas data-scene class="scene-canvas w-full h-full"></canvas>
         </div>
     @endif
 
