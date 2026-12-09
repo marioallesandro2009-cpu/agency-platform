@@ -25,14 +25,10 @@ class AiSolutionPageTest extends TestCase
         $this->get("/jasa-software-custom")
             ->assertOk()
             ->assertSee('id="solusi-ai"', false)
-            ->assertSee("Sistem yang Lebih Cerdas dengan Integrasi AI.")
-            ->assertSee("Diskusikan Kebutuhan AI Anda")
-            ->assertSee("Kesesuaian teknologi, integrasi, dan kebutuhan data akan dievaluasi berdasarkan proyek.")
-            ->assertSee("Tetap dikerjakan orang")
-            ->assertSee("Tugas yang dibantu")
-            ->assertSee("Ada biaya layanan AI di luar biaya pembuatan")
-            ->assertSee("AI tidak selalu benar")
-            ->assertSee("Kelayakannya diverifikasi per proyek sebelum pengerjaan.");
+            ->assertSee("Tidak semua bisnis butuh AI.")
+            ->assertSee("Diskusikan Kebutuhan AI")
+            ->assertSee("Chatbot yang menjawab pertanyaan pelanggan")
+            ->assertSee("Cocok atau tidaknya dicek dulu per proyek.");
     }
 
     public function test_the_old_ai_url_redirects_to_that_section(): void
@@ -57,13 +53,12 @@ class AiSolutionPageTest extends TestCase
 
     public function test_concept_links_appear_only_once_the_concepts_are_published(): void
     {
-        $this->get("/jasa-software-custom")->assertDontSee("Lihat contoh konsepnya");
+        $this->get("/jasa-software-custom")->assertDontSee("/contoh-sistem/chatbot-ai-bisnis");
 
         SoftwareExample::page()->update(["is_visible" => true]);
         SoftwareExample::query()->update(["is_published" => true]);
 
         $this->get("/jasa-software-custom")
-            ->assertSee("Lihat contoh konsepnya")
             ->assertSee("/contoh-sistem/chatbot-ai-bisnis");
     }
 
