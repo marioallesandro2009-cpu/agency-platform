@@ -11,9 +11,9 @@
         ['label' => 'Jasa & Layanan', 'href' => '/jasa-website'],
         ['label' => $service->name],
     ];
-    $consultUrl = \App\Support\WhatsApp::url('Halo, saya mau mendiskusikan kebutuhan software custom.');
+    $consultUrl = \App\Support\WhatsApp::url(\App\Support\WhatsApp::SOFTWARE);
     $whatsappUrl = ($settings['contact']['whatsapp_number'] ?? null)
-        ? 'https://wa.me/' . $settings['contact']['whatsapp_number'] . '?text=' . rawurlencode('Halo, saya ingin menanyakan estimasi software custom untuk perusahaan kami.')
+        ? 'https://wa.me/' . $settings['contact']['whatsapp_number'] . '?text=' . rawurlencode(\App\Support\WhatsApp::PRICING)
         : null;
 
     $capabilities = [
@@ -444,5 +444,6 @@
         title="Masih Mau Dicatat Manual Minggu Depan?"
         description="Diskusi awal gratis dan tanpa kewajiban. Anda akan mendapat gambaran solusi dan langkah berikutnya, meski akhirnya memutuskan tidak membuat software."
         service-interested="Software Custom"
+        :message="\App\Support\WhatsApp::SOFTWARE"
     />
 </x-layouts.public>

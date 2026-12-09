@@ -1,7 +1,7 @@
 @php
     $space = $space ?? false;
     $whatsappUrl = ($settings['contact']['whatsapp_number'] ?? null)
-        ? 'https://wa.me/' . $settings['contact']['whatsapp_number'] . '?text=Halo%2C%20saya%20mau%20nanya-nanya'
+        ? 'https://wa.me/' . $settings['contact']['whatsapp_number'] . '?text=' . rawurlencode(\App\Support\WhatsApp::GENERAL)
         : null;
 @endphp
 

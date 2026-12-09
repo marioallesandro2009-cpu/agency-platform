@@ -10,7 +10,19 @@ use App\Models\Setting;
  */
 class WhatsApp
 {
-    public const OFFER = "Halo, saya mau mendiskusikan kebutuhan sistem untuk bisnis saya.";
+    /** Homepage and navbar, and the fallback for any button without its own context. */
+    public const OFFER = "Halo ExodineWeb, saya ingin mendiskusikan kebutuhan sistem untuk bisnis saya.";
+
+    public const SOFTWARE = "Halo ExodineWeb, saya tertarik mengembangkan software custom untuk kebutuhan operasional bisnis.";
+
+    public const AI = "Halo ExodineWeb, saya ingin mengetahui kemungkinan penerapan AI untuk bisnis saya.";
+
+    public const PORTFOLIO = "Halo ExodineWeb, saya tertarik membuat sistem dengan fungsi serupa dan ingin mendiskusikan kebutuhannya.";
+
+    public const PRICING = "Halo ExodineWeb, saya ingin mendapatkan informasi estimasi biaya pengembangan.";
+
+    /** Floating widget and footer: a question about the services in general. */
+    public const GENERAL = "Halo ExodineWeb, saya ingin bertanya mengenai layanan dan solusi yang tersedia.";
 
     public static function url(?string $message = null): string
     {

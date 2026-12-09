@@ -15,7 +15,7 @@
             'solution' => 'Satu sistem yang dirancang mengikuti alur kerja perusahaan Anda, bukan memaksa tim menyesuaikan diri dengan software siap pakai.',
             'built' => ['Sistem pesanan, stok, dan laporan', 'Portal klien dan mitra', 'Dashboard pemantauan operasional', 'Sambungan antar sistem yang sudah dipakai'],
             'cta' => 'Diskusikan Kebutuhan Sistem Anda',
-            'message' => 'Halo, saya mau mendiskusikan kebutuhan software custom.',
+            'message' => \App\Support\WhatsApp::SOFTWARE,
         ],
         [
             'no' => '02',
@@ -26,7 +26,7 @@
             'solution' => 'Asisten AI menangani pertanyaan umum dan pembacaan dokumen, lalu meneruskan ke staf saat perlu keputusan. Hasilnya tetap diperiksa orang.',
             'built' => ['Chatbot WhatsApp dengan serah-terima ke staf', 'Pembacaan dan pengelompokan dokumen', 'Asisten pencarian materi internal'],
             'cta' => 'Konsultasikan Solusi AI Anda',
-            'message' => 'Halo, saya mau mengonsultasikan solusi AI untuk bisnis saya.',
+            'message' => \App\Support\WhatsApp::AI,
         ],
     ];
     // Presented as examples: every business has its own version of these problems.

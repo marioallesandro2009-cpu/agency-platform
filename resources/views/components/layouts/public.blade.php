@@ -90,7 +90,7 @@
 
             @if ($settings['contact']['whatsapp_number'] ?? null)
                 <a
-                    href="https://wa.me/{{ $settings['contact']['whatsapp_number'] }}?text=Halo%2C%20saya%20mau%20nanya-nanya"
+                    href="https://wa.me/{{ $settings['contact']['whatsapp_number'] }}?text={{ rawurlencode(\App\Support\WhatsApp::GENERAL) }}"
                     target="_blank"
                     rel="noopener"
                     aria-label="Chat WhatsApp"

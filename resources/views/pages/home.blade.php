@@ -288,7 +288,7 @@
                                 </div>
                             @endforeach
                         </dl>
-                        <p class="pt-7"><a href="{{ \App\Support\WhatsApp::url('Halo, saya mau mendiskusikan kebutuhan sistem untuk bisnis saya.') }}" target="_blank" rel="noopener" class="btn-space btn-space--pill">Diskusikan Kebutuhan Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a></p>
+                        <p class="pt-7"><a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="btn-space btn-space--pill">Diskusikan Kebutuhan Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a></p>
                         </div>
                     </div>
 

@@ -101,15 +101,15 @@
         @endif
     </section>
 
-    <x-public.offer-band />
+    <x-public.offer-band :message="\App\Support\WhatsApp::PORTFOLIO" />
 
     <section class="max-w-[1440px] mx-auto px-4 md:px-8 pb-24 md:pb-32">
         <div data-reveal class="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-space-deep px-6 py-14 md:px-14 md:py-20 text-center">
             <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
             <p class="relative font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400 mb-5">[ &rarr; ] Proyek berikutnya</p>
-            <h2 class="relative font-display font-semibold text-3xl md:text-5xl text-white tracking-tight mb-5 [text-wrap:balance]">Proyek Anda Bisa Jadi yang Berikutnya</h2>
-            <p class="relative text-white/60 mb-10">Konsultasikan kebutuhan website Anda secara gratis, tanpa komitmen.</p>
-            <a href="{{ \App\Support\WhatsApp::url('Halo, saya punya pertanyaan.') }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">Chat WhatsApp <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <h2 class="relative font-display font-semibold text-3xl md:text-5xl text-white tracking-tight mb-5 [text-wrap:balance]">Punya Kebutuhan Sistem yang Serupa?</h2>
+            <p class="relative text-white/60 mb-10">Setiap bisnis memiliki proses kerja yang berbeda. Ceritakan kebutuhan Anda, dan kami akan membantu mengidentifikasi solusi sistem yang paling sesuai.</p>
+            <a href="{{ \App\Support\WhatsApp::url(\App\Support\WhatsApp::PORTFOLIO) }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Sistem <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 </x-layouts.public>
