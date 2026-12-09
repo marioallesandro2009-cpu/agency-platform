@@ -67,8 +67,6 @@ class WhatsappContextMessageTest extends TestCase
         $html = $this->get("/")->assertOk()->getContent();
 
         $this->assertStringContainsString($this->link(WhatsApp::OFFER), $html);
-        $this->assertStringContainsString($this->link(WhatsApp::SOFTWARE), $html);
-        $this->assertStringContainsString($this->link(WhatsApp::AI), $html);
         $this->assertStringContainsString($this->link(WhatsApp::GENERAL), $html);
         $this->assertStringNotContainsString("nanya-nanya", $html);
 

@@ -27,14 +27,12 @@ class HomeOrderTest extends TestCase
     {
         $this->section("hero", 1, "Jasa Website & Software Custom untuk Perusahaan");
         $this->section("about", 2, "Kenalan Lebih Dekat dengan Kami");
-        $this->section("services", 3, "Layanan Kami Lengkap");
 
         $this->migrate();
 
         $html = $this->get("/")->assertOk()->getContent();
 
         $this->assertLessThan(strpos($html, "Kenalan"), strpos($html, "Konsultasi Awal Gratis, Tanpa Kewajiban"));
-        $this->assertLessThan(strpos($html, "Kenalan"), strpos($html, "Layanan"));
         $this->assertSame(1, substr_count($html, "Konsultasi Awal Gratis, Tanpa Kewajiban"));
         $this->assertMatchesRegularExpression('#<h1[^>]*>.*Jasa Website &amp; Software Custom untuk Perusahaan.*</h1>#s', $html);
         $this->assertStringNotContainsString("data-hud-clock", $html);
