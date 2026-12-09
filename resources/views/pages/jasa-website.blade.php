@@ -1,8 +1,8 @@
 @php
     $whyWebsite = [
-        ['title' => 'Kredibilitas', 'text' => 'Calon pelanggan sering memeriksa website sebelum menghubungi. Website memberi mereka informasi yang rapi dan bisa dirujuk.'],
-        ['title' => 'Jangkauan Lebih Luas', 'text' => 'Website membuat bisnis Anda bisa muncul di pencarian Google. Posisi di hasil pencarian tidak bisa dijanjikan.'],
-        ['title' => 'Kendali Penuh', 'text' => 'Konten, tampilan, dan data pelanggan sepenuhnya milik Anda, tidak terikat platform pihak ketiga.'],
+        ['title' => 'Kredibilitas', 'text' => 'Calon pelanggan memeriksa website dulu sebelum menghubungi.'],
+        ['title' => 'Jangkauan Lebih Luas', 'text' => 'Bisa muncul di pencarian Google. Posisi tidak bisa dijanjikan.'],
+        ['title' => 'Kendali Penuh', 'text' => 'Konten dan data pelanggan milik Anda.'],
     ];
 @endphp
 
@@ -16,7 +16,7 @@
         eyebrow="Jasa Website"
         code="SVC"
         title="Jasa Website Profesional"
-        subtitle="Website yang cepat, rapi, dan sesuai kebutuhan bisnis Anda, dari company profile sampai sistem yang tersambung dengan cara kerja perusahaan."
+        subtitle="Dari company profile sampai website yang tersambung dengan cara kerja perusahaan."
     >
         <div class="flex flex-wrap gap-3">
             <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Website Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
@@ -38,7 +38,7 @@
                     <span class="col-span-2 md:col-span-1 font-display font-extrabold text-3xl md:text-5xl leading-none tabular-nums text-transparent [-webkit-text-stroke:1px_rgb(var(--ink)/0.25)] transition-all duration-500 group-hover:[-webkit-text-stroke:1px_rgb(var(--lime-400)/0.9)]" aria-hidden="true">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                     <div class="col-span-10 md:col-span-6">
                         <h3 class="font-display font-semibold text-2xl md:text-4xl text-white tracking-tight transition-transform duration-500 group-hover:translate-x-2">{{ $service->name }}</h3>
-                        <p class="text-sm md:text-base text-white/50 mt-2 max-w-lg">{{ $service->short_description }}</p>
+                        <p class="text-sm md:text-base text-white/50 mt-2 max-w-lg">{{ \Illuminate\Support\Str::limit($service->short_description, 90) }}</p>
                     </div>
                     <div class="hidden md:block md:col-span-4">
                         <div class="aspect-[16/9] rounded-xl overflow-hidden bg-space-panel ring-1 ring-white/10 opacity-40 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0">
@@ -152,7 +152,7 @@
         <div data-reveal class="rounded-sm border border-white/15 bg-space-deep p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
             <div class="flex-1">
                 <h2 class="font-display font-bold text-xl md:text-2xl text-white mb-2">Butuh Lebih dari Sekadar Website?</h2>
-                <p class="text-white/75 leading-relaxed">Otomatisasi pekerjaan berulang, chatbot AI, dan sistem internal dibahas di halaman Software Custom &amp; AI Solution.</p>
+                <p class="text-white/75 leading-relaxed">Otomasi, chatbot AI, dan sistem internal ada di Software Custom &amp; AI.</p>
             </div>
             <a href="/jasa-software-custom" class="btn-space btn-space--lg btn-space--glass shrink-0">Lihat Software Custom &amp; AI <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
@@ -169,7 +169,7 @@
             <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
             <p class="relative font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400 mb-5">[ 05 ] &mdash; Mulai</p>
             <h2 class="relative font-display font-semibold text-3xl md:text-5xl text-white tracking-tight mb-5 [text-wrap:balance]">Masih Mau Calon Klien Mencari Tanpa Menemukan Anda?</h2>
-            <p class="relative text-white/60 mb-10">Konsultasikan kebutuhan Anda secara gratis, tanpa komitmen.</p>
+            <p class="relative text-white/60 mb-10">Konsultasi gratis, tanpa komitmen.</p>
             <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Website Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>

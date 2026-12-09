@@ -13,9 +13,9 @@
 @php
     $painSets = [
         'website' => [
-            ['title' => 'Calon klien mencari, yang muncul bukan Anda', 'text' => 'Mereka memeriksa dulu sebelum menghubungi.', 'impact' => 'Peluang bisa lewat tanpa Anda tahu ada yang berminat.'],
-            ['title' => 'Profil perusahaan masih berupa file lama', 'text' => 'Dikirim ulang lewat chat, isinya sudah tertinggal.', 'impact' => 'Calon klien menilai perusahaan dari informasi yang sudah usang.'],
-            ['title' => 'Pertanyaan yang sama dijawab berulang', 'text' => 'Layanan, wilayah, dan cara pesan dijelaskan satu per satu.', 'impact' => 'Waktu staf terpakai untuk hal yang sama setiap hari.'],
+            ['title' => 'Dicari, tapi tidak ketemu', 'text' => 'Calon klien memeriksa dulu sebelum menghubungi.', 'icon' => 'M21 21l-4.3-4.3M11 18a7 7 0 100-14 7 7 0 000 14z'],
+            ['title' => 'Profil masih file lama', 'text' => 'Dikirim ulang lewat chat, isinya sudah tertinggal.', 'icon' => 'M7 3h7l5 5v13H7zM14 3v5h5'],
+            ['title' => 'Pertanyaan sama, dijawab berulang', 'text' => 'Layanan dan cara pesan dijelaskan satu per satu.', 'icon' => 'M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z'],
         ],
         'bisnis' => [
             ['title' => 'Diketik ulang tiap hari', 'text' => 'Pesanan, laporan, dan tagihan disalin dari satu tempat ke tempat lain.', 'icon' => 'M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01'],
@@ -36,7 +36,7 @@
 @endphp
 
 <section {{ $attributes->merge(['class' => 'max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16']) }}>
-    @if ($pains === 'bisnis')
+    @if (in_array($pains, ['bisnis', 'website'], true))
         <h2 data-reveal class="font-display font-bold text-2xl md:text-3xl text-white mb-6 [text-wrap:balance]">{{ $painHeadings[$pains] }}</h2>
         <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-10">
             @foreach ($painSets[$pains] as $pain)
@@ -47,20 +47,6 @@
                 </li>
             @endforeach
         </ul>
-    @elseif ($pains)
-        <h2 data-reveal class="font-display font-bold text-2xl md:text-3xl text-white mb-6 [text-wrap:balance]">{{ $painHeadings[$pains] }}</h2>
-        <ol class="border-t border-white/15 mb-10">
-            @foreach ($painSets[$pains] as $pain)
-                <li data-reveal class="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-2 py-5 border-b border-white/15">
-                    <span class="md:col-span-1 font-mono text-xs text-brand-400 pt-1" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                    <div class="md:col-span-5">
-                        <p class="font-display font-bold text-lg leading-snug text-white mb-1">{{ $pain['title'] }}</p>
-                        <p class="text-sm text-white/75 leading-relaxed">{{ $pain['text'] }}</p>
-                    </div>
-                    <p class="md:col-span-6 text-white/85 leading-relaxed md:pt-0.5"><span class="block font-mono text-xs uppercase tracking-[0.14em] text-white/60 mb-1">Akibatnya</span>{{ $pain['impact'] }}</p>
-                </li>
-            @endforeach
-        </ol>
     @endif
 
     @if ($offer)
