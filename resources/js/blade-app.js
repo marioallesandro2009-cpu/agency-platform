@@ -266,6 +266,23 @@ function initSpaceHeader() {
 // Light/dark toggle for the space theme. The initial data-theme is set
 // before paint by the inline script in layouts/public.blade.php; this only
 // flips it, remembers the choice, and briefly enables colour transitions.
+// Bento cards: feed the cursor position to the CSS spotlight/edge light.
+function initBentoCards() {
+    const cards = document.querySelectorAll(".bento-card");
+    if (!cards.length || !window.matchMedia("(hover: hover)").matches) return;
+    document.addEventListener(
+        "pointermove",
+        (e) => {
+            const card = e.target.closest?.(".bento-card");
+            if (!card) return;
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        },
+        { passive: true },
+    );
+}
+
 function initThemeToggle() {
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -604,6 +621,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initNavbar();
     initSpaceHeader();
     initThemeToggle();
+    initBentoCards();
     initScrollReveal();
     initSplitHeadlines();
     initFaqAccordion();

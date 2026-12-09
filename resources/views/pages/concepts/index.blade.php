@@ -48,7 +48,7 @@
             <div id="{{ \Illuminate\Support\Str::slug($category) }}" class="scroll-mt-24 mb-14 last:mb-0">
                 <h2 class="font-display font-bold text-2xl text-white border-t-2 border-brand-400 pt-4 mb-5">{{ $category }}</h2>
                 @php $spans = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7']; @endphp
-                <div class="grid grid-cols-1 md:grid-cols-12 pt-px pl-px">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
                     @foreach ($items as $example)
                         @include('pages.concepts.card', ['isTop' => $example->is($examples->first()), 'span' => $spans[$loop->index % 4]])
                     @endforeach

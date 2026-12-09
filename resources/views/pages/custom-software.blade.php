@@ -105,9 +105,9 @@
     <section class="max-w-[1320px] mx-auto px-4 md:px-8 pt-12 md:pt-16">
         <x-public.corp-heading label="Masalah" title="Kerja Mulai Terasa Ribet?" />
         @php $painSpan = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7']; @endphp
-        <ul class="grid grid-cols-1 md:grid-cols-12 pt-px pl-px">
+        <ul class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
             @foreach ($pains as $pain)
-                <li data-reveal class="border border-white/15 -mt-px -ml-px {{ $painSpan[$loop->index % 4] }} {{ $loop->first ? 'bg-brand-400/10' : 'bg-space-deep' }} p-6 md:p-8">
+                <li data-reveal class="bento-card {{ $painSpan[$loop->index % 4] }} {{ $loop->first ? 'bento-card--accent' : '' }} p-6 md:p-8">
                     <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg>
                     <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
                     <p class="text-sm text-white/65 leading-relaxed">{{ $pain['text'] }}</p>
@@ -120,9 +120,9 @@
     <section id="solusi" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
         <x-public.corp-heading :index="$no['solusi']" label="Solusi" title="Yang Bisa Kami Buat" />
         @php $solSpan = ['md:col-span-5', 'md:col-span-7', 'md:col-span-7', 'md:col-span-5']; @endphp
-        <div class="grid grid-cols-1 md:grid-cols-12 pt-px pl-px">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
             @foreach ($solutions as $group)
-                <article data-reveal class="border border-white/15 -mt-px -ml-px {{ $solSpan[$loop->index % 4] }} bg-space-deep p-6 md:p-8">
+                <article data-reveal class="bento-card {{ $solSpan[$loop->index % 4] }} p-6 md:p-8">
                     <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $group['icon'] }}"/></svg>
                     <h3 class="font-display font-bold text-xl leading-snug text-white mb-2">{{ $group['name'] }}</h3>
                     <p class="text-sm text-white/75 leading-relaxed">{{ $group['text'] }}</p>
@@ -151,9 +151,9 @@
                 <p class="mb-5 text-sm font-semibold text-brand-300" role="status">Draf: bagian ini hanya terlihat oleh admin.</p>
             @endif
             @php $conSpan = ['md:col-span-4', 'md:col-span-8', 'md:col-span-8', 'md:col-span-4', 'md:col-span-6', 'md:col-span-6']; @endphp
-            <div class="grid grid-cols-1 md:grid-cols-12 pt-px pl-px">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
                 @foreach ($concepts as $concept)
-                    <article class="flex flex-col border border-white/15 -mt-px -ml-px {{ $conSpan[$loop->index % 6] }} bg-space-deep p-6 md:p-8 hover:bg-brand-400/10 transition-colors">
+                    <article class="flex flex-col bento-card {{ $conSpan[$loop->index % 6] }} p-6 md:p-8">
                         <a href="{{ route('software-examples.show', $concept) }}" class="block mb-4">
                             <span class="block font-mono text-[11px] uppercase tracking-[0.1em] text-brand-300 mb-2">{{ $concept->category }}</span>
                             <span class="block font-display font-bold text-lg leading-snug text-white mb-2">{{ $concept->title }}</span>

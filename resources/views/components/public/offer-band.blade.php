@@ -39,9 +39,9 @@
     @if (in_array($pains, ['bisnis', 'website'], true))
         <h2 data-reveal class="font-display font-bold text-2xl md:text-3xl text-white mb-6 [text-wrap:balance]">{{ $painHeadings[$pains] }}</h2>
         @php $painSpan = ['md:col-span-5', 'md:col-span-4', 'md:col-span-3']; @endphp
-        <ul class="grid grid-cols-1 md:grid-cols-12 pt-px pl-px mb-10">
+        <ul class="grid grid-cols-1 md:grid-cols-12 gap-2.5 mb-10">
             @foreach ($painSets[$pains] as $pain)
-                <li data-reveal class="border border-white/15 -mt-px -ml-px {{ $painSpan[$loop->index % 3] }} {{ $loop->first ? 'bg-brand-400/10' : 'bg-space-deep' }} p-6 md:p-7">
+                <li data-reveal class="bento-card {{ $painSpan[$loop->index % 3] }} {{ $loop->first ? 'bento-card--accent' : '' }} p-6 md:p-7">
                     <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg>
                     <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
                     <p class="text-sm text-white/70 leading-relaxed">{{ $pain['text'] }}</p>

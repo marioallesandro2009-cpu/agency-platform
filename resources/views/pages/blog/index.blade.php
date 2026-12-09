@@ -86,13 +86,13 @@
                 sides each row, and the second card of a pair sits a little
                 lower. Images keep their own colours.
             --}}
-            <div class="grid grid-cols-1 md:grid-cols-12 pl-px">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
                 @foreach ($rest->values() as $index => $post)
                     @php
                         $wide = ($index % 2 === 0) === (intdiv($index, 2) % 2 === 0);
                         $second = $index % 2 === 1;
                     @endphp
-                    <article data-reveal class="group border border-white/15 -mt-px -ml-px bg-space-deep/50 transition-colors hover:bg-brand-400/5 {{ $wide ? 'md:col-span-7' : 'md:col-span-5' }}">
+                    <article data-reveal class="group bento-card {{ $wide ? 'md:col-span-7' : 'md:col-span-5' }}">
                         <a href="/blog/{{ $post->slug }}" class="block p-4 md:p-5 h-full">
                             <div class="relative {{ $wide ? 'aspect-[16/10]' : 'aspect-[4/3]' }} rounded-lg overflow-hidden bg-space-panel ring-1 ring-white/10 mb-4 transition-shadow group-hover:ring-brand-400/40">
                                 @if ($post->featured_image)

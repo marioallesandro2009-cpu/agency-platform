@@ -1566,3 +1566,65 @@ html[data-theme="light"] .sky-light {
 html[data-theme="light"] .page-photo--dark-only {
     display: none !important;
 }
+
+/* Bento cards (React Bits "Magic Bento" style): rounded, soft gradient surface,
+   a light that follows the cursor inside the card and along its edge. */
+.bento-card {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    isolation: isolate;
+    border-radius: 1.25rem;
+    border: 1px solid rgb(var(--ink) / 0.1);
+    background:
+        radial-gradient(120% 90% at 0% 0%, rgb(var(--lime-400) / 0.07), transparent 55%),
+        linear-gradient(180deg, rgb(var(--ink) / 0.045), rgb(var(--ink) / 0.015));
+    background-color: rgb(var(--space-deep) / 1);
+    overflow: hidden;
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease, box-shadow 400ms ease;
+}
+.bento-card::before,
+.bento-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+/* spotlight inside the card */
+.bento-card::before {
+    z-index: -1;
+    background: radial-gradient(320px circle at var(--mx) var(--my), rgb(var(--lime-400) / 0.16), transparent 70%);
+}
+/* lit edge */
+.bento-card::after {
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--mx) var(--my), rgb(var(--lime-400) / 0.9), transparent 65%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.bento-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -22px rgb(var(--lime-400) / 0.45);
+}
+.bento-card:hover::before,
+.bento-card:hover::after,
+.bento-grid:hover .bento-card::after {
+    opacity: 1;
+}
+.bento-card--accent {
+    border-color: rgb(var(--lime-400) / 0.4);
+    background:
+        radial-gradient(110% 100% at 100% 0%, rgb(var(--lime-400) / 0.2), transparent 60%),
+        linear-gradient(180deg, rgb(var(--lime-400) / 0.08), rgb(var(--ink) / 0.02));
+    background-color: rgb(var(--space-deep) / 1);
+}
+@media (prefers-reduced-motion: reduce) {
+    .bento-card, .bento-card:hover { transform: none; }
+}
+@media (hover: none) {
+    .bento-card:hover { transform: none; box-shadow: none; }
+}
