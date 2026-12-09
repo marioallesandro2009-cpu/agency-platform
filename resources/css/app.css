@@ -736,6 +736,16 @@ html[data-theme="light"] .theme-space .space-hero {
     min-height: calc(100svh - 0.75rem);
 }
 html[data-theme="light"] .space-header {
+    background-color: transparent;
+    border-color: transparent;
+}
+html[data-theme="light"] .space-header.is-solid {
+    background-color: rgb(var(--space-void) / 0.9);
+    border-color: rgb(var(--ink) / 0.08);
+    backdrop-filter: blur(10px);
+}
+/* On the home planet hero the (dark) viewport sits under the header: keep it frosted paper. */
+html[data-theme="light"] .theme-space:has(.space-hero) .space-header {
     background-color: rgb(var(--space-void) / 0.95);
     border-color: rgb(var(--ink) / 0.08);
 }
