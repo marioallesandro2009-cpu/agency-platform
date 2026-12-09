@@ -94,8 +94,11 @@ const genericFrag = `
             base = mod(floor(g), 2.0) < 0.5 ? uColor : uColor2;
             float f = fract(g);
             float seam = 1.0 - smoothstep(0.0, 0.05, min(f, 1.0 - f));
-            base *= 1.0 - 0.3 * seam;
-            base *= 0.82 + 0.3 * smoothstep(-1.0, 1.0, vObj.y);
+            base *= 1.0 - 0.22 * seam;
+            base *= 0.95 + 0.12 * smoothstep(-1.0, 1.0, vObj.y);
+            float band = step(-0.14, vObj.y) * step(vObj.y, 0.06);
+            base = mix(base, vec3(0.98, 0.86, 0.42), band * 0.9);
+            base = mix(base, uColor * 0.85, smoothstep(0.82, 0.95, vObj.y));
         }
         vec3 lit = mix(uShade, base * vec3(1.06, 1.02, 0.92), d);
         lit = mix(lit, base, uAmbient);
@@ -130,10 +133,12 @@ const planetFrag = `
         vec3 p = normalize(vObj);
         float sp = uTime * 0.1;
         p = vec3(p.x * cos(sp) - p.z * sin(sp), p.y, p.x * sin(sp) + p.z * cos(sp));
-        float warp = fbm(p * 2.2 + 3.0);
-        float bands = sin((p.y + warp * 0.22) * 24.0) * 0.5 + 0.5;
-        float broad = sin((p.y + warp * 0.35) * 7.0) * 0.5 + 0.5;
-        float fine = fbm(p * vec3(2.0, 22.0, 2.0));
+        vec3 q = p + 0.22 * vec3(fbm(p * 3.0 + uTime * 0.01), fbm(p * 3.0 + 7.0), fbm(p * 3.0 + 13.0));
+        float warp = fbm(q * 2.4 + 3.0);
+        float bands = sin((q.y + warp * 0.26) * 30.0 + fbm(q * 6.0) * 2.5) * 0.5 + 0.5;
+        float broad = sin((q.y + warp * 0.4) * 7.0) * 0.5 + 0.5;
+        float fine = fbm(q * vec3(2.5, 26.0, 2.5));
+        float vein = smoothstep(0.42, 0.5, abs(fbm(q * vec3(6.0, 40.0, 6.0)) - 0.5) + 0.4) ;
         float storm = smoothstep(0.1, 0.0, length((p - normalize(vec3(0.6, -0.28, 0.75))) * vec3(1.0, 2.4, 1.0)));
         vec3 deep = vec3(0.03, 0.13, 0.09);
         vec3 mid = vec3(0.13, 0.36, 0.17);
@@ -143,7 +148,8 @@ const planetFrag = `
         c = mix(c, hi, smoothstep(0.45, 0.95, fine) * (0.25 + 0.5 * broad));
         c = mix(c, cream, smoothstep(0.78, 1.0, bands * fine * 1.6) * 0.35);
         c = mix(c, vec3(0.92, 0.82, 0.48), storm * 0.75);
-        c *= 0.9 + 0.2 * fine;
+        c *= 0.85 + 0.3 * fine;
+        c = mix(c, c * 0.65, (1.0 - vein) * 0.35);
         float nl = dot(N, normalize(L));
         float lit = smoothstep(-0.12, 0.55, nl);
         // ring shadow cast on the globe
@@ -171,6 +177,7 @@ const planetFrag = `
 const moonFrag = `
     ${header}
     ${noiseLib}
+    ${ringLib}
     float craters(vec3 p) {
         vec3 i = floor(p);
         vec3 f = fract(p);
@@ -186,18 +193,77 @@ const moonFrag = `
         }
         return m;
     }
+    float height(vec3 p) {
+        float cr = craters(p);
+        float bowl = smoothstep(0.4, 0.15, cr);
+        float rim = smoothstep(0.46, 0.4, cr) - smoothstep(0.4, 0.33, cr);
+        return -bowl * 0.55 + rim * 0.4 + 0.12 * fbm(p * 2.5);
+    }
     void main() {
         vec3 N = normalize(vN);
         vec3 V = normalize(vV);
         vec3 p = normalize(vObj) * 4.0;
-        float cr = craters(p);
-        float bowl = smoothstep(0.36, 0.18, cr);
-        float rimLight = smoothstep(0.42, 0.36, cr) - smoothstep(0.36, 0.3, cr);
-        float tone = 0.74 + 0.1 * fbm(p * 1.5) - 0.2 * bowl + 0.08 * rimLight;
-        float lit = smoothstep(-0.15, 0.75, dot(N, normalize(L)));
-        vec3 col = vec3(tone) * vec3(0.95, 0.97, 1.0) * (0.12 + 1.0 * lit);
-        col += vec3(0.25, 0.4, 0.3) * pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.5;
+        float h0 = height(p);
+        float h1 = height(p + normalize(LO) * 0.14);
+        float bump = (h1 - h0) / 0.14;
+        float maria = smoothstep(0.45, 0.6, fbm(p * 0.7 + 2.0));
+        float tone = 0.78 - 0.2 * maria + 0.08 * fbm(p * 5.0) + 0.1 * h0;
+        float lit = smoothstep(-0.15, 0.7, dot(N, normalize(L)));
+        lit *= 1.0 - clamp(bump * 0.55, -0.4, 0.75);
+        vec3 col = vec3(tone) * vec3(0.96, 0.97, 1.0) * (0.08 + 1.05 * lit);
+        col += vec3(0.2, 0.4, 0.28) * pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.5;
         gl_FragColor = vec4(col, 1.0);
+    }
+`;
+
+const rockVertex = `
+    attribute vec3 position;
+    attribute vec3 normal;
+    attribute vec3 offset;
+    attribute float rscale;
+    uniform mat4 modelViewMatrix;
+    uniform mat4 projectionMatrix;
+    uniform mat3 normalMatrix;
+    varying vec3 vN;
+    varying float vH;
+    void main() {
+        float h = fract(sin(dot(offset, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+        vec3 pos = position * vec3(1.0 + 0.6 * h, 1.0, 1.0 - 0.35 * h) * rscale + offset;
+        vN = normalize(normalMatrix * normal);
+        vH = h;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+    }
+`;
+const rockFrag = `
+    precision highp float;
+    varying vec3 vN;
+    varying float vH;
+    void main() {
+        float d = dot(normalize(vN), normalize(vec3(-0.55, 0.75, 0.65))) * 0.5 + 0.5;
+        vec3 base = mix(vec3(0.34, 0.38, 0.28), vec3(0.74, 0.8, 0.52), vH);
+        gl_FragColor = vec4(base * (0.16 + d * d * 1.15), 1.0);
+    }
+`;
+const starVertex = `
+    attribute vec3 position;
+    uniform mat4 modelViewMatrix;
+    uniform mat4 projectionMatrix;
+    uniform float uTime;
+    varying float vA;
+    void main() {
+        float h = fract(sin(dot(position, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+        vA = 0.45 + 0.55 * sin(uTime * (0.8 + h * 2.0) + h * 40.0);
+        gl_PointSize = (2.0 + h * 3.5) * (0.6 + 0.5 * vA);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+`;
+const starFrag = `
+    precision highp float;
+    varying float vA;
+    void main() {
+        float r = length(gl_PointCoord - 0.5) * 2.0;
+        float a = pow(clamp(1.0 - r, 0.0, 1.0), 1.6) * (0.35 + 0.65 * vA);
+        gl_FragColor = vec4(vec3(0.85, 1.0, 0.72) * a, a);
     }
 `;
 
@@ -431,6 +497,38 @@ export function mountScene(canvas) {
     const ringN = [rm[4], rm[5], rm[6]];
     planetUniforms.uRingN.value = ringN;
     ringUniforms.uRingM.value = ringM;
+    // debris riding in the ring plane
+    const rockNode = new Transform();
+    rockNode.setParent(planet);
+    rockNode.rotation.x = 0.28;
+    rockNode.rotation.z = -0.32;
+    const rockGeo = new Sphere(gl, { radius: 1, widthSegments: 7, heightSegments: 5 });
+    const ROCKS = 110;
+    const rOff = new Float32Array(ROCKS * 3);
+    const rScale = new Float32Array(ROCKS);
+    for (let i = 0; i < ROCKS; i++) {
+        let r = 1.75 + Math.random() * 0.9;
+        if (Math.abs((r - 1.65) / 1.05 - 0.58) < 0.04) r += 0.1;
+        const a = Math.random() * Math.PI * 2;
+        rOff.set([Math.cos(a) * r, (Math.random() - 0.5) * 0.05, Math.sin(a) * r], i * 3);
+        rScale[i] = 0.014 + Math.random() * Math.random() * 0.05;
+    }
+    rockGeo.addAttribute("offset", { size: 3, data: rOff, instanced: 1 });
+    rockGeo.addAttribute("rscale", { size: 1, data: rScale, instanced: 1 });
+    mesh(rockGeo, new Program(gl, { vertex: rockVertex, fragment: rockFrag }), rockNode);
+
+    // twinkling dust behind the planet
+    const STARS = 70;
+    const sp = new Float32Array(STARS * 3);
+    for (let i = 0; i < STARS; i++) sp.set([(Math.random() - 0.5) * 7.2, (Math.random() - 0.5) * 5.4, -1.5 - Math.random() * 2], i * 3);
+    const starUniforms = { uTime: { value: 0 } };
+    timeUniforms.push(starUniforms.uTime);
+    const stars = new Mesh(gl, {
+        mode: gl.POINTS,
+        geometry: new Geometry(gl, { position: { size: 3, data: sp } }),
+        program: new Program(gl, { vertex: starVertex, fragment: starFrag, transparent: true, depthWrite: false, uniforms: starUniforms }),
+    });
+    stars.setParent(darkGroup);
     const halo = new Mesh(gl, {
         geometry: new Plane(gl, { width: 1, height: 1 }),
         program: make(glowFrag, { color: [0.45, 0.85, 0.2], transparent: true }, glowVertex),
@@ -470,6 +568,29 @@ export function mountScene(canvas) {
     const mast = mesh(new Cylinder(gl, { radiusTop: 0.012, radiusBottom: 0.012, height: 0.2, radialSegments: 5 }), steel, sat);
     mast.position.set(0, 0.24, 0);
 
+    // satellite: panel frames, truss, thrusters, second dish, blinking beacon
+    const frameMat = generic({ color: [0.78, 0.8, 0.86], shade: [0.1, 0.12, 0.18], spec: 0.6 });
+    [-1, 1].forEach((side) => {
+        [[0.17], [-0.17]].forEach(([y]) => {
+            const bar = mesh(new Box(gl, { width: 1.28, height: 0.02, depth: 0.025 }), frameMat, sat);
+            bar.position.set(side * 0.94, y, 0.0);
+        });
+        const mid = mesh(new Box(gl, { width: 0.02, height: 0.36, depth: 0.025 }), frameMat, sat);
+        mid.position.set(side * 0.94, 0, 0);
+        const tip = mesh(new Box(gl, { width: 0.02, height: 0.36, depth: 0.025 }), frameMat, sat);
+        tip.position.set(side * 1.58, 0, 0);
+    });
+    [[0.09, -0.2], [-0.09, -0.2]].forEach(([x, y]) => {
+        const nozzle = mesh(new Cylinder(gl, { radiusTop: 0.025, radiusBottom: 0.045, height: 0.08, radialSegments: 10 }), steel, sat);
+        nozzle.position.set(x, y - 0.03, 0.14);
+        nozzle.rotation.x = Math.PI / 2;
+    });
+    const dish2 = mesh(new Cylinder(gl, { radiusTop: 0.09, radiusBottom: 0.015, height: 0.06, radialSegments: 14 }), steel, sat);
+    dish2.position.set(-0.12, -0.24, -0.12);
+    dish2.rotation.x = Math.PI / 2 + 0.6;
+    const beacon = mesh(new Sphere(gl, { radius: 0.03, widthSegments: 10, heightSegments: 8 }), generic({ color: [0.7, 1, 0.3], mode: 3, rim: [0.2, 0.4, 0.1] }), sat);
+    beacon.position.set(0, 0.36, 0);
+
     // =============== LIGHT: sky ===============
     const sun = new Transform();
     sun.setParent(lightGroup);
@@ -487,15 +608,22 @@ export function mountScene(canvas) {
     const puffGeo = new Sphere(gl, { radius: 1, widthSegments: 24, heightSegments: 16 });
     const clouds = [];
     const puffs = [
-        [0, 0, 0, 0.6],
-        [0.7, -0.1, 0.05, 0.5],
-        [-0.7, -0.1, 0, 0.48],
-        [0.25, 0.32, 0, 0.5],
-        [-0.3, 0.25, 0.1, 0.42],
-        [1.2, -0.2, 0, 0.34],
-        [-1.15, -0.22, 0, 0.32],
-        [0.5, 0.05, 0.3, 0.4],
-        [-0.1, -0.05, 0.35, 0.38],
+        [0, 0, 0, 0.62],
+        [0.72, -0.1, 0.05, 0.52],
+        [-0.72, -0.1, 0, 0.5],
+        [0.28, 0.34, 0, 0.52],
+        [-0.3, 0.28, 0.1, 0.44],
+        [1.24, -0.2, 0, 0.36],
+        [-1.2, -0.22, 0, 0.34],
+        [0.5, 0.05, 0.3, 0.42],
+        [-0.1, -0.05, 0.38, 0.4],
+        [0.9, 0.18, 0.12, 0.3],
+        [-0.85, 0.16, 0.1, 0.3],
+        [0.0, 0.52, -0.05, 0.3],
+        [0.62, -0.26, 0.28, 0.3],
+        [-0.55, -0.24, 0.3, 0.3],
+        [1.5, -0.28, 0, 0.22],
+        [-1.5, -0.3, 0, 0.2],
     ];
     const makeCloud = (x, y, z, s, speed) => {
         const c = new Transform();
@@ -530,6 +658,7 @@ export function mountScene(canvas) {
     );
     const wood = generic({ color: [0.56, 0.37, 0.2], shade: [0.2, 0.12, 0.06] });
     const flameMat = generic({ color: [1, 0.62, 0.15], rim: [0.3, 0.1, 0], mode: 3 });
+    const flames = [];
     const makeBalloon = (scale, c1, c2) => {
         const g = new Transform();
         g.setParent(lightGroup);
@@ -547,12 +676,37 @@ export function mountScene(canvas) {
         });
         const flame = mesh(new Cylinder(gl, { radiusTop: 0.0, radiusBottom: 0.07, height: 0.26, radialSegments: 10 }), flameMat, g);
         flame.position.y = -1.18;
+        flames.push(flame);
+        const skirt = mesh(new Cylinder(gl, { radiusTop: 0.27, radiusBottom: 0.15, height: 0.22, radialSegments: 20 }), generic({ color: [0.95, 0.85, 0.55], shade: [0.4, 0.3, 0.15], spec: 0.2 }), g);
+        skirt.position.y = -1.0;
         return g;
     };
     const balloon = makeBalloon(0.72, [0.45, 0.72, 0.1], [1, 0.97, 0.9]);
     balloon.position.set(0.5, 0.2, 0.6);
     const balloon2 = makeBalloon(0.36, [0.98, 0.55, 0.18], [1, 0.97, 0.9]);
     balloon2.position.set(-1.9, 0.9, -1.4);
+
+    // distant birds with flapping wings
+    const wingGeo = new Geometry(gl, {
+        position: { size: 3, data: new Float32Array([0, 0, 0, 0.3, 0.05, 0.05, 0.1, 0, -0.12]) },
+        normal: { size: 3, data: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]) },
+    });
+    const birdMat = generic({ color: [0.2, 0.26, 0.36], shade: [0.1, 0.14, 0.22], ambient: 0.6, twoSided: true });
+    const birds = [];
+    [[1.55, -1.5, 0.11, 0.2, 0.28], [1.25, -1.9, 0.09, 0.55, 0.2], [-1.45, -2.0, 0.1, 0.8, 0.14]].forEach(([y, z, size, phase, speed]) => {
+        const node = new Transform();
+        node.setParent(lightGroup);
+        const l = new Transform();
+        l.setParent(node);
+        const r = new Transform();
+        r.setParent(node);
+        const wl = mesh(wingGeo, birdMat, l);
+        const wr = mesh(wingGeo, birdMat, r);
+        wr.scale.x = -1;
+        wl.scale.set(2.4);
+        wr.scale.set(-2.4, 2.4, 2.4);
+        birds.push({ node, l, r, y, z, size: size * 3.4, phase, speed });
+    });
 
     const v = { nose: [0, 0, 0.7], l: [-0.55, 0.04, -0.4], r: [0.55, 0.04, -0.4], keel: [0, -0.16, -0.4], tail: [0, 0.02, -0.4] };
     const tris = [[v.nose, v.l, v.tail], [v.nose, v.tail, v.r], [v.nose, v.keel, v.tail]];
@@ -638,6 +792,8 @@ export function mountScene(canvas) {
         moonOrbit.rotation.y = t * 0.3;
         moonOrbit.rotation.z = 0.12;
         satOrbit.rotation.y = -t * 0.5;
+        rockNode.rotation.y = t * 0.04;
+        beacon.scale.set(0.7 + 0.6 * Math.max(0, Math.sin(t * 4)));
         darkGroup.position.y = Math.sin(t * 0.6) * 0.06;
 
         clouds.forEach((c) => {
@@ -650,6 +806,16 @@ export function mountScene(canvas) {
         balloon.rotation.y = t * 0.18;
         balloon.rotation.z = Math.sin(t * 0.5) * 0.03;
         balloon2.position.y = 0.9 + Math.sin(t * 0.55 + 1) * 0.08;
+        flames.forEach((f, i) => f.scale.set(1 + 0.15 * Math.sin(t * 18 + i), 1 + 0.35 * Math.sin(t * 23 + i * 2), 1 + 0.15 * Math.sin(t * 17 + i)));
+        birds.forEach((b, i) => {
+            const u = ((t * b.speed + b.phase) % 1);
+            b.node.position.set(-3.5 + u * 7, b.y + Math.sin(t * 1.3 + i * 2) * 0.12, b.z);
+            const k = Math.min(1, Math.min(u, 1 - u) * 8);
+            b.node.scale.set(b.size * k);
+            const flap = Math.sin(t * 9 + i * 1.7) * 0.6;
+            b.l.rotation.z = flap;
+            b.r.rotation.z = -flap;
+        });
         const a = t * 0.35;
         paper.position.set(Math.cos(a) * 2.8, -1.1 + Math.sin(a * 2.0) * 0.3, Math.sin(a) * 1.4 + 1.0);
         paper.rotation.y = -a + Math.PI;
