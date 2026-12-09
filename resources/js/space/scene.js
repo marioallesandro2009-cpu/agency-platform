@@ -179,15 +179,14 @@ const moonFrag = `
     ${noiseLib}
     ${ringLib}
     float craters(vec3 p) {
-        vec3 i = floor(p);
-        vec3 f = fract(p);
+        vec3 b = floor(p);
         float m = 1.0;
-        for (int x = -1; x <= 1; x++) {
-            for (int y = -1; y <= 1; y++) {
-                for (int z = -1; z <= 1; z++) {
-                    vec3 g = vec3(float(x), float(y), float(z));
-                    vec3 o = hash33(i + g);
-                    m = min(m, length(g + o - f));
+        for (int x = 0; x <= 1; x++) {
+            for (int y = 0; y <= 1; y++) {
+                for (int z = 0; z <= 1; z++) {
+                    vec3 c = b + vec3(float(x), float(y), float(z));
+                    vec3 feat = c + (hash33(c) - 0.5) * 0.6;
+                    m = min(m, length(p - feat));
                 }
             }
         }
@@ -690,6 +689,7 @@ export function mountScene(canvas) {
     const wingGeo = new Geometry(gl, {
         position: { size: 3, data: new Float32Array([0, 0, 0, 0.3, 0.05, 0.05, 0.1, 0, -0.12]) },
         normal: { size: 3, data: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]) },
+        uv: { size: 2, data: new Float32Array([0, 0, 1, 0, 0, 1]) },
     });
     const birdMat = generic({ color: [0.2, 0.26, 0.36], shade: [0.1, 0.14, 0.22], ambient: 0.6, twoSided: true });
     const birds = [];
@@ -726,6 +726,7 @@ export function mountScene(canvas) {
     const planeGeo = new Geometry(gl, {
         position: { size: 3, data: new Float32Array(pos) },
         normal: { size: 3, data: new Float32Array(nor) },
+        uv: { size: 2, data: new Float32Array((pos.length / 3) * 2) },
     });
     const paper = new Transform();
     paper.setParent(lightGroup);
@@ -824,7 +825,11 @@ export function mountScene(canvas) {
         renderer.render({ scene, camera });
     }
     const loop = (now) => {
-        frame(now);
+        try {
+            frame(now);
+        } catch (err) {
+            console.error(err);
+        }
         raf = requestAnimationFrame(loop);
     };
     const start = () => {

@@ -230,9 +230,8 @@ function initSpaceVisuals() {
         const startScenes = () =>
             import("./space/scene").then(({ mountScene }) => scenes.forEach((canvas) => mountScene(canvas)));
         const idle = () =>
-            "requestIdleCallback" in window ? requestIdleCallback(startScenes, { timeout: 2500 }) : setTimeout(startScenes, 800);
-        if (document.readyState === "complete") idle();
-        else window.addEventListener("load", idle, { once: true });
+            "requestIdleCallback" in window ? requestIdleCallback(startScenes, { timeout: 400 }) : setTimeout(startScenes, 150);
+        idle();
     }
 
     const planet = document.querySelector("[data-planet]");

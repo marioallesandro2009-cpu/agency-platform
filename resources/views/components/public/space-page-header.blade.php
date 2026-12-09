@@ -14,7 +14,7 @@
     'art' => null, // file name in public/images/space (nebula-carina, earth-iss, pillars), wide screens only
 ])
 
-<section class="relative overflow-hidden pt-32 pb-10 md:pt-36 md:pb-14 border-b border-white/10">
+<section class="relative overflow-hidden pt-32 pb-10 md:pt-36 md:pb-14">
     <!-- Art composition (no grid): giant cropped outline word, a diagonal
          light-trail hairline, off-canvas orbit arcs and a star-chart label. -->
     <span class="space-page-header__word" aria-hidden="true">{{ $eyebrow }}</span>
