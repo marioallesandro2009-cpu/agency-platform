@@ -50,13 +50,13 @@
 
         @if ($featured)
             {{-- Featured: newest post, wide card --}}
-            <article data-reveal class="group mb-16 md:mb-20">
+            <article data-reveal class="group mb-10 md:mb-12">
                 <a href="/blog/{{ $featured->slug }}" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center rounded-2xl border border-white/10 bg-white/[0.02] p-4 md:p-6 transition-colors hover:border-brand-400/40">
                     <div class="lg:col-span-7">
                         <div class="hud-frame relative p-2">
-                            <div class="aspect-[16/9] rounded-lg overflow-hidden bg-space-panel art-frame">
+                            <div class="aspect-[16/9] rounded-lg overflow-hidden bg-space-panel">
                                 @if ($featured->featured_image)
-                                    <img src="{{ \App\Support\Img::url($featured->featured_image, 960) }}" srcset="{{ \App\Support\Img::srcset($featured->featured_image, [480, 960, 1280, 1600]) }}" sizes="(min-width: 1024px) 55vw, 100vw" alt="{{ $featured->featured_image_alt ?: $featured->title }}" width="800" height="450" class="w-full h-full object-cover opacity-90 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100">
+                                    <img src="{{ \App\Support\Img::url($featured->featured_image, 960) }}" srcset="{{ \App\Support\Img::srcset($featured->featured_image, [480, 960, 1280, 1600]) }}" sizes="(min-width: 1024px) 55vw, 100vw" alt="{{ $featured->featured_image_alt ?: $featured->title }}" width="800" height="450" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                                 @else
                                     <div class="w-full h-full bg-grid-subtle flex items-center justify-center font-mono text-[10px] uppercase tracking-[0.25em] text-white/35" aria-hidden="true">LOG-001</div>
                                 @endif
@@ -82,41 +82,37 @@
 
         @if ($rest->isNotEmpty())
             {{--
-                Orbit timeline instead of an even grid: posts alternate left
-                and right of a dashed center trajectory, each with its own
-                image shape and vertical offset, hung off a numbered node.
+                Asymmetric, tight layout: pairs of wide and narrow cards swap
+                sides each row, and the second card of a pair sits a little
+                lower. Images keep their own colours.
             --}}
-            @php $shapes = ['aspect-[16/10]', 'aspect-[4/5]', 'aspect-[21/10]', 'aspect-square']; @endphp
-            <div class="relative">
-                <span class="hidden lg:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 border-l border-dashed border-white/15" aria-hidden="true"></span>
-                <div class="space-y-16 lg:space-y-0">
-                    @foreach ($rest->values() as $index => $post)
-                        @php $right = $index % 2 === 1; @endphp
-                        <article data-reveal="{{ $right ? 'right' : 'left' }}" class="group relative lg:w-[44%] {{ $right ? 'lg:ml-auto lg:-mt-24' : ($index > 0 ? 'lg:-mt-24' : '') }}">
-                            <span class="hidden lg:flex absolute top-10 {{ $right ? '-left-[calc(13.6%_+_22px)]' : '-right-[calc(13.6%_+_22px)]' }} w-11 h-11 rounded-full border border-white/15 bg-space-void items-center justify-center font-mono text-[10px] text-white/50 transition-all duration-300 group-hover:bg-brand-400 group-hover:border-brand-400 group-hover:text-space-void group-hover:shadow-[0_0_30px_-4px_rgb(var(--lime-400)/0.8)]" aria-hidden="true">{{ str_pad($index + 2, 2, '0', STR_PAD_LEFT) }}</span>
-                            <a href="/blog/{{ $post->slug }}" data-tilt class="tilt-card block">
-                                <div class="relative {{ $shapes[$index % count($shapes)] }} rounded-2xl overflow-hidden bg-space-panel art-frame ring-1 ring-white/10 mb-6 transition-shadow group-hover:ring-brand-400/40">
-                                    @if ($post->featured_image)
-                                        <img src="{{ \App\Support\Img::url($post->featured_image, 960) }}" srcset="{{ \App\Support\Img::srcset($post->featured_image, [480, 960, 1280, 1600]) }}" sizes="(min-width: 1024px) 40vw, 100vw" alt="{{ $post->featured_image_alt ?: $post->title }}" width="560" height="420" loading="lazy" class="w-full h-full object-cover opacity-85 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100">
-                                    @else
-                                        <div class="w-full h-full flex items-center justify-center font-mono text-[10px] uppercase tracking-[0.25em] text-white/35 bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(255_255_255/0.04)_14px_15px)]" aria-hidden="true">LOG-{{ str_pad($index + 2, 3, '0', STR_PAD_LEFT) }}</div>
-                                    @endif
-                                    <span class="absolute bottom-4 {{ $right ? 'left-4' : 'right-4' }} font-mono text-[10px] uppercase tracking-[0.18em] text-white bg-black/40 border border-white/15 px-3 py-1 rounded-full">{{ \App\Support\ReadingTime::minutes($post->content) }} menit</span>
-                                </div>
-                                <div class="{{ $right ? 'lg:pl-10' : 'lg:pr-10' }}">
-                                    <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-3">
-                                        @if ($post->category)
-                                            <span class="text-brand-400">{{ $post->category->name }}</span>
-                                        @endif
-                                        <span>{{ $formatDate($post->published_at) }}</span>
-                                    </div>
-                                    <h2 class="font-display font-semibold text-xl md:text-2xl leading-snug tracking-tight text-white mb-3 transition-colors group-hover:text-brand-300 [text-wrap:balance]">{{ $post->title }}</h2>
-                                    <p class="text-sm text-white/50 line-clamp-2 leading-relaxed">{{ $post->excerpt }}</p>
-                                </div>
-                            </a>
-                        </article>
-                    @endforeach
-                </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-10 items-start">
+                @foreach ($rest->values() as $index => $post)
+                    @php
+                        $wide = ($index % 2 === 0) === (intdiv($index, 2) % 2 === 0);
+                        $second = $index % 2 === 1;
+                    @endphp
+                    <article data-reveal class="group {{ $wide ? 'md:col-span-7' : 'md:col-span-5' }} {{ $second ? 'md:mt-12' : '' }}">
+                        <a href="/blog/{{ $post->slug }}" class="block">
+                            <div class="relative {{ $wide ? 'aspect-[16/10]' : 'aspect-[4/3]' }} rounded-2xl overflow-hidden bg-space-panel ring-1 ring-white/10 mb-5 transition-shadow group-hover:ring-brand-400/40">
+                                @if ($post->featured_image)
+                                    <img src="{{ \App\Support\Img::url($post->featured_image, 960) }}" srcset="{{ \App\Support\Img::srcset($post->featured_image, [480, 960, 1280, 1600]) }}" sizes="(min-width: 768px) {{ $wide ? '58vw' : '40vw' }}, 100vw" alt="{{ $post->featured_image_alt ?: $post->title }}" width="560" height="420" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                @else
+                                    <div class="w-full h-full flex items-center justify-center font-mono text-[10px] uppercase tracking-[0.25em] text-white/35 bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(255_255_255/0.04)_14px_15px)]" aria-hidden="true">LOG-{{ str_pad($index + 2, 3, '0', STR_PAD_LEFT) }}</div>
+                                @endif
+                                <span class="absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white bg-black/40 border border-white/15 px-3 py-1 rounded-full">{{ \App\Support\ReadingTime::minutes($post->content) }} menit</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-3">
+                                @if ($post->category)
+                                    <span class="text-brand-400">{{ $post->category->name }}</span>
+                                @endif
+                                <span>{{ $formatDate($post->published_at) }}</span>
+                            </div>
+                            <h2 class="font-display font-semibold {{ $wide ? 'text-xl md:text-3xl' : 'text-xl md:text-2xl' }} leading-snug tracking-tight text-white mb-3 transition-colors group-hover:text-brand-300 [text-wrap:balance]">{{ $post->title }}</h2>
+                            <p class="text-sm text-white/50 line-clamp-2 leading-relaxed">{{ $post->excerpt }}</p>
+                        </a>
+                    </article>
+                @endforeach
             </div>
         @endif
     </section>
