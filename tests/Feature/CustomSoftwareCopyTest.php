@@ -18,7 +18,7 @@ class CustomSoftwareCopyTest extends TestCase
 
         $this->get("/jasa-software-custom")
             ->assertOk()
-            ->assertSee("Konsultasikan Kebutuhan Sistem")
+            ->assertSee("Diskusikan Kebutuhan Sistem")
             ->assertSee("Minta Estimasi Biaya")
             ->assertDontSee("Contoh Layar Gratis")
             ->assertDontSee("Tampil")

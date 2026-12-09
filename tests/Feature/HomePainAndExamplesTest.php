@@ -14,8 +14,9 @@ class HomePainAndExamplesTest extends TestCase
     {
         $this->get("/")
             ->assertOk()
-            ->assertSee("Di Mana Waktu Tim Anda Terbuang?")
-            ->assertSee("Akibatnya")
+            ->assertSee("Di Mana Waktu Tim Terbuang?")
+            ->assertSee("Diketik ulang tiap hari")
+            ->assertDontSee("Akibatnya")
             ->assertDontSee("Terasa Akrab?");
 
         $this->get("/jasa-website")->assertOk()->assertSee("Di Mana Calon Klien Berhenti?");

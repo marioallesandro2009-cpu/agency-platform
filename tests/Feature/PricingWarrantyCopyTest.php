@@ -84,7 +84,7 @@ class PricingWarrantyCopyTest extends TestCase
         $this->get("/harga")->assertOk()->assertSee("Setelah serah terima (Landing Page dan Company Profile)");
 
         $this->seed(\Database\Seeders\PageSectionSeeder::class);
-        $this->get("/")->assertOk()->assertSee("Semua proyek: DP 50% untuk memulai pengerjaan.")->assertDontSee("sekitar 20 menit");
+        $this->get("/")->assertOk()->assertSee("DP 50% di awal, sisanya setelah selesai dan siap dipakai.")->assertDontSee("sekitar 20 menit");
 
         $this->get("/jasa-website")->assertOk()
             ->assertSee("Garansi bug 30 hari setelah serah terima (Landing Page dan Company Profile)")
@@ -92,10 +92,10 @@ class PricingWarrantyCopyTest extends TestCase
             ->assertSee("DP 50%, sisanya setelah website siap tayang");
 
         $this->get("/jasa-software-custom")->assertOk()
-            ->assertSee("Pembayaran: DP 50% di awal, sisanya setelah sistem selesai dan siap dipakai.");
+            ->assertSee("DP 50% di awal, sisanya setelah sistem selesai dan siap dipakai.");
 
         $this->get("/jasa-software-custom")->assertOk()
-            ->assertSee("Cocok atau tidaknya dicek dulu per proyek.")
+            ->assertSee("Dicek dulu per proyek.")
             ->assertDontSee("selama sistem itu menyediakan API");
     }
 }

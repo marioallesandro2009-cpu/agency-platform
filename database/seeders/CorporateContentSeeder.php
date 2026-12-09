@@ -135,8 +135,8 @@ class CorporateContentSeeder extends Seeder
     private function seedPositioning(): void
     {
         $settings = [
-            "tagline" => "Software Custom & AI Solution untuk Bisnis",
-            "description" => "Kami membangun software custom dan solusi AI yang mengikuti cara kerja bisnis Anda, dari sistem operasional dan otomatisasi sampai website perusahaan.",
+            "tagline" => "Sistem dan Software Custom untuk Bisnis di Jakarta",
+            "description" => "Rapikan pekerjaan manual dan data yang tersebar. Kami buat sistem, fitur AI, dan website sesuai cara kerja bisnis Anda di Jakarta.",
         ];
         foreach ($settings as $key => $value) {
             Setting::where("key", $key)->update(["value" => $value]);
@@ -147,7 +147,7 @@ class CorporateContentSeeder extends Seeder
         $hero = PageSection::where("page", "home")->where("section_type", "hero")->first();
         if ($hero) {
             $hero->update([
-                "title" => "Rapikan Pekerjaan Manual dan Data yang Tersebar dalam Satu Sistem",
+                "title" => "Rapikan Pekerjaan Manual dan Data yang Tersebar",
                 "subtitle" => "Kami bangun software, otomatisasi, dan solusi AI yang mengikuti cara kerja bisnis Anda. Website adalah salah satu bentuknya.",
                 "content" => array_merge($hero->content ?? [], ["eyebrow" => "Software Custom & AI Solution untuk Bisnis"]),
             ]);

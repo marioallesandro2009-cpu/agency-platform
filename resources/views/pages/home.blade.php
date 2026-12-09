@@ -19,7 +19,7 @@
     }
 
     // The services/lanes block was removed from the home page; skip it so the numbering stays continuous.
-    $sections = collect($sections)->reject(fn ($type) => $type === 'services')->values();
+    $sections = collect($sections)->reject(fn ($type) => in_array($type, ['services', 'about'], true))->values();
 
     // HUD section numbers ("[ 03 ]") follow the admin-configured order.
     $sectionNumber = fn ($type) => collect($sections)->search($type);
@@ -169,6 +169,7 @@
                         :label="$portfolioSection['subtitle'] ?? 'Portfolio'"
                         :title="$portfolioSection['title'] ?? 'Hasil Karya Kami'"
                     />
+                    <p data-reveal class="text-white/70 mb-6 max-w-2xl">Contoh kapabilitas adalah proyek pribadi, bukan proyek klien.</p>
                     <div data-reveal data-reveal-delay="100" class="w-full flex flex-col sm:flex-row gap-2.5">
                         @foreach ($portfolioProjects as $project)
                             <{{ $project->live_url ? 'a' : 'div' }} @if ($project->live_url) href="{{ $project->live_url }}" target="_blank" rel="noopener" aria-label="Kunjungi {{ $project->name }}" @endif class="gallery-panel relative overflow-hidden rounded-2xl block h-64 sm:h-[480px] bg-space-panel ring-1 ring-white/10">
@@ -258,33 +259,18 @@
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8">
                     <x-public.space-heading :index="$sectionNumber('pricing')" :label="$pricingSection['subtitle'] ?? 'Investasi'" :title="$pricingSection['title'] ?? 'Biaya dan Harga Awal'" />
 
-                    {{-- Software and AI are priced by scope, so no fixed price is shown.
-                         Only facts stated elsewhere on the site: cost after consultation,
-                         third-party costs named up front, 50% down payment. --}}
-                    <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6 border-t border-white/15 py-8 md:py-10 mb-10 md:mb-12">
-                        <div class="lg:col-span-4">
+                    {{-- Software and AI are priced by scope, so no fixed price is shown. --}}
+                    <div data-reveal class="flex flex-col md:flex-row md:items-center gap-5 md:gap-10 border-t border-white/15 py-8 mb-8">
+                        <div class="flex-1">
                             <p class="font-mono text-xs uppercase tracking-[0.14em] text-brand-400 mb-2">Software dan AI</p>
-                            <p class="font-display font-bold text-2xl md:text-3xl text-white tracking-tight">Biaya mengikuti ruang lingkup</p>
+                            <p class="font-display font-bold text-2xl md:text-3xl text-white tracking-tight mb-2">Biaya mengikuti ruang lingkup</p>
+                            <p class="text-white/75">Dibahas setelah konsultasi. DP 50% di awal, sisanya setelah selesai dan siap dipakai.</p>
                         </div>
-                        <div class="lg:col-span-8">
-                        <dl class="space-y-5">
-                            @foreach ([
-                                'Cara menentukan' => 'Biaya dibahas setelah konsultasi, berdasarkan proses yang ingin dirapikan.',
-                                'Biaya lain' => 'Server dan layanan langganan pihak lain, misalnya layanan AI atau WhatsApp, kami sebut di awal.',
-                                'Pembayaran' => 'Semua proyek: DP 50% untuk memulai pengerjaan. Sisanya dilunasi setelah selesai dan siap dipakai.',
-                            ] as $term => $detail)
-                                <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-6 gap-y-1">
-                                    <dt class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 pt-1">{{ $term }}</dt>
-                                    <dd class="text-white/80 leading-relaxed">{{ $detail }}</dd>
-                                </div>
-                            @endforeach
-                        </dl>
-                        <p class="pt-7"><a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="btn-space btn-space--pill">Diskusikan Kebutuhan Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a></p>
-                        </div>
+                        <a href="{{ \App\Support\WhatsApp::url() }}" target="_blank" rel="noopener" class="btn-space btn-space--pill shrink-0">Diskusikan Kebutuhan Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
                     </div>
 
                     <p data-reveal class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 mb-2">Website: harga awal per paket</p>
-                    <p data-reveal class="text-sm text-white/70 mb-5 max-w-2xl">Harga ini untuk paket website. Software custom dan AI mengikuti ruang lingkup.</p>
+                    <p data-reveal class="text-sm text-white/70 mb-5 max-w-2xl">Butuh website saja? Ini harga awal per paket. <a href="/jasa-website" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">Lihat layanan website</a></p>
                     <ol class="relative space-y-3 md:space-y-4">
                         @foreach ($priceCategories as $index => $cat)
                             @php
@@ -391,7 +377,7 @@
                         />
                     </div>
                     <div class="lg:col-span-7 border-t border-white/10">
-                        @foreach ($faqs as $index => $faq)
+                        @foreach ($faqs->take(4) as $index => $faq)
                             <div class="border-b border-white/10">
                                 <button
                                     type="button"
