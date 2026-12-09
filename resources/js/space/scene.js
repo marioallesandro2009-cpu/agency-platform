@@ -547,7 +547,7 @@ export function mountScene(canvas) {
     satOrbit.rotation.z = 0.45;
     const sat = new Transform();
     sat.setParent(satOrbit);
-    sat.position.set(0, 0, 3.0);
+    sat.position.set(0, 0, 2.6);
     sat.scale.set(1.0, 1.0, 1.0);
     const foil = generic({ color: [0.92, 0.76, 0.3], shade: [0.25, 0.14, 0.04], spec: 0.8, rim: [0.2, 0.15, 0.05] });
     const steel = generic({ color: [0.86, 0.88, 0.92], shade: [0.1, 0.12, 0.18], spec: 0.7, rim: [0.1, 0.14, 0.22] });
@@ -732,8 +732,8 @@ export function mountScene(canvas) {
     mesh(planeGeo, generic({ color: [1, 1, 1], shade: [0.62, 0.7, 0.82], ambient: 0.1, twoSided: true, rim: [0.05, 0.08, 0.04] }), paper).scale.set(0.95, 0.95, 0.95);
 
     // =============== theme + loop ===============
-    let halfW = 3.25;
-    let halfH = 2.5;
+    let halfW = 3.7;
+    let halfH = 2.8;
     let w = 0;
     let h = 0;
     function fit() {
@@ -746,8 +746,8 @@ export function mountScene(canvas) {
         const light = document.documentElement.getAttribute("data-theme") === "light";
         darkGroup.visible = !light;
         lightGroup.visible = light;
-        halfW = light ? 3.5 : 3.25;
-        halfH = light ? 2.7 : 2.5;
+        halfW = light ? 3.6 : 3.7;
+        halfH = light ? 2.8 : 2.8;
         fit();
     };
     const resize = () => {
