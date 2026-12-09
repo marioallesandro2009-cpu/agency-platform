@@ -61,6 +61,26 @@ class SoftwareFaqTest extends TestCase
         $this->assertSame("Jawaban admin", $edited->fresh()->answer);
     }
 
+    public function test_maintenance_and_bug_questions_follow_the_payment_question_and_run_once(): void
+    {
+        Faq::query()->delete();
+        $this->migrate();
+        (require database_path("migrations/2026_12_08_400000_add_software_payment_faq.php"))->up();
+        $website = Faq::create(["question" => "Berapa lama waktu pengerjaan website?", "answer" => "x", "category" => "process", "order" => 8, "is_published" => true]);
+
+        $maintenance = fn () => (require database_path("migrations/2026_12_09_100000_add_software_maintenance_faqs.php"))->up();
+        $maintenance();
+        $maintenance();
+
+        $questions = Faq::ordered()->pluck("question")->values();
+        $this->assertCount(11, $questions);
+        $this->assertSame("Bagaimana pembayaran software custom? Apakah perlu DP?", $questions[6]);
+        $this->assertSame("Apakah ada perawatan setelah sistem selesai dipakai?", $questions[7]);
+        $this->assertSame("Bagaimana kalau ada bug setelah sistem dipakai?", $questions[8]);
+        $this->assertSame(10, $website->fresh()->order);
+        $this->assertStringNotContainsString("garansi", strtolower(Faq::where("question", $questions[7])->value("answer") . Faq::where("question", $questions[8])->value("answer")));
+    }
+
     public function test_ambiguous_website_questions_say_website_and_admin_edits_stay(): void
     {
         Faq::query()->delete();
