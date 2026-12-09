@@ -90,7 +90,7 @@ class WhatsappContextMessageTest extends TestCase
     {
         $this->get("/portfolio")->assertOk()
             ->assertSee("Punya Kebutuhan Sistem yang Serupa?")
-            ->assertSee("Setiap bisnis memiliki proses kerja yang berbeda. Ceritakan kebutuhan Anda, dan kami akan membantu mengidentifikasi solusi sistem yang paling sesuai.")
+            ->assertSee("Ceritakan kebutuhan Anda, kami bantu cari solusinya.")
             ->assertSee("Diskusikan Kebutuhan Sistem")
             ->assertDontSee("Proyek Anda Bisa Jadi yang Berikutnya")
             ->assertDontSee("Konsultasikan kebutuhan website Anda")
