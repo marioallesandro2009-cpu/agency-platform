@@ -105,7 +105,7 @@
         <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             @foreach ($pains as $pain)
                 <li data-reveal class="rounded-sm border border-white/15 bg-space-deep p-5">
-                    <svg class="w-7 h-7 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg>
+                    <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg>
                     <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
                     <p class="text-sm text-white/65 leading-relaxed">{{ $pain['text'] }}</p>
                 </li>

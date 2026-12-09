@@ -63,9 +63,9 @@ class PageSectionSeeder extends Seeder
                 "subtitle" => "Keunggulan",
                 "content" => [
                                         "items" => [
-                        ["title" => "Dirancang dari Proses Anda", "description" => "Kami mulai dari cara kerja tim Anda, lalu merancang sistem yang mengikutinya, bukan sebaliknya."],
-                        ["title" => "Didampingi Setelah Dipakai", "description" => "Kami mendampingi setelah sistem dipakai tim Anda, bukan cuma serah terima."],
-                        ["title" => "Langsung dengan yang Mengerjakan", "description" => "Anda berdiskusi langsung dengan orang yang mengerjakan proyeknya, tanpa perantara sales."],
+                        ["title" => "Dirancang dari Proses Anda", "description" => "Sistem mengikuti cara kerja tim Anda, bukan sebaliknya."],
+                        ["title" => "Didampingi Setelah Dipakai", "description" => "Kami mendampingi setelah sistem dipakai."],
+                        ["title" => "Langsung dengan yang Mengerjakan", "description" => "Berdiskusi langsung dengan yang mengerjakan, tanpa perantara."],
                     ],
                 ],
                 "is_visible" => true,
@@ -78,10 +78,10 @@ class PageSectionSeeder extends Seeder
                 "subtitle" => "Bagaimana Kami Bekerja",
                 "content" => [
                     "steps" => [
-                        ["title" => "Konsultasi", "description" => "Anda menceritakan proses kerja dan masalah yang ingin dirapikan."],
-                        ["title" => "Perencanaan", "description" => "Kami memetakan alur kerja, data, dan tahap pengerjaan, lalu menyepakati ruang lingkupnya."],
-                        ["title" => "Pengembangan", "description" => "Sistem dibangun bertahap, dan tiap tahap bisa Anda periksa dan beri masukan."],
-                        ["title" => "Peluncuran", "description" => "Sistem dipakai tim Anda, lalu kami mendampingi setelah serah terima."],
+                        ["title" => "Konsultasi", "description" => "Ceritakan proses dan masalah Anda."],
+                        ["title" => "Perencanaan", "description" => "Kami petakan alur kerja, data, dan ruang lingkup."],
+                        ["title" => "Pengembangan", "description" => "Dibangun bertahap, tiap tahap bisa Anda periksa."],
+                        ["title" => "Peluncuran", "description" => "Dipakai tim Anda, kami dampingi setelah serah terima."],
                     ],
                 ],
                 "is_visible" => true,

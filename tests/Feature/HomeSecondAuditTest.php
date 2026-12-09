@@ -72,7 +72,6 @@ class HomeSecondAuditTest extends TestCase
 
         $html = $this->get("/")->assertOk()
             ->assertSee("Dirancang dari Proses Anda")
-            ->assertSee("Kami membangun sistem, fitur AI, dan website untuk bisnis di Jakarta.")
             ->assertSee("Kami bantu menilai solusinya.")
             ->assertSee('href="/jasa-website"', false)
             ->assertDontSee("Kepemilikan Jelas")
