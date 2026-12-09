@@ -6,6 +6,7 @@
     'pains' => null,
     'offer' => true,
     'topic' => null,
+    'message' => null,
 ])
 
 @php
@@ -55,7 +56,7 @@
                 <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Konsultasi Awal Gratis, Tanpa Kewajiban</h2>
                 <p class="text-white/80 leading-relaxed">Ceritakan proses kerja Anda sekitar 20 menit. Siapkan gambaran pekerjaan yang ingin dirapikan dan alat yang dipakai sekarang. Kami bantu menilai solusi yang cocok. Tidak cocok, tidak ada kewajiban apa pun.</p>
             </div>
-            <a href="{{ \App\Support\WhatsApp::url($topic ? "Halo, saya mau mendiskusikan kebutuhan {$topic}." : null) }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Diskusikan Kebutuhan Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ \App\Support\WhatsApp::url($message ?? ($topic ? "Halo, saya mau mendiskusikan kebutuhan {$topic}." : null)) }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Diskusikan Kebutuhan Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     @endif
 

@@ -340,7 +340,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8 flex flex-col justify-between gap-6">
                 <p class="font-display text-xl text-white leading-snug">Butuh scope di luar paket ini? Kami terbuka untuk project custom.</p>
-                <a href="{{ \App\Support\WhatsApp::url('Halo, saya mau tanya soal harga.') }}" target="_blank" rel="noopener" class="btn-space btn-space--pill self-start">Konsultasikan kebutuhan <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="{{ \App\Support\WhatsApp::url(\App\Support\WhatsApp::PRICING) }}" target="_blank" rel="noopener" class="btn-space btn-space--pill self-start">Konsultasikan kebutuhan <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
             </div>
             <div class="lg:col-span-7 rounded-2xl border border-white/10 p-6 md:p-8">
                 <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40 mb-4">Catatan biaya</p>
@@ -354,6 +354,6 @@
             </div>
         </div>
     </div>
-    <x-public.offer-band />
+    <x-public.offer-band :message="\App\Support\WhatsApp::PRICING" />
 
 </x-layouts.public>

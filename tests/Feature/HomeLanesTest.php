@@ -24,7 +24,7 @@ class HomeLanesTest extends TestCase
         $this->assertStringContainsString("Solusi AI", $html);
         $this->assertStringContainsString("Diskusikan Kebutuhan Sistem Anda", $html);
         $this->assertStringContainsString("Konsultasikan Solusi AI Anda", $html);
-        $this->assertStringContainsString("https://wa.me/628111222333?text=" . rawurlencode("Halo, saya mau mengonsultasikan solusi AI untuk bisnis saya."), $html);
+        $this->assertStringContainsString("https://wa.me/628111222333?text=" . rawurlencode(\App\Support\WhatsApp::AI), $html);
         $this->assertStringContainsString('href="/jasa-website"', $html);
         $this->assertStringContainsString('href="/harga"', $html);
         $this->assertStringNotContainsString("e-commerce", strtolower($html));

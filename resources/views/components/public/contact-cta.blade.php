@@ -8,6 +8,7 @@
     'description' => '',
     'serviceInterested' => null,
     'button' => 'Diskusikan Kebutuhan Anda',
+    'message' => null,
 ])
 
 <section class="contact-cta relative pb-24 md:pb-32 overflow-hidden">
@@ -19,7 +20,7 @@
             @if ($description)
                 <p class="relative text-white/70 max-w-2xl mx-auto mb-8">{{ $description }}</p>
             @endif
-            <a href="{{ \App\Support\WhatsApp::url($serviceInterested ? "Halo, saya mau mendiskusikan kebutuhan {$serviceInterested}." : null) }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">{{ $button }} <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ \App\Support\WhatsApp::url($message ?? ($serviceInterested ? "Halo, saya mau mendiskusikan kebutuhan {$serviceInterested}." : null)) }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">{{ $button }} <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </div>
 </section>
