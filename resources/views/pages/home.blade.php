@@ -60,8 +60,10 @@
 
         {{-- Hero: full-screen dot-matrix planet --}}
         @if ($type === 'hero' && $hero)
-            <section class="space-hero force-dark relative min-h-[88svh] md:min-h-[100svh] flex flex-col overflow-hidden bg-space-void text-white">
+            <section class="space-hero relative min-h-[88svh] md:min-h-[100svh] flex flex-col overflow-hidden bg-space-void text-white">
                 <div class="planet-bg z-0" data-planet aria-hidden="true"></div>
+                {{-- Light mode: the dot planet gives way to the sky scene (sun, clouds, balloons). --}}
+                <div class="home-sky-scene hidden absolute inset-y-0 right-0 w-full md:w-[62%] z-0 pointer-events-none" aria-hidden="true"><canvas data-scene class="scene-canvas w-full h-full"></canvas></div>
                 <div class="space-hero__scrim absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
 
                 <div class="relative z-10 flex-1 flex items-end max-w-[1440px] w-full mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-12 md:pb-16">

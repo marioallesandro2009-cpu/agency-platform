@@ -727,27 +727,25 @@ html[data-theme="light"] .theme-toggle .theme-toggle__moon {
     display: block;
 }
 
-/* Light mode: the planet hero stays a dark "viewport", framed as an inset
-   rounded window on the paper page; the header is always frosted paper so
-   its dark ink never sits on the dark hero. */
+/* Light mode: the home hero is the open sky (3D sun, clouds and balloons) instead of the
+   dark dot-planet window; the header stays transparent like on every other page. */
 html[data-theme="light"] .theme-space .space-hero {
-    margin: 0.75rem 0.75rem 0;
-    border-radius: 0.5rem;
-    min-height: calc(100svh - 0.75rem);
+    background: transparent;
+    margin: 0;
+    border-radius: 0;
 }
-html[data-theme="light"] .space-header {
-    background-color: transparent;
-    border-color: transparent;
+html[data-theme="light"] .space-hero .planet-bg,
+html[data-theme="light"] .space-hero__scrim {
+    display: none;
 }
-html[data-theme="light"] .space-header.is-solid {
-    background-color: rgb(var(--space-void) / 0.9);
-    border-color: rgb(var(--ink) / 0.08);
-    backdrop-filter: blur(10px);
+html[data-theme="light"] .home-sky-scene {
+    display: block;
 }
-/* On the home planet hero the (dark) viewport sits under the header: keep it frosted paper. */
-html[data-theme="light"] .theme-space:has(.space-hero) .space-header {
-    background-color: rgb(var(--space-void) / 0.95);
-    border-color: rgb(var(--ink) / 0.08);
+html[data-theme="light"] .space-hero__title-glow {
+    color: rgb(var(--ink));
+}
+html[data-theme="light"] .space-hero .btn-space--glass {
+    color: rgb(var(--ink));
 }
 
 /* Inner-page header art: oversized outline word bleeding off the bottom
@@ -1718,4 +1716,59 @@ html[data-theme="light"] .rc-tile {
 }
 .bento-card[class*="row-span-2"] p:not(.font-display) {
     font-size: 1rem;
+}
+
+/* ---- creative card shapes: arch (portal), leaf (two sharp corners), pill ---- */
+.bento-arch {
+    border-radius: 12rem 12rem 1.5rem 1.5rem;
+    padding-top: 3.25rem !important;
+    text-align: center;
+}
+.bento-arch .rc-head {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.bento-leaf { border-radius: 2.5rem 0.5rem 2.5rem 0.5rem; }
+.bento-leaf-r { border-radius: 0.5rem 2.5rem 0.5rem 2.5rem; }
+.bento-pill { border-radius: 2.25rem; }
+.bento-pill, .bento-leaf, .bento-leaf-r { padding-left: 1.75rem !important; padding-right: 1.75rem !important; }
+
+/* animated artwork inside the tall cards */
+.rc-art {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 8.5rem;
+    margin: 0.5rem 0;
+    color: rgb(var(--lime-300));
+}
+html[data-theme="light"] .rc-art { color: rgb(77 124 15); }
+.rc-art__svg { width: min(100%, 17rem); height: auto; overflow: visible; }
+.rc-art__fill { fill: currentColor; }
+.rc-float { animation: rc-float 6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.4s); transform-box: fill-box; }
+.rc-spin { transform-origin: 120px 75px; animation: rc-spin var(--t, 16s) linear infinite; }
+.rc-spin--rev { animation-direction: reverse; }
+.rc-bar { transform-box: fill-box; transform-origin: bottom; animation: rc-bar 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.5s); }
+.rc-dash { animation: rc-dash 3s linear infinite; }
+@keyframes rc-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes rc-spin { to { transform: rotate(360deg); } }
+@keyframes rc-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.72); } }
+@keyframes rc-dash { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) {
+    .rc-float, .rc-spin, .rc-bar, .rc-dash { animation: none; }
+}
+
+/* Light mode header: transparent over the sky, frosted paper once scrolled. */
+html[data-theme="light"] .space-header {
+    background-color: transparent;
+    border-color: transparent;
+}
+html[data-theme="light"] .space-header.is-solid {
+    background-color: rgb(var(--space-void) / 0.9);
+    border-color: rgb(var(--ink) / 0.08);
+    backdrop-filter: blur(10px);
 }
