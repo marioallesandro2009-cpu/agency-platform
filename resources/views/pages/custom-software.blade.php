@@ -93,7 +93,7 @@
                     </div>
                 </div>
                 <div data-reveal-load style="--d: 160ms" class="lg:col-span-5 max-w-md mx-auto w-full">
-                    <div class="relative aspect-[5/4] w-full min-h-[320px] lg:scale-110 lg:origin-center" role="img" aria-label="Objek 3D: planet dan satelit di tema gelap, matahari dan balon udara di tema terang">
+                    <div class="relative aspect-[5/4] w-full min-h-[320px] lg:aspect-square lg:w-[125%] lg:-ml-[12%] lg:-my-6" role="img" aria-label="Objek 3D: planet dan satelit di tema gelap, matahari dan balon udara di tema terang">
                     <canvas data-scene class="scene-canvas w-full h-full"></canvas>
                 </div>
                 </div>

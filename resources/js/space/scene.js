@@ -442,15 +442,15 @@ export function mountScene(canvas) {
     const moonOrbit = new Transform();
     moonOrbit.setParent(darkGroup);
     const moon = mesh(new Sphere(gl, { radius: 0.3, widthSegments: 40, heightSegments: 28 }), make(moonFrag), moonOrbit);
-    moon.position.set(3.0, 0.9, 0);
+    moon.position.set(2.8, 0.85, 0);
 
     const satOrbit = new Transform();
     satOrbit.setParent(darkGroup);
     satOrbit.rotation.z = 0.45;
     const sat = new Transform();
     sat.setParent(satOrbit);
-    sat.position.set(0, 0, 3.3);
-    sat.scale.set(1.25, 1.25, 1.25);
+    sat.position.set(0, 0, 3.0);
+    sat.scale.set(1.0, 1.0, 1.0);
     const foil = generic({ color: [0.92, 0.76, 0.3], shade: [0.25, 0.14, 0.04], spec: 0.8, rim: [0.2, 0.15, 0.05] });
     const steel = generic({ color: [0.86, 0.88, 0.92], shade: [0.1, 0.12, 0.18], spec: 0.7, rim: [0.1, 0.14, 0.22] });
     const bus = mesh(new Cylinder(gl, { radiusTop: 0.2, radiusBottom: 0.2, height: 0.36, radialSegments: 8 }), foil, sat);
@@ -507,11 +507,11 @@ export function mountScene(canvas) {
             m.position.set(px, py, pz);
             m.scale.set(r * 1.2, r * 0.95, r);
         });
-        clouds.push({ node: c, speed });
+        clouds.push({ node: c, speed, base: s });
     };
     makeCloud(-2.4, 1.9, -1.6, 0.95, 0.1);
     makeCloud(2.2, -1.9, -1.2, 1.1, 0.07);
-    makeCloud(-3.0, -0.6, -0.6, 0.7, 0.13);
+    makeCloud(-1.6, -0.9, -0.6, 0.7, 0.13);
 
     const balloonGeo = lathe(
         gl,
@@ -552,7 +552,7 @@ export function mountScene(canvas) {
     const balloon = makeBalloon(0.72, [0.45, 0.72, 0.1], [1, 0.97, 0.9]);
     balloon.position.set(0.5, 0.2, 0.6);
     const balloon2 = makeBalloon(0.36, [0.98, 0.55, 0.18], [1, 0.97, 0.9]);
-    balloon2.position.set(-2.1, 0.9, -1.4);
+    balloon2.position.set(-1.9, 0.9, -1.4);
 
     const v = { nose: [0, 0, 0.7], l: [-0.55, 0.04, -0.4], r: [0.55, 0.04, -0.4], keel: [0, -0.16, -0.4], tail: [0, 0.02, -0.4] };
     const tris = [[v.nose, v.l, v.tail], [v.nose, v.tail, v.r], [v.nose, v.keel, v.tail]];
@@ -578,8 +578,8 @@ export function mountScene(canvas) {
     mesh(planeGeo, generic({ color: [1, 1, 1], shade: [0.62, 0.7, 0.82], ambient: 0.1, twoSided: true, rim: [0.05, 0.08, 0.04] }), paper).scale.set(0.95, 0.95, 0.95);
 
     // =============== theme + loop ===============
-    let halfW = 3.8;
-    let halfH = 2.8;
+    let halfW = 3.25;
+    let halfH = 2.5;
     let w = 0;
     let h = 0;
     function fit() {
@@ -592,8 +592,8 @@ export function mountScene(canvas) {
         const light = document.documentElement.getAttribute("data-theme") === "light";
         darkGroup.visible = !light;
         lightGroup.visible = light;
-        halfW = light ? 3.9 : 3.8;
-        halfH = light ? 2.9 : 2.8;
+        halfW = light ? 3.5 : 3.25;
+        halfH = light ? 2.7 : 2.5;
         fit();
     };
     const resize = () => {
@@ -638,19 +638,20 @@ export function mountScene(canvas) {
         moonOrbit.rotation.y = t * 0.3;
         moonOrbit.rotation.z = 0.12;
         satOrbit.rotation.y = -t * 0.5;
-        sat.rotation.y = t * 0.6;
         darkGroup.position.y = Math.sin(t * 0.6) * 0.06;
 
         clouds.forEach((c) => {
             c.node.position.x += c.speed * 0.016;
-            if (c.node.position.x > 4.6) c.node.position.x = -4.6;
+            if (c.node.position.x > 3.6) c.node.position.x = -3.6;
+            const k = c.base * Math.min(1, Math.max(0, (3.4 - Math.abs(c.node.position.x)) / 0.9));
+            c.node.scale.set(k, k, k);
         });
         balloon.position.y = 0.2 + Math.sin(t * 0.7) * 0.1;
         balloon.rotation.y = t * 0.18;
         balloon.rotation.z = Math.sin(t * 0.5) * 0.03;
         balloon2.position.y = 0.9 + Math.sin(t * 0.55 + 1) * 0.08;
         const a = t * 0.35;
-        paper.position.set(Math.cos(a) * 3.1, -1.1 + Math.sin(a * 2.0) * 0.3, Math.sin(a) * 1.4 + 1.0);
+        paper.position.set(Math.cos(a) * 2.8, -1.1 + Math.sin(a * 2.0) * 0.3, Math.sin(a) * 1.4 + 1.0);
         paper.rotation.y = -a + Math.PI;
         paper.rotation.z = Math.cos(a * 2.0) * 0.2;
 

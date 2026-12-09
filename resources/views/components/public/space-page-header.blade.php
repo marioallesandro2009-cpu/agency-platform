@@ -29,7 +29,7 @@
 
     @if ($art)
         {{-- 3D scene (space objects in dark, sky objects in light); the camera fits it to this box so nothing is cropped. --}}
-        <div class="hidden lg:block absolute right-0 top-0 bottom-0 w-[52%] pointer-events-none" aria-hidden="true">
+        <div class="hidden lg:block absolute -right-[2%] top-0 bottom-0 w-[60%] pointer-events-none" aria-hidden="true">
             <canvas data-scene class="scene-canvas w-full h-full"></canvas>
         </div>
     @endif
