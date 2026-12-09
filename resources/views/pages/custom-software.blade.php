@@ -114,7 +114,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-7">
                     <p data-reveal-load class="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300 mb-6">Jasa Pembuatan Software Custom &amp; Aplikasi</p>
-                    <h1 data-reveal-load class="font-display font-bold text-[2.15rem] sm:text-5xl xl:text-[3.75rem] leading-[1.08] text-white mb-6 [text-wrap:balance]">Pekerjaan Masih Dicatat di Tiga Tempat? Saatnya Software Custom</h1>
+                    <h1 data-reveal-load class="font-display font-bold text-[2.15rem] sm:text-5xl xl:text-[3.75rem] leading-[1.08] text-white mb-6 [text-wrap:balance]">Software Custom untuk Proses yang Tidak Cocok dengan Aplikasi Siap Pakai</h1>
                     <p data-reveal-load style="--d: 120ms" class="text-lg text-white/70 leading-relaxed max-w-2xl mb-9">Kami buatkan sistem dan website yang mengikuti cara kerja perusahaan Anda, bukan sebaliknya.</p>
                     <div data-reveal-load style="--d: 200ms" class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                         <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Sistem Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
@@ -165,7 +165,8 @@
 
     {{-- what can be built, broad on purpose so it doesn't read as reporting only --}}
     <section id="solusi" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
-        <x-public.corp-heading :index="$no['solusi']" label="Solusi" title="Bukan Hanya Laporan. Ini yang Bisa Dibangun untuk Perusahaan Anda" />
+        <x-public.corp-heading :index="$no['solusi']" label="Solusi" title="Area yang Bisa Dibangun, Disesuaikan dengan Proses Anda">
+        <p data-reveal class="text-white/70 max-w-3xl mt-4">Ini gambaran ruang lingkup, bukan paket jadi. Yang dikerjakan ditentukan setelah proses Anda dipetakan.</p></x-public.corp-heading>
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             @foreach ($solutions as $group)
                 <article data-reveal class="flex flex-col rounded-sm border border-white/10 bg-space-deep overflow-hidden">
@@ -343,6 +344,7 @@
                 @endforeach
             </div>
             <p class="mt-5 text-white/80">Bisa ditambah: pelatihan tim dan maintenance bulanan.</p>
+            <p class="mt-2 text-white/80">Pembayaran: DP 50% untuk memulai pengerjaan. Sisanya dilunasi setelah sistem selesai dan siap dipakai.</p>
             <ul class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/20 border border-white/20 text-sm text-white/85">
                 <li class="bg-space-void p-4">Dikerjakan bertahap, tiap tahap bisa Anda periksa</li>
                 <li class="bg-space-void p-4">Kepemilikan kode, data, dan akses ditulis di kontrak</li>

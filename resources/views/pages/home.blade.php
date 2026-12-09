@@ -6,7 +6,7 @@
         ['value' => 'landing_page', 'label' => 'Landing Page'],
         ['value' => 'company_profile', 'label' => 'Company Profile'],
         ['value' => 'ecommerce', 'label' => 'E-commerce'],
-        ['value' => 'sistem_informasi', 'label' => 'Sistem Informasi'],
+        ['value' => 'sistem_informasi', 'label' => 'Website Sistem Informasi'],
     ];
     // Only categories that still have a published package get a price row.
     $priceCategories = collect($priceCategories)->filter(fn ($cat) => $pricingPackages->where('category', $cat['value'])->isNotEmpty())->values()->all();
@@ -280,7 +280,7 @@
                             @foreach ([
                                 'Cara menentukan' => 'Biaya dibahas setelah konsultasi, berdasarkan proses yang ingin dirapikan.',
                                 'Biaya lain' => 'Server dan layanan langganan pihak lain, misalnya layanan AI atau WhatsApp, kami sebut di awal.',
-                                'Pembayaran' => 'DP 50% untuk memulai pengerjaan. Sisanya dilunasi setelah sistem selesai dan siap dipakai.',
+                                'Pembayaran' => 'Software Custom: DP 50% untuk memulai pengerjaan. Sisanya dilunasi setelah sistem selesai dan siap dipakai.',
                             ] as $term => $detail)
                                 <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-6 gap-y-1">
                                     <dt class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 pt-1">{{ $term }}</dt>
@@ -292,7 +292,8 @@
                         </div>
                     </div>
 
-                    <p data-reveal class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 mb-4">Website: harga awal per paket</p>
+                    <p data-reveal class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 mb-2">Website: harga awal per paket</p>
+                    <p data-reveal class="text-sm text-white/70 mb-5 max-w-2xl">Harga ini untuk paket website. Software custom dan AI mengikuti ruang lingkup.</p>
                     <ol class="relative space-y-3 md:space-y-4">
                         @foreach ($priceCategories as $index => $cat)
                             @php

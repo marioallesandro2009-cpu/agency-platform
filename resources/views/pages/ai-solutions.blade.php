@@ -48,7 +48,7 @@
             'task' => 'Membaca dokumen yang masuk, misalnya invoice, lalu mengelompokkannya.',
             'flow' => 'Dokumen yang masuk dibaca dan dikelompokkan, lalu hasilnya diperiksa staf sebelum dipakai.',
             'people' => 'Hasil bacaan tetap diperiksa orang sebelum dipakai. AI membantu pekerjaan membaca, bukan memutuskan.',
-            'connects' => 'Sistem pencatatan yang Anda pakai, selama sistem itu menyediakan API atau impor data. Hal ini diperiksa dulu saat konsultasi.',
+            'connects' => 'Sambungan ke sistem pencatatan yang Anda pakai tidak selalu bisa dilakukan. Kelayakannya diverifikasi per proyek sebelum pengerjaan.',
             'benefit' => 'Dokumen tidak perlu dibaca dan dikelompokkan satu per satu.',
         ],
         [
@@ -82,7 +82,7 @@
         ['question' => 'Apakah jawaban AI selalu benar?', 'answer' => 'Tidak selalu. Karena itu hasilnya diperiksa orang, dan jawaban dari materi internal disertai dokumen asalnya agar bisa dicek.'],
         ['question' => 'Apakah ada biaya selain pembuatan?', 'answer' => 'Bisa ada. Penyedia layanan AI dan WhatsApp dapat mengenakan biaya sesuai pemakaian, terpisah dari biaya pembuatan. Mana yang berlaku dijelaskan sejak awal.'],
         ['question' => 'Apakah chatbot bisa memakai nomor WhatsApp yang sekarang?', 'answer' => 'Chatbot memerlukan akses resmi WhatsApp Business Platform. Syarat nomor yang berlaku diperiksa dulu sebelum pengerjaan.'],
-        ['question' => 'Bisakah AI disambungkan dengan sistem yang sudah kami pakai?', 'answer' => 'Bergantung pada sistem tersebut: apakah menyediakan API atau impor data. Hal ini kami periksa lebih dulu saat konsultasi, sebelum Anda memutuskan.'],
+        ['question' => 'Bisakah AI disambungkan dengan sistem yang sudah kami pakai?', 'answer' => 'Belum tentu. Kelayakan sambungan ke sistem yang Anda pakai diverifikasi per proyek, sebelum Anda memutuskan.'],
     ];
 
     $title = 'Integrasi AI untuk Bisnis: Chatbot dan Dokumen';

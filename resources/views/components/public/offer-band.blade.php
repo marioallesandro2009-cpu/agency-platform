@@ -7,6 +7,7 @@
     'offer' => true,
     'topic' => null,
     'message' => null,
+    'points' => null,
 ])
 
 @php
@@ -26,7 +27,8 @@
         'website' => 'Di Mana Calon Klien Berhenti?',
         'bisnis' => 'Di Mana Waktu Tim Anda Terbuang?',
     ];
-    $reassurances = [
+    // Pages with their own terms (the website page) pass three points of their own.
+    $reassurances = $points ?? [
         'Dikerjakan bertahap, tiap tahap bisa Anda periksa',
         'Kepemilikan kode, data, dan akses ditulis di kontrak',
         'Biaya server dan layanan langganan disebut di awal',

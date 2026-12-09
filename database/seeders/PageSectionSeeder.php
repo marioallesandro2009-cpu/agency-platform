@@ -13,7 +13,7 @@ class PageSectionSeeder extends Seeder
             [
                 "page" => "home",
                 "section_type" => "hero",
-                "title" => "Pekerjaan Masih Manual, Data Tersebar di Mana-Mana?",
+                "title" => "Rapikan Pekerjaan Manual dan Data yang Tersebar dalam Satu Sistem",
                 "subtitle" => "Sistem untuk pesanan, stok, dan laporan. Asisten AI untuk pertanyaan pelanggan dan dokumen. Semuanya dibuat mengikuti cara kerja tim Anda.",
                 "content" => [
                     "eyebrow" => "Software Custom & AI Solution untuk Bisnis",
@@ -50,7 +50,7 @@ class PageSectionSeeder extends Seeder
             [
                 "page" => "home",
                 "section_type" => "portfolio",
-                "title" => "Hasil Karya Kami",
+                "title" => "Proyek Klien dan Contoh Kapabilitas",
                 "subtitle" => "Portfolio",
                 "content" => null,
                 "is_visible" => true,
@@ -68,7 +68,7 @@ class PageSectionSeeder extends Seeder
                         ["title" => "Kepemilikan Jelas", "description" => "Kepemilikan kode, data, dan akses ditulis di kontrak."],
                         ["title" => "Biaya Disebut di Awal", "description" => "Biaya pengerjaan, server, dan layanan langganan dijelaskan sebelum proyek berjalan, tanpa biaya tersembunyi."],
                         ["title" => "Didampingi Setelah Dipakai", "description" => "Kami mendampingi setelah sistem dipakai tim Anda, bukan cuma serah terima."],
-                        ["title" => "Langsung dengan yang Mengerjakan", "description" => "Langsung ngobrol dengan yang mengerjakan project Anda, bukan lewat sales berlapis. Respon chat dalam hitungan jam, bukan hari."],
+                        ["title" => "Langsung dengan yang Mengerjakan", "description" => "Anda berdiskusi langsung dengan orang yang mengerjakan proyeknya, tanpa perantara sales."],
                     ],
                 ],
                 "is_visible" => true,
@@ -120,11 +120,11 @@ class PageSectionSeeder extends Seeder
             [
                 "page" => "home",
                 "section_type" => "cta",
-                "title" => "Mau Membahas Kebutuhan Anda?",
+                "title" => "Ceritakan Proses yang Ingin Dirapikan",
                 "subtitle" => "Mulai Sekarang",
                 "content" => [
-                    "description" => "Ceritakan proses kerja Anda sekitar 20 menit. Konsultasi awal gratis dan tanpa kewajiban, meski akhirnya Anda memutuskan tidak membuat software.",
-                    "cta_text" => "Diskusikan Kebutuhan Anda",
+                    "description" => "Cukup gambaran pekerjaan dan alat yang dipakai sekarang. Kami bantu menilai apakah software custom memang Anda perlukan.",
+                    "cta_text" => "Diskusikan Kebutuhan Sistem",
                     "cta_url" => "/konsultasi",
                 ],
                 "is_visible" => true,
