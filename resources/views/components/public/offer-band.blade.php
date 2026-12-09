@@ -62,9 +62,11 @@
         </div>
     @endif
 
+    @if (count($reassurances))
     <ul class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/15 border border-white/15 text-sm text-white/80">
         @foreach ($reassurances as $reassurance)
             <li class="bg-space-void p-4">{{ $reassurance }}</li>
         @endforeach
     </ul>
+    @endif
 </section>

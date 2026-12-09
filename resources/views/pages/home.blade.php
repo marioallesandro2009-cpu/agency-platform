@@ -169,6 +169,7 @@
                         :label="$portfolioSection['subtitle'] ?? 'Portfolio'"
                         :title="$portfolioSection['title'] ?? 'Hasil Karya Kami'"
                     />
+                    <p data-reveal class="text-white/70 mb-6 max-w-2xl">Proyek klien dan contoh kapabilitas buatan kami. Contoh kapabilitas adalah proyek pribadi, bukan proyek klien.</p>
                     <div data-reveal data-reveal-delay="100" class="w-full flex flex-col sm:flex-row gap-2.5">
                         @foreach ($portfolioProjects as $project)
                             <{{ $project->live_url ? 'a' : 'div' }} @if ($project->live_url) href="{{ $project->live_url }}" target="_blank" rel="noopener" aria-label="Kunjungi {{ $project->name }}" @endif class="gallery-panel relative overflow-hidden rounded-2xl block h-64 sm:h-[480px] bg-space-panel ring-1 ring-white/10">
@@ -270,7 +271,6 @@
                         <dl class="space-y-5">
                             @foreach ([
                                 'Cara menentukan' => 'Biaya dibahas setelah konsultasi, berdasarkan proses yang ingin dirapikan.',
-                                'Biaya lain' => 'Server dan layanan langganan pihak lain, misalnya layanan AI atau WhatsApp, kami sebut di awal.',
                                 'Pembayaran' => 'Semua proyek: DP 50% untuk memulai pengerjaan. Sisanya dilunasi setelah selesai dan siap dipakai.',
                             ] as $term => $detail)
                                 <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-6 gap-y-1">
@@ -284,7 +284,7 @@
                     </div>
 
                     <p data-reveal class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 mb-2">Website: harga awal per paket</p>
-                    <p data-reveal class="text-sm text-white/70 mb-5 max-w-2xl">Harga ini untuk paket website. Software custom dan AI mengikuti ruang lingkup.</p>
+                    <p data-reveal class="text-sm text-white/70 mb-5 max-w-2xl">Butuh website saja? Ini harga awal per paket Landing Page, Company Profile, dan Sistem Informasi. Software custom dan AI mengikuti ruang lingkup. <a href="/jasa-website" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">Lihat layanan website</a>.</p>
                     <ol class="relative space-y-3 md:space-y-4">
                         @foreach ($priceCategories as $index => $cat)
                             @php

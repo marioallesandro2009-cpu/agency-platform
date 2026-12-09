@@ -19,4 +19,4 @@
     </section>
 @endif
 
-<x-public.offer-band pains="bisnis" />
+<x-public.offer-band pains="bisnis" :points="[]" />
