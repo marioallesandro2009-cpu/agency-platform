@@ -11,5 +11,7 @@
     <symbol id="i-money" viewBox="0 0 24 24"><path d="M3 7h18v11H3zM12 15a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.500-2h7L17 8h3v11H4zM12 16.500a3.500 3.500 0 100-7 3.500 3.500 0 000 7z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2"/></symbol>
     <symbol id="i-clip" viewBox="0 0 24 24"><path d="M19 11l-7.500 7.500a4.500 4.500 0 01-6.400-6.400L13 4.200a3 3 0 014.200 4.200l-7.800 7.800a1.500 1.500 0 01-2.100-2.100l7.100-7.100"/></symbol>
 </svg>

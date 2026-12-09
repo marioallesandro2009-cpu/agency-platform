@@ -12,7 +12,7 @@ class SoftwareExample extends Model
     public const SECTION = "content";
 
     /** Illustrations available in partials/public/concept-mockup. */
-    public const MOCKUPS = ["training", "chat", "content", "stock", "orders", "approval"];
+    public const MOCKUPS = ["training", "chat", "content", "stock", "orders", "approval", "exam"];
 
     protected $fillable = [
         "title", "slug", "category", "keyword", "seo_title", "seo_description", "card_summary", "about",
