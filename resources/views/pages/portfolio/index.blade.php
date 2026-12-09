@@ -23,7 +23,7 @@
         eyebrow="Portfolio"
         code="WRK"
         title="Proyek dan Contoh Kapabilitas"
-        subtitle="Proyek klien dan contoh kapabilitas. Klik Kunjungi untuk membuka situsnya."
+        subtitle="Klik Kunjungi untuk membuka situsnya."
     >
         <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-white/45">
             <span class="text-brand-400">{{ $pad($projects->count()) }}</span> proyek
@@ -108,7 +108,7 @@
             <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
             <p class="relative font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400 mb-5">[ &rarr; ] Proyek berikutnya</p>
             <h2 class="relative font-display font-semibold text-3xl md:text-5xl text-white tracking-tight mb-5 [text-wrap:balance]">Punya Kebutuhan Sistem yang Serupa?</h2>
-            <p class="relative text-white/60 mb-10">Setiap bisnis memiliki proses kerja yang berbeda. Ceritakan kebutuhan Anda, dan kami akan membantu mengidentifikasi solusi sistem yang paling sesuai.</p>
+            <p class="relative text-white/60 mb-10">Ceritakan kebutuhan Anda, kami bantu cari solusinya.</p>
             <a href="{{ \App\Support\WhatsApp::url(\App\Support\WhatsApp::PORTFOLIO) }}" target="_blank" rel="noopener" class="relative btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Sistem <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
