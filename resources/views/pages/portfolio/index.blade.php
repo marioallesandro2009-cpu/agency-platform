@@ -21,6 +21,7 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Portofolio']]"
         eyebrow="Portfolio"
+        art="telescope"
         code="WRK"
         title="Proyek dan Contoh Kapabilitas"
         subtitle="Klik Kunjungi untuk membuka situsnya."

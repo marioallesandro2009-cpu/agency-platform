@@ -43,6 +43,7 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Harga Paket']]"
         eyebrow="Harga"
+        art="planets"
         code="$$"
         :title="'Harga Paket Jasa Pembuatan Website ' . $websiteName"
         subtitle="Harga akhir menyesuaikan halaman, fitur, dan integrasi."

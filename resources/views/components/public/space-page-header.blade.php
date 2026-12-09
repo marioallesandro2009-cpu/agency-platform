@@ -11,6 +11,7 @@
     'title',
     'subtitle' => '',
     'breadcrumbItems' => null,
+    'art' => null, // partials/public/space/<art>.blade.php, shown on wide screens only
 ])
 
 <section class="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-24 border-b border-white/10">
@@ -25,6 +26,12 @@
         @endfor
     </div>
     <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle at 85% 50%, rgb(var(--lime-400) / 0.10), transparent 45%), radial-gradient(ellipse 50% 60% at 60% 0%, rgb(124 92 255 / 0.10), transparent 70%);"></div>
+
+    @if ($art)
+        <div class="hidden lg:block absolute right-[4%] top-1/2 -translate-y-[40%] w-[260px] xl:w-[280px] pointer-events-none" aria-hidden="true">
+            @include('partials.public.space.' . $art)
+        </div>
+    @endif
 
     <div class="relative max-w-[1440px] mx-auto px-4 md:px-8">
         @if ($breadcrumbItems)

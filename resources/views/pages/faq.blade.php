@@ -20,6 +20,7 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'FAQ']]"
         eyebrow="FAQ"
+        art="beacon"
         code="???"
         title="Pertanyaan yang Sering Diajukan"
         subtitle="Jawaban singkat untuk pertanyaan umum."
