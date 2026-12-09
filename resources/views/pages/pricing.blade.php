@@ -45,7 +45,7 @@
         eyebrow="Harga"
         code="$$"
         :title="'Harga Paket Jasa Pembuatan Website ' . $websiteName"
-        subtitle="Pilih kategori dan tier sesuai kebutuhan. Harga akhir dapat menyesuaikan kebutuhan, jumlah halaman, fitur, integrasi, dan kompleksitas project."
+        subtitle="Harga akhir menyesuaikan halaman, fitur, dan integrasi."
     />
 
     <section class="py-16 md:py-24">
@@ -233,7 +233,7 @@
                                 @endforeach
                             </div>
                             <p class="text-xs text-white/45">
-                                Sudah termasuk domain + hosting tahun pertama pada harga paket di atas. Renewal berlaku mulai tahun kedua.
+                                Domain dan hosting tahun pertama sudah termasuk. Renewal mulai tahun kedua.
                             </p>
                         </div>
                     @else
@@ -248,10 +248,7 @@
         <section class="py-16 md:py-24 border-t border-white/10">
             <div class="max-w-[1440px] mx-auto px-4 md:px-8">
                 <x-public.space-heading index="02" label="Maintenance" title="Paket Maintenance Lanjutan">
-                    <p class="mt-5 text-white/55 max-w-2xl leading-relaxed">
-                        Setelah masa maintenance gratis habis, pilih paket lanjutan sesuai kebutuhan Anda — atau tetap tanpa
-                        paket, dengan garansi bug sesuai ketentuan paket yang Anda pilih tetap berlaku.
-                    </p>
+                    <p class="mt-5 text-white/55 max-w-2xl leading-relaxed">Opsional. Garansi bug tetap berlaku tanpa paket ini.</p>
                 </x-public.space-heading>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -328,10 +325,6 @@
                     @endforeach
                 </div>
 
-                <p class="text-xs text-white/40 max-w-2xl mt-8">
-                    Paket maintenance opsional. Website Anda tetap mendapat garansi bug sesuai ketentuan paket yang
-                    dipilih, meski tanpa paket maintenance lanjutan.
-                </p>
             </div>
         </section>
     @endif
@@ -339,18 +332,12 @@
     <div class="max-w-[1440px] mx-auto px-4 md:px-8 pb-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8 flex flex-col justify-between gap-6">
-                <p class="font-display text-xl text-white leading-snug">Butuh scope di luar paket ini? Kami terbuka untuk project custom.</p>
+                <p class="font-display text-xl text-white leading-snug">Butuh di luar paket ini? Bisa custom.</p>
                 <a href="{{ \App\Support\WhatsApp::url(\App\Support\WhatsApp::PRICING) }}" target="_blank" rel="noopener" class="btn-space btn-space--pill self-start">Konsultasikan kebutuhan <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
             </div>
             <div class="lg:col-span-7 rounded-2xl border border-white/10 p-6 md:p-8">
                 <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40 mb-4">Catatan biaya</p>
-                <p class="text-sm text-white/55 leading-relaxed">
-                    Biaya transaksi payment gateway, kuota API pihak ketiga (ongkir, notifikasi WhatsApp), dan
-                    langganan layanan eksternal ditanggung terpisah oleh klien sesuai pemakaian aktual. Setup dan
-                    pengelolaan domain &amp; hosting kami tangani penuh — Anda tidak perlu membuat akun atau mengelola
-                    panel sendiri, dan domain tetap terdaftar atas nama Anda (WHOIS Anda). Domain &amp; hosting dapat
-                    diperpanjang tahunan sesuai harga berlaku saat itu.
-                </p>
+                <p class="text-sm text-white/55 leading-relaxed">Biaya payment gateway, API pihak ketiga, dan langganan layanan eksternal ditanggung klien sesuai pemakaian. Domain tetap atas nama Anda.</p>
             </div>
         </div>
     </div>
