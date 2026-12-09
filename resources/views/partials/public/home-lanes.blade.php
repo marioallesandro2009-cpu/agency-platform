@@ -16,6 +16,7 @@
             'built' => ['Sistem pesanan, stok, dan laporan', 'Portal klien dan mitra', 'Dashboard pemantauan operasional', 'Sambungan antar sistem yang sudah dipakai'],
             'cta' => 'Diskusikan Kebutuhan Sistem Anda',
             'message' => \App\Support\WhatsApp::SOFTWARE,
+            'detail' => '/jasa-software-custom',
         ],
         [
             'no' => '02',
@@ -27,6 +28,7 @@
             'built' => ['Chatbot WhatsApp dengan serah-terima ke staf', 'Pembacaan dan pengelompokan dokumen', 'Asisten pencarian materi internal'],
             'cta' => 'Konsultasikan Solusi AI Anda',
             'message' => \App\Support\WhatsApp::AI,
+            'detail' => '/solusi-ai',
         ],
     ];
     // Presented as examples: every business has its own version of these problems.
@@ -62,7 +64,7 @@
 
             <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-3">
                 <a href="{{ \App\Support\WhatsApp::url($lane['message']) }}" target="_blank" rel="noopener" class="btn-space btn-space--pill">{{ $lane['cta'] }} <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
-                <a href="/jasa-software-custom" class="text-brand-300 hover:text-brand-200 font-mono text-xs uppercase tracking-[0.14em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded">Lihat detail layanan &rarr;</a>
+                <a href="{{ $lane['detail'] }}" class="text-brand-300 hover:text-brand-200 font-mono text-xs uppercase tracking-[0.14em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded">Lihat detail layanan &rarr;</a>
             </div>
         </article>
     @endforeach

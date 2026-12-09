@@ -46,7 +46,7 @@ class NavbarTest extends TestCase
 
         $this->assertStringNotContainsString("Jasa &amp; Layanan", $header);
         $this->assertStringContainsString("Solusi", $header);
-        $this->assertStringContainsString('href="/jasa-software-custom#solusi"', $header);
+        $this->assertStringContainsString('href="/solusi-ai"', $header);
         $this->assertSame(1, preg_match('#Software Custom.*Solusi AI.*Website.*Website UMKM#s', $header));
         // The software service is the first link, not repeated again under the website group.
         $this->assertStringNotContainsString("Software Custom &amp; AI Solution", $header);
