@@ -28,7 +28,6 @@
     $statSize = ['text-6xl md:text-8xl', 'text-4xl md:text-5xl', 'text-5xl md:text-7xl', 'text-4xl md:text-6xl'];
     $statDrift = ['md:-translate-y-10', 'md:translate-y-12', 'md:-translate-y-4', 'md:translate-y-16'];
 
-    $tickerWords = ['Terpercaya', 'Cepat', 'Profesional', 'Transparan', 'Kolaboratif'];
 @endphp
 
 <x-layouts.public
@@ -149,18 +148,6 @@
                 </div>
             </div>
 
-            <div class="about-ticker mt-16 md:mt-20" aria-hidden="true">
-                <div class="about-ticker__track">
-                    @for ($n = 0; $n < 2; $n++)
-                        <span class="flex items-center">
-                            @foreach (array_merge($tickerWords, $tickerWords) as $word)
-                                <span class="about-ticker__word">{{ $word }}</span>
-                                <span class="about-ticker__sep">&#10022;</span>
-                            @endforeach
-                        </span>
-                    @endfor
-                </div>
-            </div>
         </section>
     @endif
 
@@ -262,7 +249,7 @@
     <div class="pt-24 md:pt-32">
         <x-public.contact-cta
             title="Mau Mulai dari Diskusi Kebutuhan?"
-            description="Ceritakan proses kerja Anda, kami bantu menilai solusi yang cocok. Konsultasi awal gratis dan tanpa kewajiban."
+            description="Ceritakan proses kerja Anda. Konsultasi awal gratis."
         />
     </div>
 </x-layouts.public>
