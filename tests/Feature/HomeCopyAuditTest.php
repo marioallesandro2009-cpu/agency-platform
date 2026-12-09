@@ -79,7 +79,7 @@ class HomeCopyAuditTest extends TestCase
 
         $this->get("/jasa-website")
             ->assertOk()
-            ->assertSee("Posisi di hasil pencarian tidak bisa dijanjikan.")
+            ->assertSee("Posisi tidak bisa dijanjikan.")
             ->assertDontSee("lebih cepat dibanding media sosial saja");
 
         $this->get("/portfolio")
