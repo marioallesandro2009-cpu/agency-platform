@@ -61,6 +61,23 @@ class SoftwareFaqTest extends TestCase
         $this->assertSame("Jawaban admin", $edited->fresh()->answer);
     }
 
+    public function test_ambiguous_website_questions_say_website_and_admin_edits_stay(): void
+    {
+        Faq::query()->delete();
+        $run = fn () => (require database_path("migrations/2026_12_09_000000_name_website_in_website_faqs.php"))->up();
+        $revisi = Faq::create(["question" => "Apakah revisi desain dibatasi?", "answer" => "x", "category" => "process", "order" => 1, "is_published" => true]);
+        $domain = Faq::create(["question" => "Apakah harga sudah termasuk domain dan hosting?", "answer" => "x", "category" => "pricing", "order" => 2, "is_published" => true]);
+        $edited = Faq::create(["question" => "Apakah revisi desain dibatasi? (admin)", "answer" => "x", "category" => "process", "order" => 3, "is_published" => true]);
+
+        $run();
+        $run();
+
+        $this->assertSame("Apakah revisi desain website dibatasi?", $revisi->fresh()->question);
+        $this->assertSame("Apakah harga paket website sudah termasuk domain dan hosting?", $domain->fresh()->question);
+        $this->assertSame("Apakah revisi desain dibatasi? (admin)", $edited->fresh()->question);
+        $this->assertSame(3, Faq::count());
+    }
+
     public function test_home_shows_six_questions_and_links_to_the_rest(): void
     {
         PageSection::updateOrCreate(["page" => "home", "section_type" => "faq"], [
