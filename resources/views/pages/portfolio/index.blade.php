@@ -21,7 +21,7 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Portofolio']]"
         eyebrow="Portfolio"
-        art="telescope"
+        art="nebula-carina"
         code="WRK"
         title="Proyek dan Contoh Kapabilitas"
         subtitle="Klik Kunjungi untuk membuka situsnya."
@@ -31,7 +31,7 @@
         </p>
     </x-public.space-page-header>
 
-    <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-16 md:py-24">
+    <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-10 md:py-14">
         @if ($projects->isEmpty())
             <div class="rounded-2xl border border-dashed border-white/15 text-center py-20 px-6">
                 <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">Belum ada proyek portfolio yang dipublikasikan.</p>
@@ -104,7 +104,7 @@
 
     <x-public.offer-band :message="\App\Support\WhatsApp::PORTFOLIO" />
 
-    <section class="max-w-[1440px] mx-auto px-4 md:px-8 pb-24 md:pb-32">
+    <section class="max-w-[1440px] mx-auto px-4 md:px-8 pb-12 md:pb-16">
         <div data-reveal class="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-space-deep px-6 py-14 md:px-14 md:py-20 text-center">
             <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
             <p class="relative font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400 mb-5">[ &rarr; ] Proyek berikutnya</p>

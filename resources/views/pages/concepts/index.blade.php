@@ -10,7 +10,6 @@
 
 <x-layouts.public
     theme="space"
-    accent="blue"
     :seo-title="$page->content['seo_title'] ?? $page->title"
     :seo-description="$page->content['seo_description'] ?? $page->subtitle"
 >
@@ -48,9 +47,10 @@
         @foreach ($groups as $category => $items)
             <div id="{{ \Illuminate\Support\Str::slug($category) }}" class="scroll-mt-24 mb-14 last:mb-0">
                 <h2 class="font-display font-bold text-2xl text-white border-t-2 border-brand-400 pt-4 mb-5">{{ $category }}</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                @php $spans = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7']; @endphp
+                <div class="grid grid-cols-1 md:grid-cols-12 pt-px pl-px">
                     @foreach ($items as $example)
-                        @include('pages.concepts.card', ['isTop' => $example->is($examples->first())])
+                        @include('pages.concepts.card', ['isTop' => $example->is($examples->first()), 'span' => $spans[$loop->index % 4]])
                     @endforeach
                 </div>
             </div>

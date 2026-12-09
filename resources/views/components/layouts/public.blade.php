@@ -78,6 +78,9 @@
     </head>
     <body class="font-sans antialiased {{ $space ? 'theme-space bg-space-void' : '' }} {{ $accentClass }}">
         <div class="min-h-screen flex flex-col {{ $space ? 'theme-space bg-space-void text-white' : 'bg-white' }} {{ $accentClass }}">
+            @if ($space)
+                <div class="sky-light" aria-hidden="true"><span class="sky-light__sun"></span><span class="sky-cloud sky-cloud--1"></span><span class="sky-cloud sky-cloud--2"></span><span class="sky-cloud sky-cloud--3"></span><span class="sky-cloud sky-cloud--4"></span></div>
+            @endif
             @if ($space && ! $accentClass)
                 <canvas class="fixed inset-0 z-0 w-full h-full pointer-events-none" data-starfield aria-hidden="true"></canvas>
             @endif

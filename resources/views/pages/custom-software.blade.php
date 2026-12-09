@@ -93,7 +93,9 @@
                     </div>
                 </div>
                 <div data-reveal-load style="--d: 160ms" class="lg:col-span-5 max-w-md mx-auto w-full">
-                    @include('partials.public.space.orbit')
+                    <div class="hud-frame relative p-2">
+                    <img src="/images/space/earth-iss.webp" alt="Bumi dilihat dari orbit" width="700" height="466" fetchpriority="high" class="w-full h-auto rounded-lg object-cover">
+                </div>
                 </div>
             </div>
         </div>
@@ -102,9 +104,10 @@
     {{-- Problem --}}
     <section class="max-w-[1320px] mx-auto px-4 md:px-8 pt-12 md:pt-16">
         <x-public.corp-heading label="Masalah" title="Kerja Mulai Terasa Ribet?" />
-        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        @php $painSpan = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7']; @endphp
+        <ul class="grid grid-cols-1 md:grid-cols-12 pt-px pl-px">
             @foreach ($pains as $pain)
-                <li data-reveal class="rounded-sm border border-white/15 bg-space-deep p-5">
+                <li data-reveal class="border border-white/15 -mt-px -ml-px {{ $painSpan[$loop->index % 4] }} {{ $loop->first ? 'bg-brand-400/10' : 'bg-space-deep' }} p-6 md:p-8">
                     <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg>
                     <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
                     <p class="text-sm text-white/65 leading-relaxed">{{ $pain['text'] }}</p>
@@ -116,9 +119,10 @@
     {{-- What we build, with AI as one of the options --}}
     <section id="solusi" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
         <x-public.corp-heading :index="$no['solusi']" label="Solusi" title="Yang Bisa Kami Buat" />
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        @php $solSpan = ['md:col-span-5', 'md:col-span-7', 'md:col-span-7', 'md:col-span-5']; @endphp
+        <div class="grid grid-cols-1 md:grid-cols-12 pt-px pl-px">
             @foreach ($solutions as $group)
-                <article data-reveal class="rounded-sm border border-white/10 bg-space-deep p-5">
+                <article data-reveal class="border border-white/15 -mt-px -ml-px {{ $solSpan[$loop->index % 4] }} bg-space-deep p-6 md:p-8">
                     <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $group['icon'] }}"/></svg>
                     <h3 class="font-display font-bold text-xl leading-snug text-white mb-2">{{ $group['name'] }}</h3>
                     <p class="text-sm text-white/75 leading-relaxed">{{ $group['text'] }}</p>
@@ -146,9 +150,10 @@
             @if ($conceptsAreDraft)
                 <p class="mb-5 text-sm font-semibold text-brand-300" role="status">Draf: bagian ini hanya terlihat oleh admin.</p>
             @endif
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            @php $conSpan = ['md:col-span-4', 'md:col-span-8', 'md:col-span-8', 'md:col-span-4', 'md:col-span-6', 'md:col-span-6']; @endphp
+            <div class="grid grid-cols-1 md:grid-cols-12 pt-px pl-px">
                 @foreach ($concepts as $concept)
-                    <article class="flex flex-col rounded-sm border border-white/15 bg-space-deep p-5 hover:border-brand-400">
+                    <article class="flex flex-col border border-white/15 -mt-px -ml-px {{ $conSpan[$loop->index % 6] }} bg-space-deep p-6 md:p-8 hover:bg-brand-400/10 transition-colors">
                         <a href="{{ route('software-examples.show', $concept) }}" class="block mb-4">
                             <span class="block font-mono text-[11px] uppercase tracking-[0.1em] text-brand-300 mb-2">{{ $concept->category }}</span>
                             <span class="block font-display font-bold text-lg leading-snug text-white mb-2">{{ $concept->title }}</span>

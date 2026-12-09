@@ -14,7 +14,7 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Jasa Website']]"
         eyebrow="Jasa Website"
-        art="rocket"
+        art="nebula-carina"
         code="SVC"
         title="Jasa Website Profesional"
         subtitle="Dari company profile sampai website yang tersambung dengan cara kerja perusahaan."
@@ -26,7 +26,7 @@
     </x-public.space-page-header>
 
     {{-- Service index: big rows, outlined numeral, image peeks in on hover --}}
-    <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-24 md:py-32">
+    <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-12 md:py-16">
         <x-public.space-heading index="01" label="Layanan" title="Layanan Website dan Sistem Kami" />
         <div class="border-t border-white/10">
             @foreach ($services as $index => $service)
@@ -62,7 +62,7 @@
     </section>
 
     {{-- Why a website --}}
-    <section class="relative py-24 md:py-32 overflow-hidden border-y border-white/10">
+    <section class="relative py-12 md:py-16 overflow-hidden border-y border-white/10">
         <div class="orbits absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
             @for ($n = 1; $n <= 6; $n++)
                 <span class="orbit" style="--i: {{ $n }}"></span>
@@ -89,12 +89,12 @@
     </section>
 
     @if ($portfolioProjects->isNotEmpty())
-        <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-24 md:py-32">
+        <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-12 md:py-16">
             <x-public.space-heading index="03" label="Portfolio" title="Contoh Hasil Kerja Kami" />
             {{-- Uneven film-strip: first project large, the rest smaller and
                  dropped lower, each with its own frame shape. --}}
             @php
-                $stripSpan = ['lg:col-span-6', 'lg:col-span-3 lg:mt-24', 'lg:col-span-3 lg:mt-48'];
+                $stripSpan = ['lg:col-span-6', 'lg:col-span-3 lg:mt-10', 'lg:col-span-3 lg:mt-20'];
                 $stripShape = ['aspect-[4/3]', 'aspect-[3/4]', 'aspect-square'];
             @endphp
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 items-start">
@@ -120,7 +120,7 @@
 
     @if ($pricingPackages->isNotEmpty())
         @php $maxPkgPrice = $pricingPackages->pluck('price')->filter()->max() ?: 1; @endphp
-        <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-24 md:py-32">
+        <section class="max-w-[1440px] mx-auto px-4 md:px-8 py-12 md:py-16">
             <x-public.space-heading index="04" label="Investasi" title="Estimasi Harga" />
             {{-- Price ladder (same idea as the Home teaser): each package is a
                  step with a light-beam bar sized to its price. --}}
@@ -165,7 +165,7 @@
         :points="['DP 50%, sisanya setelah website siap tayang', 'Domain dan hosting tahun pertama sudah termasuk', 'Garansi bug 30 hari setelah serah terima (Landing Page dan Company Profile)']"
     />
 
-    <section class="max-w-[1440px] mx-auto px-4 md:px-8 pb-24 md:pb-32">
+    <section class="max-w-[1440px] mx-auto px-4 md:px-8 pb-12 md:pb-16">
         <div data-reveal class="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-space-deep px-6 py-14 md:px-14 md:py-20 text-center">
             <div class="absolute inset-0 bg-glow-drift pointer-events-none" aria-hidden="true"></div>
             <p class="relative font-mono text-[10px] uppercase tracking-[0.25em] text-brand-400 mb-5">[ 05 ] &mdash; Mulai</p>

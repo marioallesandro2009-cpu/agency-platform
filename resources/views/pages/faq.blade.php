@@ -20,7 +20,7 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'FAQ']]"
         eyebrow="FAQ"
-        art="beacon"
+        art="pillars"
         code="???"
         title="Pertanyaan yang Sering Diajukan"
         subtitle="Jawaban singkat untuk pertanyaan umum."
@@ -28,7 +28,7 @@
 
     {{-- Search + category filter run client-side (blade-app.js initFaqFilter);
          every answer is in the HTML for SEO and no-JS visitors. --}}
-    <section data-faq-filter class="max-w-[1440px] mx-auto px-4 md:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+    <section data-faq-filter class="max-w-[1440px] mx-auto px-4 md:px-8 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         <aside class="lg:col-span-4">
             <div class="lg:sticky lg:top-28 space-y-8">
                 <div>

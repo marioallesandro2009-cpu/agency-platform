@@ -64,7 +64,7 @@
                 <div class="planet-bg z-0" data-planet aria-hidden="true"></div>
                 <div class="space-hero__scrim absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
 
-                <div class="relative z-10 flex-1 flex items-end max-w-[1440px] w-full mx-auto px-4 md:px-8 pt-24 md:pt-32 pb-24 md:pb-32">
+                <div class="relative z-10 flex-1 flex items-end max-w-[1440px] w-full mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-12 md:pb-16">
                     <div class="max-w-4xl">
                         {{-- Words rise in on load (pure CSS, data-split="load"); the final
                              word is the serif-italic accent. --}}
@@ -121,7 +121,7 @@
 
         {{-- About --}}
         @if ($type === 'about' && $about)
-            <section class="py-24 md:py-36 overflow-hidden">
+            <section class="py-12 md:py-20 overflow-hidden">
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 lg:items-center gap-8 lg:gap-0">
                         <div data-reveal="right" class="lg:col-start-6 lg:col-span-7 lg:row-start-1 relative z-10 rounded-2xl border border-white/10 bg-space-deep/70 p-8 md:p-12 mx-4 lg:mx-0 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
@@ -162,7 +162,7 @@
 
         {{-- Portfolio --}}
         @if ($type === 'portfolio' && $portfolioProjects->isNotEmpty())
-            <section class="relative py-24 md:py-32">
+            <section class="relative py-12 md:py-16">
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8">
                     <x-public.space-heading
                         :index="$sectionNumber('portfolio')"
@@ -170,7 +170,7 @@
                         :title="$portfolioSection['title'] ?? 'Hasil Karya Kami'"
                     />
                     <p data-reveal class="text-white/70 mb-6 max-w-2xl">Contoh kapabilitas adalah proyek pribadi, bukan proyek klien.</p>
-                    <div data-reveal data-reveal-delay="100" class="w-full flex flex-col sm:flex-row gap-2.5">
+                    <div data-reveal data-reveal-delay="100" class="w-full flex flex-col sm:flex-row gap-px">
                         @foreach ($portfolioProjects as $project)
                             <{{ $project->live_url ? 'a' : 'div' }} @if ($project->live_url) href="{{ $project->live_url }}" target="_blank" rel="noopener" aria-label="Kunjungi {{ $project->name }}" @endif class="gallery-panel relative overflow-hidden rounded-2xl block h-64 sm:h-[480px] bg-space-panel ring-1 ring-white/10">
                                 @if ($project->thumbnail)
@@ -200,7 +200,7 @@
             @php
                 $whyItems = array_values($whyUs['items'] ?? []);
             @endphp
-            <section class="relative py-24 md:py-32">
+            <section class="relative py-12 md:py-16">
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
                     <div class="lg:col-span-5">
                         <div class="lg:sticky lg:top-28">
@@ -225,7 +225,7 @@
 
         {{-- Process: orbit rings --}}
         @if ($type === 'process' && $process)
-            <section id="proses-kerja" class="relative py-24 md:py-36 overflow-hidden scroll-mt-16">
+            <section id="proses-kerja" class="relative py-12 md:py-20 overflow-hidden scroll-mt-16">
                 <div class="relative max-w-[1440px] mx-auto px-4 md:px-8">
                     <x-public.space-heading :index="$sectionNumber('process')" :label="$process['subtitle'] ?? ''" :title="$process['title'] ?? ''" center />
                     <div class="relative">
@@ -255,7 +255,7 @@
             @php
                 $maxCheapest = max(array_filter($cheapestByCategory) ?: [1]);
             @endphp
-            <section class="relative py-24 md:py-32 overflow-hidden">
+            <section class="relative py-12 md:py-16 overflow-hidden">
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8">
                     <x-public.space-heading :index="$sectionNumber('pricing')" :label="$pricingSection['subtitle'] ?? 'Investasi'" :title="$pricingSection['title'] ?? 'Biaya dan Harga Awal'" />
 
@@ -317,7 +317,7 @@
                 $otherQuotes = $testimonials->slice(1)->values();
                 $tilts = [''];
             @endphp
-            <section class="relative max-w-[1440px] mx-auto px-4 md:px-8 py-24 md:py-32 overflow-hidden">
+            <section class="relative max-w-[1440px] mx-auto px-4 md:px-8 py-12 md:py-16 overflow-hidden">
                 <x-public.space-heading
                     :index="$sectionNumber('testimonials')"
                     :label="$testimonialsSection['subtitle'] ?? 'Testimoni'"
@@ -347,7 +347,7 @@
                     <div class="lg:col-span-5 space-y-6 lg:space-y-0">
                         @foreach ($otherQuotes as $i => $t)
                             <div data-reveal data-reveal-delay="{{ ($i + 1) * 120 }}">
-                            <figure class="relative rounded-2xl border border-white/10 bg-space-deep/80 p-6 md:p-7 {{ $i === 0 ? 'lg:mt-24' : '' }}">
+                            <figure class="relative rounded-2xl border border-white/10 bg-space-deep/80 p-6 md:p-7 {{ $i === 0 ? 'lg:mt-10' : '' }}">
                                 <div class="flex items-center justify-between mb-4">
                                     <span></span>
                                     <span class="font-mono text-xs text-white/70" aria-label="Rating {{ $t->rating }} dari 5">{{ str_repeat('★', (int) $t->rating) }}</span>
@@ -367,7 +367,7 @@
 
         {{-- FAQ --}}
         @if ($type === 'faq')
-            <section class="py-24 md:py-32">
+            <section class="py-12 md:py-16">
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
                     <div class="lg:col-span-5">
                         <x-public.space-heading
@@ -401,7 +401,7 @@
 
         {{-- Blog --}}
         @if ($type === 'blog' && $latestPosts->isNotEmpty())
-            <section class="py-24 md:py-32">
+            <section class="py-12 md:py-16">
                 <div class="max-w-[1440px] mx-auto px-4 md:px-8">
                     <x-public.space-heading
                         :index="$sectionNumber('blog')"

@@ -43,13 +43,13 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Harga Paket']]"
         eyebrow="Harga"
-        art="planets"
+        art="earth-iss"
         code="$$"
         :title="'Harga Paket Jasa Pembuatan Website ' . $websiteName"
         subtitle="Harga akhir menyesuaikan halaman, fitur, dan integrasi."
     />
 
-    <section class="py-16 md:py-24">
+    <section class="py-10 md:py-14">
         <div class="max-w-[1440px] mx-auto px-4 md:px-8">
             <div class="flex flex-wrap items-center gap-2 mb-14" role="tablist" aria-label="Kategori paket">
                 <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.25em] text-white/40 mr-3">Kategori &rarr;</span>
@@ -246,7 +246,7 @@
     </section>
 
     @if ($maintenancePlans->isNotEmpty())
-        <section class="py-16 md:py-24 border-t border-white/10">
+        <section class="py-10 md:py-14 border-t border-white/10">
             <div class="max-w-[1440px] mx-auto px-4 md:px-8">
                 <x-public.space-heading index="02" label="Maintenance" title="Paket Maintenance Lanjutan">
                     <p class="mt-5 text-white/55 max-w-2xl leading-relaxed">Opsional. Garansi bug tetap berlaku tanpa paket ini.</p>

@@ -52,7 +52,7 @@ class SoftwareAuditCopyTest extends TestCase
             ->assertSee("Fitur AI")
             ->assertSee("Kami bantu cek apakah software custom yang Anda butuhkan.")
             ->assertSee("Diskusikan Kebutuhan Sistem")
-            ->assertSee("Bisnis Anda di tengah", false)
+            ->assertSee("Bumi dilihat dari orbit", false)
             ->getContent();
 
         $this->assertStringContainsString("wa.me/628111222333?text=" . rawurlencode(\App\Support\WhatsApp::SOFTWARE), $html);

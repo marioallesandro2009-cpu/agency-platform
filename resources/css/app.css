@@ -1457,3 +1457,88 @@ html .theme-space.theme-blue .force-dark {
     font-weight: 700;
     letter-spacing: -0.01em;
 }
+
+/* ------------------------------------------------------------------
+ * Light mode sky: a morning sky with a sun and slow clouds sits under the
+ * page (fixed, behind content). Hidden in dark mode, where the starfield
+ * is the sky. Clouds are plain CSS shapes that drift sideways.
+ * ---------------------------------------------------------------- */
+.sky-light {
+    display: none;
+}
+html[data-theme="light"] .sky-light {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 88% 8%, rgb(255 244 196 / 0.95) 0, rgb(255 226 140 / 0.55) 7%, rgb(255 226 140 / 0) 26%),
+        linear-gradient(180deg, #cde7f7 0%, #e4f0f5 38%, rgb(244 243 237) 78%);
+}
+.sky-light__sun {
+    position: absolute;
+    top: 4.5%;
+    right: 9%;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #fffbe0, #ffd861 70%);
+    box-shadow: 0 0 60px 20px rgb(255 214 90 / 0.55);
+}
+.sky-cloud {
+    position: absolute;
+    left: -30%;
+    width: 15rem;
+    height: 3.2rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.85);
+    filter: blur(1.5px);
+    animation: sky-drift 120s linear infinite;
+}
+.sky-cloud::before,
+.sky-cloud::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    background: inherit;
+}
+.sky-cloud::before {
+    width: 6.5rem;
+    height: 4.6rem;
+    left: 2.2rem;
+    top: -2.2rem;
+}
+.sky-cloud::after {
+    width: 8rem;
+    height: 3.8rem;
+    right: 1.6rem;
+    top: -1.5rem;
+}
+.sky-cloud--1 { top: 9%; animation-duration: 150s; }
+.sky-cloud--2 { top: 24%; width: 11rem; opacity: 0.75; animation-duration: 110s; animation-delay: -60s; }
+.sky-cloud--3 { top: 46%; width: 17rem; opacity: 0.6; animation-duration: 190s; animation-delay: -110s; }
+.sky-cloud--4 { top: 68%; width: 12rem; opacity: 0.5; animation-duration: 140s; animation-delay: -30s; }
+@keyframes sky-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(190vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sky-cloud { animation: none; left: 12%; }
+    .sky-cloud--2 { left: 55%; }
+    .sky-cloud--3 { left: 30%; }
+    .sky-cloud--4 { left: 70%; }
+}
+
+/* Contoh sistem and the harga band now share the green space look. */
+.corp-band {
+    background: linear-gradient(120deg, #0c1606 0%, #1b3509 100%);
+    border-block: 1px solid rgb(163 230 53 / 0.35);
+}
+
+/* Header photo (NASA): fades out toward the text side and the bottom. */
+.page-photo {
+    -webkit-mask-image: radial-gradient(ellipse 70% 75% at 60% 50%, #000 35%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 75% at 60% 50%, #000 35%, transparent 75%);
+}
