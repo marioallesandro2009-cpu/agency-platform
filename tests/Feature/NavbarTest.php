@@ -37,6 +37,32 @@ class NavbarTest extends TestCase
         $this->assertSame(2, substr_count($this->header(), 'href="/jasa-website-umkm"'));
     }
 
+    public function test_the_solutions_menu_lists_software_and_ai_before_the_website_services(): void
+    {
+        Service::updateOrCreate(["slug" => "jasa-software-custom"], ["name" => "Software Custom & AI Solution", "is_published" => true, "order" => 1]);
+        Service::updateOrCreate(["slug" => "jasa-website-umkm"], ["name" => "Website UMKM", "is_published" => true, "order" => 2]);
+
+        $header = $this->header();
+
+        $this->assertStringNotContainsString("Jasa &amp; Layanan", $header);
+        $this->assertStringContainsString("Solusi", $header);
+        $this->assertStringContainsString('href="/jasa-software-custom#solusi"', $header);
+        $this->assertSame(1, preg_match('#Software Custom.*Solusi AI.*Website.*Website UMKM#s', $header));
+        // The software service is the first link, not repeated again under the website group.
+        $this->assertStringNotContainsString("Software Custom &amp; AI Solution", $header);
+    }
+
+    public function test_the_navbar_whatsapp_button_uses_the_discussion_wording(): void
+    {
+        \App\Models\Setting::set("whatsapp_number", "628111222333", "contact");
+
+        $header = $this->header();
+
+        $this->assertStringContainsString("Diskusikan Kebutuhan", $header);
+        $this->assertStringNotContainsString("nanya-nanya", $header);
+        $this->assertStringContainsString("https://wa.me/628111222333?text=" . rawurlencode(\App\Support\WhatsApp::OFFER), $header);
+    }
+
     public function test_the_php_version_is_not_exposed(): void
     {
         $this->get("/")->assertOk()->assertHeaderMissing("X-Powered-By");

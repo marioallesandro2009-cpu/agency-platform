@@ -111,7 +111,7 @@ function onDrop(index) {
 
         <div class="max-w-2xl">
             <p class="text-sm text-gray-500 mb-4">
-                Seret ikon di kiri untuk mengubah urutan menu navbar publik. Menu "Jasa &amp; Layanan" (dropdown) diatur otomatis dari data Layanan.
+                Seret ikon di kiri untuk mengubah urutan menu navbar publik. Menu "Solusi" (dropdown) berisi Software Custom dan Solusi AI, lalu layanan website yang diatur otomatis dari data Layanan.
             </p>
 
             <button @click="openCreate" class="mb-4 bg-brand-600 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-brand-700">
