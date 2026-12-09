@@ -18,6 +18,9 @@
             ->min();
     }
 
+    // The services/lanes block was removed from the home page; skip it so the numbering stays continuous.
+    $sections = collect($sections)->reject(fn ($type) => $type === 'services')->values();
+
     // HUD section numbers ("[ 03 ]") follow the admin-configured order.
     $sectionNumber = fn ($type) => collect($sections)->search($type);
 
@@ -154,18 +157,6 @@
                         </div>
                     </div>
                 </div>
-            </section>
-        @endif
-
-        {{-- Services --}}
-        @if ($type === 'services')
-            <section class="relative max-w-[1440px] mx-auto px-4 md:px-8 py-24 md:py-32">
-                <x-public.space-heading
-                    :index="$sectionNumber('services')"
-                    :label="$servicesSection['subtitle'] ?? 'Layanan Kami'"
-                    :title="$servicesSection['title'] ?? 'Solusi Website untuk Setiap Kebutuhan'"
-                />
-                @include('partials.public.home-lanes')
             </section>
         @endif
 
