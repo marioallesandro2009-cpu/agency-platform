@@ -38,6 +38,7 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Tentang Kami']]"
         :eyebrow="($about['subtitle'] ?? null) ?: 'Siapa Kami'"
+        art="station"
         code="ABT"
         :title="($about['title'] ?? null) ?: 'Tentang Kami'"
     />

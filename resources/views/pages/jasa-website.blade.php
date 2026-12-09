@@ -14,6 +14,7 @@
     <x-public.space-page-header
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Jasa Website']]"
         eyebrow="Jasa Website"
+        art="rocket"
         code="SVC"
         title="Jasa Website Profesional"
         subtitle="Dari company profile sampai website yang tersambung dengan cara kerja perusahaan."
