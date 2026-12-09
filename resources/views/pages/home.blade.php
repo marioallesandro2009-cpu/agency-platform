@@ -233,7 +233,7 @@
 
         {{-- Process: orbit rings --}}
         @if ($type === 'process' && $process)
-            <section class="relative py-24 md:py-36 overflow-hidden">
+            <section id="proses-kerja" class="relative py-24 md:py-36 overflow-hidden scroll-mt-16">
                 <div class="relative max-w-[1440px] mx-auto px-4 md:px-8">
                     <x-public.space-heading :index="$sectionNumber('process')" :label="$process['subtitle'] ?? ''" :title="$process['title'] ?? ''" center />
                     <div class="relative">

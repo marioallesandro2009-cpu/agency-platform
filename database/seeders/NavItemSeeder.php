@@ -15,11 +15,12 @@ class NavItemSeeder extends Seeder
     {
         $items = [
             ["label" => "Home", "url" => "/", "order" => 1],
-            ["label" => "Harga", "url" => "/harga", "order" => 2],
-            ["label" => "Portfolio", "url" => "/portfolio", "order" => 3],
-            ["label" => "Blog", "url" => "/blog", "order" => 4],
-            ["label" => "Tentang Kami", "url" => "/tentang-kami", "order" => 5],
-            ["label" => "Kontak", "url" => "/kontak", "order" => 6],
+            ["label" => "Proses Kerja", "url" => "/#proses-kerja", "order" => 2],
+            ["label" => "Harga", "url" => "/harga", "order" => 3],
+            ["label" => "Portfolio", "url" => "/portfolio", "order" => 4],
+            ["label" => "Blog", "url" => "/blog", "order" => 5],
+            ["label" => "Tentang Kami", "url" => "/tentang-kami", "order" => 6],
+            ["label" => "Kontak", "url" => "/kontak", "order" => 7],
         ];
 
         foreach ($items as $item) {

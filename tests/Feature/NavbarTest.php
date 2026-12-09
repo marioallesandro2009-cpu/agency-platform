@@ -63,6 +63,36 @@ class NavbarTest extends TestCase
         $this->assertStringContainsString("https://wa.me/628111222333?text=" . rawurlencode(\App\Support\WhatsApp::OFFER), $header);
     }
 
+    public function test_the_process_link_is_added_once_after_software_custom_and_points_at_the_home_section(): void
+    {
+        NavItem::query()->delete();
+        NavItem::create(["label" => "Home", "url" => "/", "order" => 1, "is_visible" => true]);
+        NavItem::create(["label" => "Software Custom", "url" => "/jasa-software-custom", "order" => 2, "is_visible" => true]);
+        $harga = NavItem::create(["label" => "Harga", "url" => "/harga", "order" => 3, "is_visible" => true]);
+
+        $run = fn () => (require database_path("migrations/2026_12_09_300000_add_process_menu_item.php"))->up();
+        $run();
+        $run();
+
+        $this->assertSame(1, NavItem::where("url", "/#proses-kerja")->count());
+        $this->assertSame(3, NavItem::where("url", "/#proses-kerja")->value("order"));
+        $this->assertSame(4, $harga->fresh()->order);
+
+        $header = $this->header();
+        $this->assertStringContainsString('href="/#proses-kerja"', $header);
+        $this->assertSame(1, preg_match('#Solusi.*Proses Kerja.*Harga#s', $header));
+    }
+
+    public function test_the_home_process_section_has_the_anchor_the_menu_points_to(): void
+    {
+        \App\Models\PageSection::updateOrCreate(["page" => "home", "section_type" => "process"], [
+            "title" => "Proses Kerja Kami", "subtitle" => "Langkah", "order" => 5, "is_visible" => true,
+            "content" => ["steps" => [["title" => "Diskusi", "description" => "Ceritakan kebutuhan."]]],
+        ]);
+
+        $this->get("/")->assertOk()->assertSee('id="proses-kerja"', false);
+    }
+
     public function test_the_php_version_is_not_exposed(): void
     {
         $this->get("/")->assertOk()->assertHeaderMissing("X-Powered-By");
