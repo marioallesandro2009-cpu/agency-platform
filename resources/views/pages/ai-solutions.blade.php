@@ -203,7 +203,7 @@
                 </li>
             @endforeach
         </ol>
-        <p class="mt-8 text-white/70 max-w-3xl leading-relaxed">Biaya pengerjaan mengikuti ruang lingkup, jadi dibahas setelah konsultasi. Untuk sistem yang lebih luas, lihat <a href="/jasa-software-custom" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">jasa pembuatan software custom</a>, atau pelajari <a href="{{ \Illuminate\Support\Facades\Route::has('software-examples') ? route('software-examples') : '/jasa-software-custom' }}" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">contoh sistem</a>.</p>
+        <p class="mt-8 text-white/70 max-w-3xl leading-relaxed">Biaya pengerjaan mengikuti ruang lingkup, jadi dibahas setelah konsultasi. Pembayaran: DP 50% untuk memulai pengerjaan, sisanya dilunasi setelah selesai dan siap dipakai. Untuk sistem yang lebih luas, lihat <a href="/jasa-software-custom" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">jasa pembuatan software custom</a>, atau pelajari <a href="{{ \Illuminate\Support\Facades\Route::has('software-examples') ? route('software-examples') : '/jasa-software-custom' }}" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">contoh sistem</a>.</p>
     </section>
 
     <section id="faq" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 pb-12 md:pb-16">

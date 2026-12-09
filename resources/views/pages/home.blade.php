@@ -280,7 +280,7 @@
                             @foreach ([
                                 'Cara menentukan' => 'Biaya dibahas setelah konsultasi, berdasarkan proses yang ingin dirapikan.',
                                 'Biaya lain' => 'Server dan layanan langganan pihak lain, misalnya layanan AI atau WhatsApp, kami sebut di awal.',
-                                'Pembayaran' => 'Software Custom: DP 50% untuk memulai pengerjaan. Sisanya dilunasi setelah sistem selesai dan siap dipakai.',
+                                'Pembayaran' => 'Semua proyek: DP 50% untuk memulai pengerjaan. Sisanya dilunasi setelah selesai dan siap dipakai.',
                             ] as $term => $detail)
                                 <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-6 gap-y-1">
                                     <dt class="font-mono text-xs uppercase tracking-[0.14em] text-white/60 pt-1">{{ $term }}</dt>

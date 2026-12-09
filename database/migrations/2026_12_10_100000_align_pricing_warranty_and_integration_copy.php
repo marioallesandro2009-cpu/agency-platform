@@ -34,7 +34,17 @@ return new class extends Migration
             if ($changed) {
                 $seed->update(["features" => $features]);
             }
+
+            // Renewal stays Rp400.000/year; Rp650rb is the first-year value. Said once, side by side.
+            if ($seed->value_note === "Termasuk domain, hosting, dan email bisnis senilai Rp650rb") {
+                $seed->update(["value_note" => "Termasuk domain, hosting, dan email bisnis tahun pertama senilai Rp650rb. Perpanjangan mulai tahun kedua Rp400.000/tahun"]);
+            }
         }
+
+        // The free consultation is 30 minutes everywhere.
+        Faq::where("question", "Bagaimana cara memulai konsultasi?")
+            ->where("answer", "Hubungi kami lewat WhatsApp lalu ceritakan proses kerja Anda sekitar 20 menit. Konsultasi awal gratis dan tanpa kewajiban.")
+            ->update(["answer" => "Hubungi kami lewat WhatsApp lalu ceritakan proses kerja Anda sekitar 30 menit. Konsultasi awal gratis dan tanpa kewajiban."]);
 
         Faq::where("question", "Bagaimana kalau ada bug setelah sistem dipakai?")
             ->where("answer", "Laporkan ke kami lewat WhatsApp. Bug pada sistem yang kami bangun akan kami perbaiki. Hal-hal seperti batas waktu penanganan dibahas saat konsultasi, bukan dijanjikan di sini.")
