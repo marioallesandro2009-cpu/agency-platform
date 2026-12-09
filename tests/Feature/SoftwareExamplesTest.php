@@ -161,7 +161,7 @@ class SoftwareExamplesTest extends TestCase
             ->assertDontSee("Temuan")
             ->assertDontSee("Biaya Menunda")
             ->assertDontSee("data-roi", false)
-            ->assertSee("Harga Disesuaikan");
+            ->assertSee("Setiap Sistem Memiliki Kebutuhan yang Berbeda.");
     }
 
     public function test_admin_can_edit_add_reorder_and_publish(): void

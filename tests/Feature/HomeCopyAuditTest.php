@@ -65,9 +65,10 @@ class HomeCopyAuditTest extends TestCase
     {
         $this->get("/jasa-software-custom")
             ->assertOk()
-            ->assertSee("Software Custom untuk Proses yang Tidak Cocok dengan Aplikasi Siap Pakai")
-            ->assertSee("Area yang Bisa Dibangun, Disesuaikan dengan Proses Anda")
-            ->assertSee("Ini gambaran ruang lingkup, bukan paket jadi.")
+            ->assertSee("Sistem Bisnis yang Dibangun Sesuai Cara Kerja Anda.")
+            ->assertSee("Bisnis Berkembang, tetapi Sistem Kerjanya Masih Terbatas?")
+            ->assertSee("Setiap fitur dan integrasi disesuaikan dengan kebutuhan serta kelayakan teknis proyek.")
+            ->assertDontSee("Software Custom untuk Proses yang Tidak Cocok")
             ->assertDontSee("Tiga Tempat");
 
         $this->get("/jasa-website")
