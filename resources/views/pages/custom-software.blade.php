@@ -1,6 +1,6 @@
 @php
     // Headings are numbered in order, with or without the concept section.
-    $sections = array_merge(['solusi'], $concepts->isNotEmpty() ? ['contoh'] : [], ['diagnosis', 'harga', 'perbandingan', 'proses', 'faq', 'panduan']);
+    $sections = array_merge(['solusi', 'ai'], $concepts->isNotEmpty() ? ['contoh'] : [], ['diagnosis', 'harga', 'perbandingan', 'proses', 'faq', 'panduan']);
     $no = [];
     foreach ($sections as $position => $section) {
         $no[$section] = str_pad($position + 1, 2, '0', STR_PAD_LEFT);
@@ -187,6 +187,9 @@
         </div>
         <p data-reveal class="mt-6 text-white/65 max-w-3xl">Kebutuhan Anda tidak ada di daftar? Justru di situlah software custom berguna. Kelayakannya kami periksa bersama sebelum Anda memutuskan. Lihat juga <a href="/blog/contoh-software-custom-perusahaan" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">contoh software custom</a> dan <a href="/blog/pembuatan-aplikasi-perusahaan" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">cara memilih platform aplikasi</a>.</p>
     </section>
+
+    {{-- AI is part of software custom, so it lives here and not on its own page --}}
+    @include('partials.public.ai-in-software')
 
     @if ($concepts->isNotEmpty())
         <section id="contoh-sistem" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 pb-12 md:pb-16">

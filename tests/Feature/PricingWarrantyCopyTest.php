@@ -94,10 +94,8 @@ class PricingWarrantyCopyTest extends TestCase
         $this->get("/jasa-software-custom")->assertOk()
             ->assertSee("Pembayaran: DP 50% untuk memulai pengerjaan. Sisanya dilunasi setelah sistem selesai dan siap dipakai.");
 
-        $this->get("/solusi-ai")->assertOk()
+        $this->get("/jasa-software-custom")->assertOk()
             ->assertSee("Kelayakannya diverifikasi per proyek sebelum pengerjaan.")
-            ->assertSee("Pembayaran: DP 50% untuk memulai pengerjaan, sisanya dilunasi setelah selesai dan siap dipakai.")
-            ->assertSee("Belum tentu. Kelayakan sambungan")
             ->assertDontSee("selama sistem itu menyediakan API");
     }
 }

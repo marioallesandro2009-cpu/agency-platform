@@ -15,7 +15,7 @@
     // Software and AI first (the main business), then the website services, then the examples.
     $solutionLinks = [
         ['label' => 'Software Custom', 'url' => $softwareUrl],
-        ['label' => 'Solusi AI', 'url' => '/solusi-ai'],
+        ['label' => 'Integrasi AI', 'url' => $softwareUrl . '#solusi-ai'],
     ];
     $dropdownItem = $space ? 'text-white/70 hover:bg-white/5 hover:text-brand-300' : 'text-gray-700 hover:bg-gray-50 hover:text-brand-600';
     $dropdownGroup = $space ? 'text-white/40' : 'text-gray-400';
