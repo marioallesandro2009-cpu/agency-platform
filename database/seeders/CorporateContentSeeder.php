@@ -147,7 +147,7 @@ class CorporateContentSeeder extends Seeder
         $hero = PageSection::where("page", "home")->where("section_type", "hero")->first();
         if ($hero) {
             $hero->update([
-                "title" => "Pekerjaan Masih Manual, Data Tersebar di Mana-Mana?",
+                "title" => "Rapikan Pekerjaan Manual dan Data yang Tersebar dalam Satu Sistem",
                 "subtitle" => "Kami bangun software, otomatisasi, dan solusi AI yang mengikuti cara kerja bisnis Anda. Website adalah salah satu bentuknya.",
                 "content" => array_merge($hero->content ?? [], ["eyebrow" => "Software Custom & AI Solution untuk Bisnis"]),
             ]);

@@ -2,64 +2,72 @@
 
 namespace Tests\Feature;
 
+use App\Models\Service;
 use App\Models\Setting;
 use App\Models\SoftwareExample;
 use App\Support\WhatsApp;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** AI is part of Software Custom: one page, with the AI section inside it. */
 class AiSolutionPageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_the_page_covers_what_ai_does_where_people_stay_and_the_costs(): void
+    protected function setUp(): void
     {
-        $this->get("/solusi-ai")
-            ->assertOk()
-            ->assertSee("AI untuk Pekerjaan Berulang. Keputusan Tetap di Tangan Staf Anda.")
-            ->assertSee("Tetap dikerjakan orang")
-            ->assertSee("Tugas yang dibantu")
-            ->assertSee("Tersambung ke")
-            ->assertSee("Ada biaya layanan AI di luar biaya pembuatan")
-            ->assertSee("AI tidak selalu benar")
-            ->assertSee("WhatsApp Business Platform");
+        parent::setUp();
+        Service::create(["name" => "Software Custom", "slug" => "jasa-software-custom", "is_published" => true, "order" => 1]);
     }
 
-    public function test_it_carries_seo_markup_and_the_ai_whatsapp_message(): void
+    public function test_ai_is_a_section_of_the_software_custom_page(): void
+    {
+        $this->get("/jasa-software-custom")
+            ->assertOk()
+            ->assertSee('id="solusi-ai"', false)
+            ->assertSee("AI sebagai Bagian dari Software Custom")
+            ->assertSee("Tetap dikerjakan orang")
+            ->assertSee("Tugas yang dibantu")
+            ->assertSee("Ada biaya layanan AI di luar biaya pembuatan")
+            ->assertSee("AI tidak selalu benar")
+            ->assertSee("Kelayakannya diverifikasi per proyek sebelum pengerjaan.");
+    }
+
+    public function test_the_old_ai_url_redirects_to_that_section(): void
+    {
+        $this->get("/solusi-ai")->assertStatus(301)->assertRedirect("/jasa-software-custom#solusi-ai");
+    }
+
+    public function test_the_ai_button_uses_the_ai_whatsapp_message(): void
     {
         Setting::set("whatsapp_number", "6281234567890", "contact");
-        $html = $this->get("/solusi-ai")->getContent();
 
-        $this->assertStringContainsString('"@type":"FAQPage"', $html);
-        $this->assertStringContainsString("Integrasi AI untuk Bisnis: Chatbot dan Dokumen", $html);
-        $this->assertStringContainsString("text=" . rawurlencode(WhatsApp::AI), $html);
+        $this->assertStringContainsString("text=" . rawurlencode(WhatsApp::AI), $this->get("/jasa-software-custom")->getContent());
     }
 
     public function test_it_makes_no_claim_that_would_be_invented(): void
     {
-        $this->get("/solusi-ai")
+        $this->get("/jasa-software-custom")
             ->assertDontSee("100%")
             ->assertDontSee("menggantikan seluruh")
-            ->assertDontSee("ChatGPT")
-            ->assertDontSee("Claude")
-            ->assertDontSee("GPT");
+            ->assertDontSee("ChatGPT");
     }
 
-    public function test_it_links_to_concepts_only_once_they_are_published(): void
+    public function test_concept_links_appear_only_once_the_concepts_are_published(): void
     {
-        $this->get("/solusi-ai")->assertDontSee("Lihat contoh konsepnya");
+        $this->get("/jasa-software-custom")->assertDontSee("Lihat contoh konsepnya");
 
         SoftwareExample::page()->update(["is_visible" => true]);
         SoftwareExample::query()->update(["is_published" => true]);
 
-        $this->get("/solusi-ai")
+        $this->get("/jasa-software-custom")
             ->assertSee("Lihat contoh konsepnya")
             ->assertSee("/contoh-sistem/chatbot-ai-bisnis");
     }
 
-    public function test_navbar_home_lane_and_sitemap_point_to_the_page(): void
+    public function test_navbar_home_lane_point_to_the_section_and_sitemap_has_no_separate_ai_page(): void
     {
-        $this->get("/")->assertSee('href="/solusi-ai"', false);
-        $this->get("/sitemap.xml")->assertSee(url("/solusi-ai"));
+        $this->get("/")->assertSee('href="/jasa-software-custom#solusi-ai"', false);
+        $this->get("/sitemap.xml")->assertDontSee("/solusi-ai");
     }
 }

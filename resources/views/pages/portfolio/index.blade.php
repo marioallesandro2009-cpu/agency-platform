@@ -22,8 +22,8 @@
         :breadcrumb-items="[['label' => 'Home', 'href' => '/'], ['label' => 'Portofolio']]"
         eyebrow="Portfolio"
         code="WRK"
-        title="Hasil Karya Kami"
-        subtitle="Beberapa proyek yang bisa Anda lihat langsung. Klik Kunjungi untuk membukanya."
+        title="Proyek dan Contoh Kapabilitas"
+        subtitle="Proyek klien dan contoh kapabilitas. Klik Kunjungi untuk membuka situsnya."
     >
         <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-white/45">
             <span class="text-brand-400">{{ $pad($projects->count()) }}</span> proyek

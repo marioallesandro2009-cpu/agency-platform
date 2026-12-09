@@ -152,7 +152,7 @@
                         @php
                             $terms = [
                                 ['DP 50%', 'Sisanya setelah website siap tayang', ''],
-                                ['Garansi bug 30 hari', 'Setelah serah terima', 'lg:ml-[22%]'],
+                                ['Garansi bug 30 hari', 'Setelah serah terima (Landing Page dan Company Profile)', 'lg:ml-[22%]'],
                                 ['Konsultasi 30 menit gratis', 'Tanpa komitmen', 'lg:ml-[44%]'],
                             ];
                         @endphp
@@ -250,7 +250,7 @@
                 <x-public.space-heading index="02" label="Maintenance" title="Paket Maintenance Lanjutan">
                     <p class="mt-5 text-white/55 max-w-2xl leading-relaxed">
                         Setelah masa maintenance gratis habis, pilih paket lanjutan sesuai kebutuhan Anda — atau tetap tanpa
-                        paket, dengan garansi bug-fixing dasar tetap berlaku.
+                        paket, dengan garansi bug sesuai ketentuan paket yang Anda pilih tetap berlaku.
                     </p>
                 </x-public.space-heading>
 
@@ -329,7 +329,7 @@
                 </div>
 
                 <p class="text-xs text-white/40 max-w-2xl mt-8">
-                    Paket maintenance opsional. Website Anda tetap mendapat garansi bug-fixing sesuai ketentuan tier yang
+                    Paket maintenance opsional. Website Anda tetap mendapat garansi bug sesuai ketentuan paket yang
                     dipilih, meski tanpa paket maintenance lanjutan.
                 </p>
             </div>

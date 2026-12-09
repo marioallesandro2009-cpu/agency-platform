@@ -1,7 +1,7 @@
 @php
     $whyWebsite = [
-        ['title' => 'Kredibilitas', 'text' => 'Website profesional membangun kepercayaan calon pelanggan lebih cepat dibanding media sosial saja.'],
-        ['title' => 'Jangkauan Lebih Luas', 'text' => 'Ditemukan lewat pencarian Google, bukan cuma dari orang yang sudah follow akun Anda.'],
+        ['title' => 'Kredibilitas', 'text' => 'Calon pelanggan sering memeriksa website sebelum menghubungi. Website memberi mereka informasi yang rapi dan bisa dirujuk.'],
+        ['title' => 'Jangkauan Lebih Luas', 'text' => 'Website membuat bisnis Anda bisa muncul di pencarian Google. Posisi di hasil pencarian tidak bisa dijanjikan.'],
         ['title' => 'Kendali Penuh', 'text' => 'Konten, tampilan, dan data pelanggan sepenuhnya milik Anda, tidak terikat platform pihak ketiga.'],
     ];
 @endphp
@@ -158,7 +158,11 @@
         </div>
     </section>
 
-    <x-public.offer-band pains="website" topic="website perusahaan" />
+    <x-public.offer-band
+        pains="website"
+        topic="website perusahaan"
+        :points="['DP 50%, sisanya setelah website siap tayang', 'Domain dan hosting tahun pertama sudah termasuk', 'Garansi bug 30 hari setelah serah terima (Landing Page dan Company Profile)']"
+    />
 
     <section class="max-w-[1440px] mx-auto px-4 md:px-8 pb-24 md:pb-32">
         <div data-reveal class="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-space-deep px-6 py-14 md:px-14 md:py-20 text-center">

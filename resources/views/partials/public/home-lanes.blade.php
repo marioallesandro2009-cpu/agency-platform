@@ -28,7 +28,7 @@
             'built' => ['Chatbot WhatsApp dengan serah-terima ke staf', 'Pembacaan dan pengelompokan dokumen', 'Asisten pencarian materi internal'],
             'cta' => 'Konsultasikan Solusi AI Anda',
             'message' => \App\Support\WhatsApp::AI,
-            'detail' => '/solusi-ai',
+            'detail' => '/jasa-software-custom#solusi-ai',
         ],
     ];
     // Presented as examples: every business has its own version of these problems.

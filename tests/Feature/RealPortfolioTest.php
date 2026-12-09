@@ -79,7 +79,7 @@ class RealPortfolioTest extends TestCase
         $response->assertSeeInOrder(["PT Ekasa Cold Chain", "PT Jaya Berkat Melimpah", "Demo Konsep"])
             ->assertSee('href="https://ekasacoldchain.com"', false)
             ->assertSee('href="https://jayaberkatmelimpah.com"', false);
-        $this->assertSame(1, substr_count($html, "Contoh Kapabilitas"), "Only the demo project carries the label.");
+        $this->assertSame(1, substr_count($html, ">Contoh Kapabilitas</span>"), "Only the demo project carries the label.");
 
         foreach (["ekasa-cold-chain", "jaya-berkat-melimpah"] as $slug) {
             [$w, $h] = getimagesize(public_path("images/portfolio/{$slug}.webp"));

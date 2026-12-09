@@ -7,6 +7,7 @@
     'offer' => true,
     'topic' => null,
     'message' => null,
+    'points' => null,
 ])
 
 @php
@@ -26,7 +27,8 @@
         'website' => 'Di Mana Calon Klien Berhenti?',
         'bisnis' => 'Di Mana Waktu Tim Anda Terbuang?',
     ];
-    $reassurances = [
+    // Pages with their own terms (the website page) pass three points of their own.
+    $reassurances = $points ?? [
         'Dikerjakan bertahap, tiap tahap bisa Anda periksa',
         'Kepemilikan kode, data, dan akses ditulis di kontrak',
         'Biaya server dan layanan langganan disebut di awal',
@@ -54,7 +56,7 @@
         <div data-reveal class="rounded-sm border border-brand-400/60 bg-brand-400/15 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
             <div class="flex-1">
                 <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Konsultasi Awal Gratis, Tanpa Kewajiban</h2>
-                <p class="text-white/80 leading-relaxed">Ceritakan proses kerja Anda sekitar 20 menit. Siapkan gambaran pekerjaan yang ingin dirapikan dan alat yang dipakai sekarang. Kami bantu menilai solusi yang cocok. Tidak cocok, tidak ada kewajiban apa pun.</p>
+                <p class="text-white/80 leading-relaxed">Ceritakan proses kerja Anda sekitar 30 menit. Siapkan gambaran pekerjaan yang ingin dirapikan dan alat yang dipakai sekarang. Kami bantu menilai solusi yang cocok. Tidak cocok, tidak ada kewajiban apa pun.</p>
             </div>
             <a href="{{ \App\Support\WhatsApp::url($message ?? ($topic ? "Halo, saya mau mendiskusikan kebutuhan {$topic}." : null)) }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Diskusikan Kebutuhan Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
