@@ -2,14 +2,23 @@
     $space = $space ?? false;
     $homeItem = collect($navMenu ?? [])->firstWhere('url', '/');
     // The contact page no longer exists, whatever the stored menu says.
-    $menuItems = collect($navMenu ?? [])->reject(fn ($item) => in_array($item['url'], ['/', '/kontak', '/konsultasi'], true));
+    // Software Custom now sits inside the "Solusi" dropdown, so it is not repeated as a top-level link.
+    $softwareUrl = '/jasa-software-custom';
+    $menuItems = collect($navMenu ?? [])->reject(fn ($item) => in_array($item['url'], ['/', '/kontak', '/konsultasi', $softwareUrl], true));
     // Software Custom has no price list: its 'Harga' goes to its own packages, not the website ones.
     if ($corporate ?? false) {
         $menuItems = $menuItems->map(fn ($item) => $item['url'] === '/harga' ? ['label' => $item['label'], 'url' => '/jasa-software-custom#harga'] : $item);
     }
     // A service that already has its own top-level menu link must not repeat in the dropdown.
     $topLevelUrls = $menuItems->pluck('url')->all();
-    $dropdownServices = collect($navServices ?? [])->reject(fn ($service) => in_array('/' . $service['slug'], $topLevelUrls, true));
+    $dropdownServices = collect($navServices ?? [])->reject(fn ($service) => '/' . $service['slug'] === $softwareUrl || in_array('/' . $service['slug'], $topLevelUrls, true));
+    // Software and AI first (the main business), then the website services, then the examples.
+    $solutionLinks = [
+        ['label' => 'Software Custom', 'url' => $softwareUrl],
+        ['label' => 'Solusi AI', 'url' => $softwareUrl . '#solusi'],
+    ];
+    $dropdownItem = $space ? 'text-white/70 hover:bg-white/5 hover:text-brand-300' : 'text-gray-700 hover:bg-gray-50 hover:text-brand-600';
+    $dropdownGroup = $space ? 'text-white/40' : 'text-gray-400';
     $navLink = $space
         ? 'nav-underline font-mono text-[11px] uppercase tracking-[0.18em] text-white/60 hover:text-white'
         : 'nav-underline text-xs font-semibold uppercase tracking-wide text-gray-600 hover:text-brand-600';
@@ -65,18 +74,24 @@
 
             <div class="relative group">
                 <button type="button" aria-controls="services-dropdown" class="flex items-center gap-1.5 {{ $navLink }}">
-                    Jasa &amp; Layanan
+                    Solusi
                     <span aria-hidden="true" class="text-xs normal-case transition-transform duration-200 group-hover:-rotate-180">v</span>
                 </button>
                 <div id="services-dropdown" class="absolute left-0 top-full pt-3 w-72 hidden group-hover:block group-focus-within:block">
                     <div class="rounded-lg py-2 {{ $space ? 'bg-space-deep/95 backdrop-blur-xl border border-white/10 shadow-2xl' : 'bg-white shadow-elevated border border-black/10' }}">
-                        @foreach ($dropdownServices as $service)
-                            <a href="/{{ $service['slug'] }}" class="block px-4 py-2.5 text-sm {{ $space ? 'text-white/70 hover:bg-white/5 hover:text-brand-300' : 'text-gray-700 hover:bg-gray-50 hover:text-brand-600' }}">
-                                {{ $service['name'] }}
-                            </a>
+                        @foreach ($solutionLinks as $link)
+                            <a href="{{ $link['url'] }}" class="block px-4 py-2.5 text-sm {{ $dropdownItem }}">{{ $link['label'] }}</a>
                         @endforeach
+                        @if ($dropdownServices->isNotEmpty())
+                            <p class="px-4 pt-3 pb-1 font-mono text-[10px] uppercase tracking-[0.2em] {{ $dropdownGroup }}">Website</p>
+                            @foreach ($dropdownServices as $service)
+                                <a href="/{{ $service['slug'] }}" class="block px-4 py-2.5 text-sm {{ $dropdownItem }}">
+                                    {{ $service['name'] }}
+                                </a>
+                            @endforeach
+                        @endif
                         @if ($showConceptPages ?? false)
-                            <a href="/contoh-sistem" class="block px-4 py-2.5 text-sm {{ $space ? 'text-white/70 hover:bg-white/5 hover:text-brand-300' : 'text-gray-700 hover:bg-gray-50 hover:text-brand-600' }}">Contoh Sistem</a>
+                            <a href="/contoh-sistem" class="block px-4 py-2.5 text-sm {{ $dropdownItem }}">Contoh Sistem</a>
                         @endif
                     </div>
                 </div>
@@ -104,19 +119,19 @@
                 <div class="hidden {{ $space ? 'xl:block' : 'md:block' }}">
                     @if ($space)
                         <a
-                            href="https://wa.me/{{ $settings['contact']['whatsapp_number'] }}?text=Halo%2C%20saya%20mau%20nanya-nanya"
+                            href="{{ \App\Support\WhatsApp::url() }}"
                             target="_blank" rel="noopener"
                             class="btn-space btn-space--glass"
                         >
-                            Chat WhatsApp <span class="btn-space__arrow" aria-hidden="true">&rarr;</span>
+                            Diskusikan Kebutuhan <span class="btn-space__arrow" aria-hidden="true">&rarr;</span>
                         </a>
                     @else
                         <a
-                            href="https://wa.me/{{ $settings['contact']['whatsapp_number'] }}?text=Halo%2C%20saya%20mau%20nanya-nanya"
+                            href="{{ \App\Support\WhatsApp::url() }}"
                             target="_blank" rel="noopener"
                             class="inline-flex items-center justify-center gap-1.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 px-6 py-3 text-sm font-semibold uppercase tracking-wide rounded-md hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0 bg-brand-600 text-white hover:bg-brand-700"
                         >
-                            Chat WhatsApp
+                            Diskusikan Kebutuhan
                         </a>
                     @endif
                 </div>
@@ -139,10 +154,13 @@
         @endif
 
         <button data-mobile-services-toggle type="button" aria-expanded="false" aria-controls="mobile-services-panel" class="w-full flex items-center justify-between text-sm font-medium py-1.5 {{ $mobileLink }}">
-            Jasa &amp; Layanan
+            Solusi
             <span data-caret aria-hidden="true" class="text-xs">v</span>
         </button>
         <div data-mobile-services-panel id="mobile-services-panel" class="hidden pl-3 space-y-1 border-l ml-1 {{ $space ? 'border-white/10' : '' }}">
+            @foreach ($solutionLinks as $link)
+                <a href="{{ $link['url'] }}" class="block text-sm py-1 {{ $space ? 'text-white/60' : 'text-gray-600' }}">{{ $link['label'] }}</a>
+            @endforeach
             @foreach ($dropdownServices as $service)
                 <a href="/{{ $service['slug'] }}" class="block text-sm py-1 {{ $space ? 'text-white/60' : 'text-gray-600' }}">{{ $service['name'] }}</a>
             @endforeach
