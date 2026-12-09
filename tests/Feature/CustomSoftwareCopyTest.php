@@ -11,17 +11,18 @@ class CustomSoftwareCopyTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_packages_and_the_free_screen_offer_open_whatsapp(): void
+    public function test_cta_buttons_open_whatsapp_with_the_software_message(): void
     {
         Setting::set("whatsapp_number", "628111222333", "contact");
         Service::updateOrCreate(["slug" => "jasa-software-custom"], ["name" => "Software Custom", "is_published" => true, "order" => 1]);
 
         $this->get("/jasa-software-custom")
             ->assertOk()
-            ->assertSee("Diskusikan Kebutuhan Sistem Anda")
+            ->assertSee("Konsultasikan Kebutuhan Sistem")
+            ->assertSee("Minta Estimasi Biaya")
             ->assertDontSee("Contoh Layar Gratis")
-            ->assertSee("https://wa.me/628111222333?text=" . rawurlencode("Halo, saya tertarik paket Website + Software Custom."), false)
-            ->assertSee("maintenance bulanan")
+            ->assertDontSee("Tampil")
+            ->assertSee("https://wa.me/628111222333?text=" . rawurlencode(\App\Support\WhatsApp::SOFTWARE), false)
             ->assertDontSee("<form", false)
             ->assertDontSee("Prioritas");
     }

@@ -7,6 +7,13 @@
     corp-heading component from the software page.
 --}}
 @php
+    $aiExplore = [
+        'Chatbot untuk membantu menjawab pertanyaan pelanggan.',
+        'Pemrosesan dan ekstraksi informasi dari dokumen.',
+        'Analisis informasi untuk membantu pekerjaan operasional.',
+        'Integrasi AI ke dalam aplikasi bisnis yang sudah ada.',
+        'Otomatisasi alur kerja yang melibatkan pemrosesan informasi.',
+    ];
     $aiHelps = [
         'Menjawab pertanyaan umum dari informasi yang Anda siapkan',
         'Membaca dan mengelompokkan dokumen yang masuk',
@@ -72,9 +79,23 @@
 @endphp
 
 <section id="solusi-ai" class="scroll-mt-20 max-w-[1320px] mx-auto px-4 md:px-8 pb-12 md:pb-16">
-    <x-public.corp-heading :index="$no['ai']" label="Solusi AI" title="AI sebagai Bagian dari Software Custom">
-        <p data-reveal class="text-white/70 max-w-3xl mt-4">Integrasi AI dikerjakan di dalam software custom, bukan layanan terpisah. AI membantu pekerjaan berulang, sementara keputusan tetap di tangan staf Anda. Contoh konsep dengan data ilustrasi, bukan proyek klien.</p>
+    <x-public.corp-heading :index="$no['ai']" label="Integrasi AI" title="Sistem yang Lebih Cerdas dengan Integrasi AI.">
+        <p data-reveal class="text-white/70 max-w-3xl mt-4">Tidak semua kebutuhan bisnis harus diselesaikan dengan AI. Namun, untuk pekerjaan tertentu, AI dapat menjadi bagian dari sistem yang membantu proses kerja menjadi lebih efisien.</p>
     </x-public.corp-heading>
+
+    <div data-reveal class="mb-10 max-w-3xl">
+        <p class="text-white/80 mb-4">Kami dapat mengeksplorasi penerapan AI seperti:</p>
+        <ul class="text-white/80 space-y-3 mb-5">
+            @foreach ($aiExplore as $item)
+                <li class="flex items-start gap-3"><span class="w-3 h-px bg-brand-400 shrink-0 mt-[0.8rem]" aria-hidden="true"></span><span>{{ $item }}</span></li>
+            @endforeach
+        </ul>
+        <p class="text-white/65 mb-6">Kesesuaian teknologi, integrasi, dan kebutuhan data akan dievaluasi berdasarkan proyek.</p>
+        <a href="{{ \App\Support\WhatsApp::url(\App\Support\WhatsApp::AI) }}" target="_blank" rel="noopener" class="btn-space btn-space--pill">Diskusikan Kebutuhan AI Anda <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <h3 data-reveal class="font-display font-bold text-xl md:text-2xl text-white mb-2">Contoh Penerapan AI dalam Aplikasi</h3>
+    <p data-reveal class="text-white/65 max-w-3xl mb-6">Contoh konsep dengan data ilustrasi, bukan proyek klien. AI membantu pekerjaan berulang, sementara keputusan tetap di tangan staf Anda.</p>
 
     <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-8 mb-10">
         <div class="lg:col-span-6">
@@ -126,7 +147,4 @@
             </li>
         @endforeach
     </ol>
-    <p data-reveal class="mt-6">
-        <a href="{{ \App\Support\WhatsApp::url(\App\Support\WhatsApp::AI) }}" target="_blank" rel="noopener" class="btn-space btn-space--pill">Konsultasikan Penerapan AI <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
-    </p>
 </section>
