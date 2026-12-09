@@ -28,6 +28,7 @@ class PricingWarrantyCopyTest extends TestCase
             "features" => [["label" => "Domain + Hosting 1 Tahun", "note" => "senilai Rp500rb, gratis tahun pertama"]],
             "value_note" => "Termasuk domain, hosting, dan email bisnis senilai Rp650rb",
         ]);
+        Faq::create(["question" => "Berapa biaya software custom dan apa saja yang termasuk?", "answer" => "Biayanya bergantung pada ruang lingkup, jadi dibahas setelah konsultasi. Biaya server dan layanan langganan pihak lain, misalnya layanan AI atau WhatsApp, disebut di awal. Harga awal paket tersedia di halaman Harga.", "category" => "pricing", "order" => 4, "is_published" => true]);
         Faq::create(["question" => "Bagaimana cara memulai konsultasi?", "answer" => "Hubungi kami lewat WhatsApp lalu ceritakan proses kerja Anda sekitar 20 menit. Konsultasi awal gratis dan tanpa kewajiban.", "category" => "general", "order" => 3, "is_published" => true]);
         Faq::create(["question" => "Bagaimana kalau ada bug setelah sistem dipakai?", "answer" => self::BUG_OLD, "category" => "process", "order" => 1, "is_published" => true]);
         Faq::create(["question" => "Bisakah sistem baru disambungkan dengan sistem atau aplikasi yang sudah kami pakai?", "answer" => self::LINK_OLD, "category" => "general", "order" => 2, "is_published" => true]);
@@ -53,6 +54,8 @@ class PricingWarrantyCopyTest extends TestCase
 
         $this->assertStringContainsString("skala proyek", Faq::where("question", "Bagaimana kalau ada bug setelah sistem dipakai?")->value("answer"));
         $this->assertStringContainsString("diverifikasi per proyek", Faq::where("question", "like", "Bisakah sistem baru disambungkan%")->value("answer"));
+        $this->assertStringContainsString("hanya memuat paket website", Faq::where("question", "like", "Berapa biaya software custom%")->value("answer"));
+        $this->assertStringContainsString("software custom dibahas saat konsultasi", Faq::where("question", "Apakah ada garansi setelah website selesai?")->value("answer"));
         $this->assertStringContainsString("sekitar 30 menit", Faq::where("question", "Bagaimana cara memulai konsultasi?")->value("answer"));
         $this->assertStringContainsString("garansi bug 30 hari", Faq::where("question", "Apakah ada garansi setelah website selesai?")->value("answer"));
     }

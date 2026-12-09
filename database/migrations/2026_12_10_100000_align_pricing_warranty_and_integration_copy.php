@@ -54,10 +54,15 @@ return new class extends Migration
             ->where("answer", "Bisa, termasuk menyambungkan sistem antar-aplikasi dan memindahkan data dari sistem lama. Berhasil atau tidaknya bergantung pada aplikasi yang sudah Anda pakai: apakah menyediakan API atau impor data. Hal ini kami periksa lebih dulu saat konsultasi, sebelum Anda memutuskan.")
             ->update(["answer" => "Tergantung sistem yang Anda pakai. Kelayakan sambungan antar-aplikasi dan pemindahan data dari sistem lama diverifikasi per proyek, sebelum Anda memutuskan."]);
 
+        // The Harga page lists website packages only; software custom is priced after the consultation.
+        Faq::where("question", "Berapa biaya software custom dan apa saja yang termasuk?")
+            ->where("answer", "Biayanya bergantung pada ruang lingkup, jadi dibahas setelah konsultasi. Biaya server dan layanan langganan pihak lain, misalnya layanan AI atau WhatsApp, disebut di awal. Harga awal paket tersedia di halaman Harga.")
+            ->update(["answer" => "Biayanya bergantung pada ruang lingkup, jadi dibahas setelah konsultasi. Biaya server dan layanan langganan pihak lain, misalnya layanan AI atau WhatsApp, disebut di awal. Halaman Harga hanya memuat paket website."]);
+
         if (! Faq::where("question", self::WARRANTY_QUESTION)->exists()) {
             Faq::create([
                 "question" => self::WARRANTY_QUESTION,
-                "answer" => "Ada. Paket Landing Page dan Company Profile mendapat garansi bug 30 hari setelah serah terima. Paket Sistem Informasi memakai masa garansi yang tertulis pada paketnya, dan software custom mengikuti skala proyeknya. Rinciannya ada di halaman Harga.",
+                "answer" => "Ada. Paket Landing Page dan Company Profile mendapat garansi bug 30 hari setelah serah terima. Paket Sistem Informasi memakai masa garansi yang tertulis pada paketnya, dan software custom mengikuti skala proyeknya. Rincian paket website ada di halaman Harga, sedangkan untuk software custom dibahas saat konsultasi.",
                 "category" => "pricing",
                 "order" => (int) Faq::max("order") + 1,
                 "is_published" => true,
