@@ -47,13 +47,12 @@ class SoftwareAuditCopyTest extends TestCase
 
         $html = $this->get("/jasa-software-custom")->assertOk()
             ->assertSee("Rapikan Pekerjaan Bisnis dalam Satu Sistem yang Dibuat untuk Anda.")
-            ->assertSee("Pesanan dan stok dicatat di spreadsheet dan chat")
-            ->assertSee("Data Rapi dan Laporan Otomatis")
-            ->assertSee("Fitur AI (Kalau Cocok)")
-            ->assertSee("Contoh sistem adalah demonstrasi, bukan proyek klien.")
-            ->assertSee("bantu cek apakah software custom memang yang Anda butuhkan.")
+            ->assertSee("Pesanan dan stok tercatat di spreadsheet dan chat")
+            ->assertSee("Data dan Laporan")
+            ->assertSee("Fitur AI")
+            ->assertSee("Kami bantu cek apakah software custom yang Anda butuhkan.")
             ->assertSee("Diskusikan Kebutuhan Sistem")
-            ->assertDontSee("Aplikasi Bisnis</h3>", false)
+            ->assertSee("Bisnis Anda di tengah", false)
             ->getContent();
 
         $this->assertStringContainsString("wa.me/628111222333?text=" . rawurlencode(\App\Support\WhatsApp::SOFTWARE), $html);

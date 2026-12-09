@@ -27,8 +27,8 @@ class AiSolutionPageTest extends TestCase
             ->assertSee('id="solusi-ai"', false)
             ->assertSee("Tidak semua bisnis butuh AI.")
             ->assertSee("Diskusikan Kebutuhan AI")
-            ->assertSee("Chatbot yang menjawab pertanyaan pelanggan")
-            ->assertSee("Cocok atau tidaknya dicek dulu per proyek.");
+            ->assertSee("Chatbot untuk pertanyaan pelanggan")
+            ->assertSee("Dicek dulu per proyek.");
     }
 
     public function test_the_old_ai_url_redirects_to_that_section(): void

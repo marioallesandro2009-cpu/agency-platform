@@ -1,6 +1,6 @@
 @php
     // Headings are numbered in order, with or without the concept section.
-    $sections = array_merge(['solusi'], $concepts->isNotEmpty() ? ['contoh'] : [], ['proses', 'portfolio', 'harga', 'faq']);
+    $sections = array_merge(['solusi'], $concepts->isNotEmpty() ? ['contoh'] : [], ['proses', 'harga', 'faq']);
     $no = [];
     foreach ($sections as $position => $section) {
         $no[$section] = str_pad($position + 1, 2, '0', STR_PAD_LEFT);
@@ -14,49 +14,39 @@
     $consultUrl = \App\Support\WhatsApp::url(\App\Support\WhatsApp::SOFTWARE);
     $aiUrl = \App\Support\WhatsApp::url(\App\Support\WhatsApp::AI);
 
-    $capabilities = [
-        ['title' => 'Aplikasi bisnis', 'example' => 'Untuk alur kerja khusus di bisnis Anda'],
-        ['title' => 'Sistem data dan laporan', 'example' => 'Data rapi di satu tempat'],
-        ['title' => 'Otomasi kerja', 'example' => 'Tugas berulang jalan sendiri'],
-        ['title' => 'Fitur AI', 'example' => 'Chatbot, baca dokumen'],
-    ];
-
     $pains = [
-        ['title' => 'Data tersebar di mana-mana', 'text' => 'Pesanan dan stok dicatat di spreadsheet dan chat, angkanya beda-beda.'],
-        ['title' => 'Kerjaan manual berulang', 'text' => 'Rekap laporan tiap minggu masih dikerjakan manual.'],
-        ['title' => 'Sulit dipantau', 'text' => 'Mau tahu progres harus tanya satu per satu.'],
-        ['title' => 'Aplikasi siap pakai kurang pas', 'text' => 'Banyak fitur yang tidak dipakai, tapi yang dibutuhkan tidak ada.'],
+        ['icon' => 'M4 6h16M4 12h10M4 18h6', 'title' => 'Data di mana-mana', 'text' => 'Pesanan dan stok tercatat di spreadsheet dan chat. Angkanya beda.'],
+        ['icon' => 'M12 4v8l5 3M12 21a9 9 0 100-18 9 9 0 000 18z', 'title' => 'Kerjaan manual berulang', 'text' => 'Rekap laporan tiap minggu masih dikerjakan manual.'],
+        ['icon' => 'M3 12h4l3-8 4 16 3-8h4', 'title' => 'Sulit dipantau', 'text' => 'Mau tahu progres, harus tanya satu per satu.'],
+        ['icon' => 'M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v4h-7zM4 15h7v5H4z', 'title' => 'Aplikasi siap pakai kurang pas', 'text' => 'Fiturnya banyak yang tidak dipakai, yang dibutuhkan tidak ada.'],
     ];
 
     $solutions = [
-        ['name' => 'Aplikasi untuk Alur Kerja Khusus', 'text' => 'Dibuat untuk proses yang tidak dicakup aplikasi siap pakai.'],
-        ['name' => 'Data Rapi dan Laporan Otomatis', 'text' => 'Data bisnis tersimpan di satu tempat, laporannya tersusun sendiri.'],
-        ['name' => 'Tugas Berulang Jalan Sendiri', 'text' => 'Tim bisa fokus ke hal lain.'],
-        ['name' => 'Fitur AI (Kalau Cocok)', 'text' => 'Chatbot, baca dokumen, dan fitur AI lain di dalam aplikasi, kalau memang cocok.'],
+        ['icon' => 'M4 5h16v14H4zM4 9h16M8 13h4', 'name' => 'Aplikasi', 'text' => 'Untuk alur kerja yang tidak dicakup aplikasi siap pakai.'],
+        ['icon' => 'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6', 'name' => 'Data dan Laporan', 'text' => 'Data di satu tempat, laporan tersusun sendiri.'],
+        ['icon' => 'M13 3L5 14h6l-1 7 8-11h-6z', 'name' => 'Otomasi', 'text' => 'Tugas berulang jalan sendiri.'],
+        ['icon' => 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z', 'name' => 'Fitur AI', 'text' => 'Chatbot, baca dokumen, dan lainnya, kalau cocok.'],
     ];
 
     $aiExplore = [
-        'Chatbot yang menjawab pertanyaan pelanggan',
-        'Membaca dan mengambil data dari dokumen',
-        'Membantu menganalisis informasi',
-        'Menambahkan AI ke aplikasi yang sudah ada',
-        'Otomasi kerja yang melibatkan pemrosesan informasi',
+        'Chatbot untuk pertanyaan pelanggan',
+        'Baca dan ambil data dari dokumen',
+        'Bantu analisis informasi',
+        'Tambah AI ke aplikasi yang sudah ada',
     ];
 
     $process = [
-        ['title' => 'Ngobrol Kebutuhan', 'output' => 'Ceritakan proses dan kendala Anda.'],
-        ['title' => 'Rencana', 'output' => 'Kami petakan fitur dan cara pengerjaannya.'],
+        ['title' => 'Ngobrol', 'output' => 'Ceritakan proses dan kendala Anda.'],
+        ['title' => 'Rencana', 'output' => 'Kami petakan fitur dan caranya.'],
         ['title' => 'Pengerjaan', 'output' => 'Dibuat sesuai ruang lingkup yang disepakati.'],
-        ['title' => 'Serah Terima', 'output' => 'Setelah selesai dan siap dipakai, sistem diserahkan.'],
+        ['title' => 'Serah Terima', 'output' => 'Selesai dan siap dipakai.'],
     ];
 
     $faqs = [
-        ['question' => 'Apa itu software custom?', 'answer' => 'Aplikasi atau sistem yang dibuat sesuai kebutuhan dan cara kerja Anda, bukan sekadar memakai fitur standar aplikasi siap pakai.'],
-        ['question' => 'Bisa dibuat dari nol?', 'answer' => 'Bisa. Kami kerjakan dari perencanaan sampai sistem selesai dan siap dipakai.'],
-        ['question' => 'Bisa pakai AI?', 'answer' => 'Bisa, kalau kebutuhan dan kondisi teknisnya cocok. Dicek dulu per proyek.'],
-        ['question' => 'Bisa mengembangkan sistem yang sudah ada?', 'answer' => 'Bisa dibahas dulu. Kami evaluasi sistem Anda sebelum memutuskan.'],
-        ['question' => 'Berapa biayanya?', 'answer' => 'Tergantung fitur, integrasi, dan ruang lingkup. Konsultasikan kebutuhan Anda untuk mendapat estimasi.'],
-        ['question' => 'Bagaimana pembayarannya?', 'answer' => 'DP 50% di awal. Pelunasan setelah sistem selesai dan siap dipakai.'],
+        ['question' => 'Apa itu software custom?', 'answer' => 'Aplikasi yang dibuat sesuai cara kerja Anda, bukan memakai fitur standar aplikasi siap pakai.'],
+        ['question' => 'Bisa pakai AI?', 'answer' => 'Bisa, kalau cocok. Dicek dulu per proyek.'],
+        ['question' => 'Bisa mengembangkan sistem yang sudah ada?', 'answer' => 'Bisa dibahas dulu. Kami evaluasi sebelum memutuskan.'],
+        ['question' => 'Berapa biayanya?', 'answer' => 'Tergantung fitur, integrasi, dan ruang lingkup. DP 50% di awal, sisanya setelah selesai dan siap dipakai.'],
     ];
 
     $serviceJsonLd = [
@@ -88,34 +78,23 @@
     :seo-image="$service->image"
     :seo-json-ld="[$serviceJsonLd, $faqJsonLd]"
 >
-    {{-- Hero --}}
-    <section class="corp-hero relative overflow-hidden pt-24 md:pt-28 pb-10 md:pb-14 border-b border-white/10">
-        <img src="/images/software/server-rack.webp" alt="" aria-hidden="true" width="1280" height="852" class="corp-photo absolute inset-y-0 right-0 h-full w-full lg:w-3/4 object-cover">
-        <div class="corp-photo-fade absolute inset-0" aria-hidden="true"></div>
+    {{-- Hero: short claim on the left, the orbit picture on the right --}}
+    <section class="relative overflow-hidden pt-24 md:pt-28 pb-12 md:pb-16 border-b border-white/10">
         <div class="relative max-w-[1320px] mx-auto px-4 md:px-8">
             <x-public.breadcrumbs :items="$breadcrumbItems" variant="space" />
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-7">
                     <p data-reveal-load class="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300 mb-6">Software Custom</p>
                     <h1 data-reveal-load class="font-display font-bold text-[2.15rem] sm:text-5xl xl:text-[3.75rem] leading-[1.08] text-white mb-6 [text-wrap:balance]">Rapikan Pekerjaan Bisnis dalam Satu Sistem yang Dibuat untuk Anda.</h1>
-                    <p data-reveal-load style="--d: 120ms" class="text-lg text-white/70 leading-relaxed max-w-2xl mb-9">Data tersebar, kerjaan manual berulang, atau aplikasi siap pakai yang kurang pas? Kami buatkan sistem yang mengikuti cara kerja Anda.</p>
+                    <p data-reveal-load style="--d: 120ms" class="text-lg text-white/70 leading-relaxed max-w-xl mb-9">Kami buatkan sistem yang mengikuti cara kerja Anda.</p>
                     <div data-reveal-load style="--d: 200ms" class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                         <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Diskusikan Kebutuhan Sistem <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
                         <a href="{{ $concepts->isNotEmpty() ? '#contoh-sistem' : '#solusi' }}" class="btn-space btn-space--lg btn-space--glass">Lihat Contoh Sistem <span class="btn-space__arrow" aria-hidden="true">&darr;</span></a>
                     </div>
                 </div>
-
-                <aside data-reveal-load style="--d: 160ms" class="lg:col-span-5 corp-ledger" aria-label="Yang bisa kami buat">
-                    <p class="border-b border-white/15 pb-3 mb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">Yang bisa kami buat</p>
-                    <ul>
-                        @foreach ($capabilities as $item)
-                            <li class="py-3 border-b border-white/10">
-                                <span class="block font-display font-bold text-white">{{ $item['title'] }}</span>
-                                <span class="block text-sm text-white/60">{{ $item['example'] }}</span>
-                            </li>
-                        @endforeach
-                    </ul>
-                </aside>
+                <div data-reveal-load style="--d: 160ms" class="lg:col-span-5 max-w-md mx-auto w-full">
+                    @include('partials.public.space.orbit')
+                </div>
             </div>
         </div>
     </section>
@@ -126,12 +105,12 @@
         <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             @foreach ($pains as $pain)
                 <li data-reveal class="rounded-sm border border-white/15 bg-space-deep p-5">
+                    <svg class="w-7 h-7 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg>
                     <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
                     <p class="text-sm text-white/65 leading-relaxed">{{ $pain['text'] }}</p>
                 </li>
             @endforeach
         </ul>
-        <p data-reveal class="mt-6 text-white/80 max-w-3xl">Kadang yang dibutuhkan bukan lebih banyak aplikasi, tapi satu sistem yang pas.</p>
     </section>
 
     {{-- What we build, with AI as one of the options --}}
@@ -139,26 +118,25 @@
         <x-public.corp-heading :index="$no['solusi']" label="Solusi" title="Yang Bisa Kami Buat" />
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             @foreach ($solutions as $group)
-                <article data-reveal class="flex flex-col rounded-sm border border-white/10 bg-space-deep overflow-hidden">
-                    <div class="bg-brand-400/15 px-5 py-4 border-b border-white/10">
-                        <h3 class="font-display font-bold text-xl leading-snug text-white">{{ $group['name'] }}</h3>
-                    </div>
-                    <p class="px-5 py-4 text-sm text-white/80 leading-relaxed">{{ $group['text'] }}</p>
+                <article data-reveal class="rounded-sm border border-white/10 bg-space-deep p-5">
+                    <svg class="w-8 h-8 mb-4 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $group['icon'] }}"/></svg>
+                    <h3 class="font-display font-bold text-xl leading-snug text-white mb-2">{{ $group['name'] }}</h3>
+                    <p class="text-sm text-white/75 leading-relaxed">{{ $group['text'] }}</p>
                 </article>
             @endforeach
         </div>
-        <p data-reveal class="mt-6 text-white/65 max-w-3xl">Kebutuhan Anda tidak ada di daftar? Ceritakan saja, kita cek bareng apakah bisa. Baca juga <a href="/blog/contoh-software-custom-perusahaan" class="text-brand-300 underline underline-offset-4 hover:text-brand-200">contoh software custom</a>.</p>
 
-        <div id="solusi-ai" data-reveal class="scroll-mt-24 mt-10 rounded-sm border border-brand-400/40 bg-brand-400/10 p-6 md:p-8">
-            <h3 class="font-display font-bold text-xl md:text-2xl text-white mb-2">Soal AI</h3>
-            <p class="text-white/80 mb-4">Tidak semua bisnis butuh AI. Kalau cocok, ini contoh yang bisa ditambahkan ke aplikasi:</p>
-            <ul class="text-white/80 space-y-3 mb-5">
-                @foreach ($aiExplore as $item)
-                    <li class="flex items-start gap-3"><span class="w-3 h-px bg-brand-400 shrink-0 mt-[0.8rem]" aria-hidden="true"></span><span>{{ $item }}</span></li>
-                @endforeach
-            </ul>
-            <p class="text-white/65 mb-6">Cocok atau tidaknya dicek dulu per proyek.</p>
-            <a href="{{ $aiUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--pill">Diskusikan Kebutuhan AI <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+        <div id="solusi-ai" data-reveal class="scroll-mt-24 mt-6 rounded-sm border border-brand-400/40 bg-brand-400/10 p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+            <div class="flex-1">
+                <h3 class="font-display font-bold text-xl md:text-2xl text-white mb-1">Soal AI</h3>
+                <p class="text-white/65 mb-4">Tidak semua bisnis butuh AI. Dicek dulu per proyek.</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-white/80">
+                    @foreach ($aiExplore as $item)
+                        <li class="flex items-start gap-3"><span class="w-3 h-px bg-brand-400 shrink-0 mt-[0.8rem]" aria-hidden="true"></span><span>{{ $item }}</span></li>
+                    @endforeach
+                </ul>
+            </div>
+            <a href="{{ $aiUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--pill shrink-0">Diskusikan Kebutuhan AI <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 
@@ -188,11 +166,11 @@
     <section class="border-y border-white/10 bg-space-deep/60 py-12 md:py-16">
         <div class="max-w-[1320px] mx-auto px-4 md:px-8">
             <x-public.corp-heading :index="$no['proses']" label="Cara Kerja" title="Cara Kerjanya" />
-            <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/15 border border-white/15">
+            <ol class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/15 border border-white/15">
                 @foreach ($process as $i => $step)
-                    <li data-reveal class="bg-space-void p-5 flex flex-col min-h-[10rem]">
-                        <span class="font-mono text-sm text-brand-300 mb-6">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                        <h3 class="font-display font-bold text-lg leading-snug text-white mb-3">{{ $step['title'] }}</h3>
+                    <li data-reveal class="bg-space-void p-5 flex flex-col min-h-[9rem]">
+                        <span class="font-mono text-sm text-brand-300 mb-4">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                        <h3 class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $step['title'] }}</h3>
                         <p class="text-sm text-white/70 leading-relaxed mt-auto">{{ $step['output'] }}</p>
                     </li>
                 @endforeach
@@ -200,21 +178,15 @@
         </div>
     </section>
 
-    {{-- Portfolio --}}
-    <section class="max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
-        <x-public.corp-heading :index="$no['portfolio']" label="Portofolio" title="Lihat Hasil Kerja Kami">
-        <p data-reveal class="text-white/70 max-w-3xl mt-4">Lihat proyek yang sudah dikerjakan dan contoh sistem buatan kami. Contoh sistem adalah demonstrasi, bukan proyek klien.</p></x-public.corp-heading>
-        <a data-reveal href="/portfolio" class="btn-space btn-space--lg btn-space--glass">Lihat Portfolio <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
-    </section>
-
     {{-- Pricing is handled in conversation --}}
     <section id="harga" class="force-dark corp-band scroll-mt-20 text-white">
-        <div class="max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16">
-            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/70 mb-4">{{ $no['harga'] }} &nbsp; Harga</p>
-            <h2 class="font-display font-bold text-2xl md:text-4xl leading-[1.12] text-white mb-4 [text-wrap:balance]">Biaya Tergantung Kebutuhan</h2>
-            <p class="max-w-2xl text-white/80 md:text-lg leading-relaxed mb-4">Tiap sistem berbeda: fitur, integrasi, dan ruang lingkupnya. Jadi tidak ada satu harga tetap.</p>
-            <p class="text-white mb-8 font-semibold">Pembayaran: DP 50% di awal, sisanya setelah sistem selesai dan siap dipakai.</p>
-            <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill">Minta Estimasi Biaya <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
+        <div class="max-w-[1320px] mx-auto px-4 md:px-8 py-12 md:py-16 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+            <div class="flex-1">
+                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/70 mb-3">{{ $no['harga'] }} &nbsp; Harga</p>
+                <h2 class="font-display font-bold text-2xl md:text-4xl leading-[1.12] text-white mb-3 [text-wrap:balance]">Biaya Tergantung Kebutuhan</h2>
+                <p class="text-white/80">DP 50% di awal, sisanya setelah sistem selesai dan siap dipakai.</p>
+            </div>
+            <a href="{{ $consultUrl }}" target="_blank" rel="noopener" class="btn-space btn-space--lg btn-space--pill shrink-0">Minta Estimasi Biaya <span class="btn-space__arrow" aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 
@@ -240,9 +212,9 @@
 
     <x-public.contact-cta
         eyebrow="Mulai dari Diskusi"
-        button="Konsultasikan Kebutuhan Sistem"
+        button="Diskusikan Kebutuhan Sistem"
         title="Punya Proses yang Mau Dirapikan?"
-        description="Ceritakan proses yang mau dirapikan. Kami balas lewat WhatsApp dan bantu cek apakah software custom memang yang Anda butuhkan."
+        description="Ceritakan kendalanya. Kami bantu cek apakah software custom yang Anda butuhkan."
         service-interested="Software Custom"
         :message="\App\Support\WhatsApp::SOFTWARE"
     />
