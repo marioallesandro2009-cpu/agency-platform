@@ -42,7 +42,7 @@
         <ul class="grid grid-cols-1 md:grid-cols-12 gap-2.5 mb-10">
             @foreach ($painSets[$pains] as $pain)
                 <li data-reveal class="bento-card {{ $painSpan[$loop->index % 3] }} {{ $loop->first ? 'bento-card--accent' : '' }} p-6 md:p-7">
-                    <span class="rc-head"><svg class="rc-tile" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg><span class="rc-chip"><i></i>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span></span>
+                    <span class="rc-head"><svg class="rc-tile" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $pain['icon'] }}"/></svg></span>
                     @if ($loop->index % 3 === 0)<x-public.rc-art type="scatter" />@endif
                     <p class="font-display font-bold text-lg leading-snug text-white mb-2">{{ $pain['title'] }}</p>
                     <p class="text-sm text-white/70 leading-relaxed">{{ $pain['text'] }}</p>
