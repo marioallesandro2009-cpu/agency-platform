@@ -81,6 +81,29 @@ class SoftwareFaqTest extends TestCase
         $this->assertStringNotContainsString("garansi", strtolower(Faq::where("question", $questions[7])->value("answer") . Faq::where("question", $questions[8])->value("answer")));
     }
 
+    public function test_existing_system_integration_question_follows_maintenance_and_runs_once(): void
+    {
+        Faq::query()->delete();
+        $this->migrate();
+        (require database_path("migrations/2026_12_08_400000_add_software_payment_faq.php"))->up();
+        (require database_path("migrations/2026_12_09_100000_add_software_maintenance_faqs.php"))->up();
+        $website = Faq::create(["question" => "Berapa lama waktu pengerjaan website?", "answer" => "x", "category" => "process", "order" => 10, "is_published" => true]);
+
+        $integration = fn () => (require database_path("migrations/2026_12_09_200000_add_existing_system_integration_faq.php"))->up();
+        $integration();
+        $integration();
+
+        $questions = Faq::ordered()->pluck("question")->values();
+        $this->assertCount(12, $questions);
+        $this->assertSame("Bagaimana kalau ada bug setelah sistem dipakai?", $questions[8]);
+        $this->assertSame("Bisakah sistem baru disambungkan dengan sistem atau aplikasi yang sudah kami pakai?", $questions[9]);
+        $this->assertSame(11, $website->fresh()->order);
+
+        $answer = Faq::where("question", $questions[9])->value("answer");
+        $this->assertStringContainsString("API", $answer);
+        $this->assertStringContainsString("konsultasi", $answer);
+    }
+
     public function test_ambiguous_website_questions_say_website_and_admin_edits_stay(): void
     {
         Faq::query()->delete();
