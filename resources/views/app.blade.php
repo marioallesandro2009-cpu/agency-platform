@@ -110,8 +110,8 @@
              default (it is the brand look); a visitor's explicit choice is remembered. --}}
         <script nonce="{{ app('csp-nonce') }}">
             (function () {
-                var t = "dark";
-                try { t = localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch (e) {}
+                var t = "light";
+                try { t = localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch (e) {}
                 document.documentElement.setAttribute("data-theme", t);
             })();
         </script>
