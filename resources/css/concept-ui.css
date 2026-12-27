@@ -439,6 +439,38 @@
 .ex-shots .ex-shot { border-radius: 0.5em; }
 .ex-shots small { display: block; margin-top: 0.25em; text-align: center; }
 
+/* 8. Shipment tracking: staff list with detail, customer status page, status update */
+.stage--track { --accent: #4a43a8; --accent-soft: #e6e5f7; --back: #dcdaf0; --back-2: #8a86c6; }
+.tr { background: #fff; }
+.tr-top { display: flex; align-items: center; gap: 1.2em; padding: 0.9em 1.6em; border-bottom: 1px solid var(--line); }
+.tr-title { display: flex; align-items: center; gap: 0.6em; margin-right: auto; }
+.tr-find { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.42em 1.1em; border-radius: 99em; background: #f2f2f5; color: var(--soft); }
+.tr-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8em; padding: 1em 1.6em; background: #faf9fd; border-bottom: 1px solid var(--line); }
+.tr-sum div { padding: 0.6em 0.9em; border-radius: 0.9em; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.tr-sum b { display: block; font-size: 1.7em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.tr-sum small { color: var(--soft); }
+.tr-sum .warn b { color: #d4483b; }
+.tr-body { display: flex; align-items: flex-start; }
+.tr-list { flex: 1; min-width: 0; }
+.tr-list small { display: block; color: var(--soft); }
+.tr-detail { width: 19em; flex: none; padding: 1.1em 1.3em; border-left: 1px solid var(--line); }
+.tr-detail > * + * { margin-top: 0.9em; }
+.tr-detail .btn--wide { box-sizing: border-box; }
+.tr-route { display: flex; align-items: center; gap: 0.6em; font-weight: 700; }
+.tr-route i { flex: 1; height: 0; border-top: 2px dashed var(--accent); opacity: 0.55; }
+.tr-detail .line li > div p { margin-top: 0.05em; }
+.tr-eta { padding: 0.9em 1em; border-radius: 1em; background: var(--accent); color: #fff; }
+.tr-eta small, .tr-eta span { display: block; color: #fff; opacity: 0.85; }
+.tr-eta b { display: block; margin: 0.1em 0; font-size: 1.5em; letter-spacing: -0.02em; }
+.tr-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4em; }
+.tr-steps span { padding: 0.5em 0.2em; border-radius: 0.6em; text-align: center; font-weight: 600; font-size: 0.92em; box-shadow: 0 0 0 1px var(--line); color: var(--soft); }
+.tr-steps span.on { background: var(--accent); color: #fff; box-shadow: none; }
+.tr-docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
+.tr-docs > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15em; padding: 0.7em 0.8em; border: 1px solid var(--line); border-radius: 0.8em; }
+.tr-docs svg { color: var(--accent); margin-bottom: 0.2em; }
+.tr-docs small { color: var(--soft); }
+.tr-docs__add { border-style: dashed !important; background: var(--accent-soft); }
+
 /* Narrow stages: one column, secondary parts hidden. Thumbnails keep the full layout. */
 @container (max-width: 760px) {
     .stage:not(.stage--thumb) .ex-body { flex-direction: column; padding: 1em; }
@@ -447,6 +479,8 @@
     .stage:not(.stage--thumb) .ex-side > .muted { display: none; }
     .stage:not(.stage--thumb) .ex-map { grid-template-columns: repeat(10, 1fr); }
     .stage:not(.stage--thumb) .ex-top { flex-wrap: wrap; gap: 0.7em; }
+    .stage:not(.stage--thumb) .tr-sum { grid-template-columns: 1fr 1fr; }
+    .stage:not(.stage--thumb) .tr-top { flex-wrap: wrap; gap: 0.7em; }
     .stage:not(.stage--thumb) .win { min-height: 0; }
     .stage:not(.stage--thumb) :is(.lms-steps, .fin-pipe) { grid-template-columns: 1fr 1fr; }
     .stage:not(.stage--thumb) .kb-cols { grid-template-columns: 1fr 1fr; }

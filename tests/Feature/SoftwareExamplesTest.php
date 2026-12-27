@@ -16,7 +16,7 @@ class SoftwareExamplesTest extends TestCase
     private const SLUGS = [
         "pelatihan-karyawan-ai", "chatbot-ai-bisnis", "pabrik-konten-ai",
         "sistem-stok-gudang", "pesanan-sampai-penagihan", "pengajuan-persetujuan-internal",
-        "ujian-sekolah-kamera",
+        "ujian-sekolah-kamera", "pelacakan-kiriman",
     ];
 
     private function admin(): User
@@ -34,12 +34,12 @@ class SoftwareExamplesTest extends TestCase
         Service::create(["name" => "Software Custom", "slug" => "jasa-software-custom", "is_published" => true, "order" => 1]);
     }
 
-    public function test_the_seven_concepts_meet_the_content_and_seo_limits(): void
+    public function test_the_eight_concepts_meet_the_content_and_seo_limits(): void
     {
         $examples = SoftwareExample::ordered()->get();
 
         $this->assertSame(self::SLUGS, $examples->pluck("slug")->all());
-        $this->assertCount(7, $examples->pluck("keyword")->unique());
+        $this->assertCount(8, $examples->pluck("keyword")->unique());
 
         foreach ($examples as $example) {
             $this->assertLessThanOrEqual(60, mb_strlen("{$example->seo_title} | ExodineWeb"), $example->slug);
@@ -134,13 +134,14 @@ class SoftwareExamplesTest extends TestCase
         $this->publishPages();
 
         $html = $this->get("/contoh-sistem")->assertOk()->getContent();
-        $this->assertSame(7, substr_count($html, "stage--thumb"), "Every card shows its own screen.");
+        $this->assertSame(8, substr_count($html, "stage--thumb"), "Every card shows its own screen.");
 
         $this->get("/contoh-sistem")->assertOk()->assertSeeInOrder([
             'id="sdm-dan-administrasi"', "Software Pelatihan Karyawan AI", "Aplikasi Persetujuan Internal",
             'id="penjualan-dan-pemasaran"', "Chatbot WhatsApp Bisnis dengan AI",
             'id="gudang-dan-keuangan"', "Sistem Manajemen Stok Custom",
             'id="pendidikan"', "Aplikasi Ujian Online Sekolah dengan Kamera",
+            'id="logistik-dan-pengiriman"', "Aplikasi Pelacakan Kiriman untuk Pelanggan",
         ], false);
     }
 
@@ -154,6 +155,17 @@ class SoftwareExamplesTest extends TestCase
             ->assertSee("Tidak. Sistem mencatat kejadian")
             ->assertSee("izin orang tua")
             ->assertSee("Guru yang memutuskan");
+    }
+
+    public function test_tracking_concept_does_not_promise_gps_or_free_messaging(): void
+    {
+        $this->publishPages();
+
+        $this->get("/contoh-sistem/pelacakan-kiriman")
+            ->assertOk()
+            ->assertSee("Halaman status untuk pelanggan")
+            ->assertSee("Tidak otomatis")
+            ->assertSee("biayanya terpisah");
     }
 
     public function test_hidden_example_is_not_public(): void
@@ -193,7 +205,7 @@ class SoftwareExamplesTest extends TestCase
         $this->post("/admin/software-examples", $data)->assertSessionHasErrors("keyword");
         $this->post("/admin/software-examples", array_merge($data, ["keyword" => "kata kunci lain"]))->assertSessionHasNoErrors();
         $new = SoftwareExample::orderByDesc("id")->first();
-        $this->assertSame(8, $new->order);
+        $this->assertSame(9, $new->order);
 
         $ids = SoftwareExample::ordered()->pluck("id")->all();
         array_unshift($ids, array_pop($ids));
